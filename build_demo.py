@@ -1,0 +1,116 @@
+"""Build shareable, offline HTML reports from saved Receipt Minute JSON."""
+import argparse
+import json
+from datetime import datetime
+from decimal import Decimal
+from html import escape
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+SAMPLES = [
+    ("jup-credit", "JUP credit"),
+    ("jup-flat", "JUP zero change"),
+    ("usdc-credit", "USDC credit"),
+]
+SYMBOLS = {"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": "JUP",
+           "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC", "SOL": "SOL"}
+
+
+def link(url, text):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("Expected a public HTTPS source")
+    return f'<a href="{escape(url, quote=True)}">{escape(text)}</a>'
+
+
+def dollars(value):
+    n = Decimal(value)
+    if n == 0:
+        return "$0"
+    return f"${n:,.{max(2, 3 - abs(n).adjusted())}f}"
+
+
+def pricing_block(pricing, delta):
+    if not delta:
+        return "<h2>Net value</h2><strong>$0</strong><p>The matched accounts ended with the same total they started with. No market price is needed.</p>"
+    ref, candle = pricing["reference"], pricing["candle"]
+    blocks = []
+    for title, data in (("Reference before receipt", ref), ("Pool range in receipt minute", candle)):
+        if "unavailable" in data:
+            content = "<p>Unavailable. " + escape(data["unavailable"]) + "</p>"
+        elif data is ref:
+            content = (f'<strong>{dollars(ref["net_usd"])}</strong>'
+                       f'<p>Observed {ref["age_seconds"]} seconds before the receipt. '
+                       + link(ref["source"], "CoinGecko observation") + "</p>")
+        else:
+            content = (f'<strong>{dollars(candle["net_usd_low"])} – {dollars(candle["net_usd_high"])}</strong>'
+                       f'<p>{escape(candle["name"])} · volume {dollars(candle["volume_usd"])}. '
+                       + link(candle["source"], "GeckoTerminal candle") + "</p>")
+        blocks.append(f"<div><h2>{title}</h2>{content}</div>")
+    return '<div class="prices">' + "".join(blocks) + '</div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt.</p>'
+
+
+def page(receipt, nav="", json_path=None):
+    c = receipt["balance_change"]
+    delta = Decimal(c["delta"])
+    mint = c["asset"]
+    symbol = SYMBOLS.get(mint, mint[:5] + "…" + mint[-5:])
+    instant = datetime.fromisoformat(receipt["block_time"])
+    when = escape(instant.strftime("%d %b %Y · %H:%M:%S %Z"))
+    signed = f"{delta:+,f}" if delta else "0"
+    scale = Decimal(1).scaleb(-c["decimals"])
+    def amount(raw):
+        return f"{Decimal(raw) * scale:,f}"
+    rows = "".join(
+        f'<tr><td class="address">{escape(row["address"])}</td>'
+        f'<td>{amount(row["before_raw"])}</td><td>{amount(row["after_raw"])}</td></tr>'
+        for row in c["accounts"])
+    explorer = link(receipt["explorer"], "Open transaction ↗")
+    evidence = f' · <a href="{escape(json_path, quote=True)}">Evidence JSON</a>' if json_path else ""
+    sheet = (ROOT / "report.css").read_text(encoding="utf-8")
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(symbol)} balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>{sheet}</style></head>
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header>{nav}
+<article><div class="hero"><div><h1>Owner balance change</h1>
+<div class="amount">{signed} <small>{escape(symbol)}</small></div>
+<p>{when}</p></div><div class="slot">Finalized slot<br><b>{receipt["slot"]:,}</b></div></div>
+<section>{pricing_block(receipt["pricing"], delta)}</section>
+<section><h2>Where the balance changed</h2>
+<p class="owner">Owner <code>{escape(c["owner"])}</code></p>
+<p>The owner {'appears' if c['owner_in_account_keys'] else 'is absent'} in the transaction account list.
+The owner {'signed this transaction' if c['owner_signed'] else 'did not sign'}.</p>
+<div class="scroll"><table><thead><tr><th>Account</th><th>Before ({escape(symbol)})</th><th>After ({escape(symbol)})</th></tr></thead>
+<tbody>{rows}</tbody></table></div><details><summary>Mint and fee payer</summary><p>Asset <code>{escape(mint)}</code><br>
+Network fee {c["network_fee_lamports"]:,} lamports. Fee payer <code>{escape(c["fee_payer"])}</code>.</p></details>
+</section><footer>{explorer}{evidence}<p>Price data by {link("https://www.coingecko.com/en/api","CoinGecko")}.
+On-chain market data provided by {link("https://www.geckoterminal.com/","GeckoTerminal")}.</p></footer></article>
+</main></body></html>"""
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("--input", type=Path, help="Build a single report from evidence JSON")
+    args.add_argument("--output", type=Path, default=ROOT / "demo", help="Destination directory")
+    opts = args.parse_args()
+    opts.output.mkdir(exist_ok=True, parents=True)
+    if opts.input:
+        receipt = json.loads(opts.input.read_bytes())
+        (opts.output / "index.html").write_text(page(receipt), encoding="utf-8")
+        return
+    names = ["index.html", "jup-flat.html", "usdc-credit.html"]
+    for (slug, _), filename in zip(SAMPLES, names):
+        links = []
+        for (_, label), href in zip(SAMPLES, names):
+            current = ' aria-current="page"' if href == filename else ""
+            links.append(f'<a{current} href="{href}">{label}</a>')
+        src = ROOT / "examples" / (slug + ".json")
+        evidence_name = slug + ".json"
+        (opts.output / evidence_name).write_bytes(src.read_bytes())
+        html = page(json.loads(src.read_bytes()), '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>", evidence_name)
+        (opts.output / filename).write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

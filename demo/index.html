@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUP balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 32px, 1080px); margin: 20px auto 36px; }
+header, .hero, nav { display: flex; align-items: center; gap: 16px; }
+header { justify-content: space-between; padding: 0 0 14px; border-bottom: 2px solid #203e40; }
+header b { font: bold 32px/1.2 Georgia, serif; letter-spacing: -.04em; }
+header span, .slot, .note, footer p { font-size: 14px; }
+nav { gap: 4px; flex-wrap: wrap; margin: 14px 0; }
+a { color: #075e63; text-underline-offset: 3px; }
+nav a { color: #294144; text-decoration: none; padding: 7px 14px; border-radius: 3px; }
+nav a[aria-current] { color: white; background: #17494a; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #d65b28; outline-offset: 2px; }
+article { background: #fffcf6; border: 1px solid #c1c9c0; }
+.hero, section, footer { padding: 18px 30px; }
+.hero { justify-content: space-between; background: #173e3d; color: #f4f4e7; }
+.hero p { color: #d2e0d4; }
+.slot { text-align: right; padding-left: 12px; }
+.amount { font-size: clamp(30px, 4.5vw, 56px); font-weight: 650; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.amount small { font-size: .5em; color: #cfe6af; }
+h1, h2 { font-size: 16px; line-height: 1.3; margin: 0 0 5px; }
+section, footer { border-top: 1px solid #ccd2c8; }
+section strong { font-size: clamp(21px, 3vw, 32px); font-weight: 650; color: #17494a; }
+.prices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+p { margin: 5px 0; }
+.note { margin-top: 13px; color: #4b605e; }
+.owner, code, td { overflow-wrap: anywhere; }
+code, .address { font-family: "Cascadia Mono", Consolas, monospace; font-size: .85em; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid #c4cdc3; }
+th { font-size: 13px; color: #405a58; background: #eef1e8; }
+th:first-child, td:first-child { text-align: left; }
+summary { cursor: pointer; color: #075e63; width: fit-content; }
+footer { background: #f5f4ec; font-size: 15px; }
+@media(max-width: 650px) { main { width: min(100% - 16px, 1080px); } .prices { grid-template-columns: 1fr; gap: 15px; } .hero, section, footer { padding: 16px; } .hero { align-items: flex-start; flex-direction: column; gap: 5px; } .slot { text-align: left; padding: 0; } .slot br { display: none; } nav a { padding: 7px; } td.address { min-width: 110px; } }
+</style></head>
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a></nav>
+<article><div class="hero"><div><h1>Owner balance change</h1>
+<div class="amount">+123.151705 <small>JUP</small></div>
+<p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot<br><b>479,633,057</b></div></div>
+<section><div class="prices"><div><h2>Reference before receipt</h2><strong>$25.20</strong><p>Observed 232 seconds before the receipt. <a href="https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart/range?vs_currency=usd&amp;from=1796855632&amp;to=1796870033">CoinGecko observation</a></p></div><div><h2>Pool range in receipt minute</h2><strong>$25.26 – $25.55</strong><p>JUP / SOL · volume $21,362.46. <a href="https://api.geckoterminal.com/api/v2/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/minute?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&amp;currency=usd&amp;before_timestamp=1796870039&amp;limit=2">GeckoTerminal candle</a></p></div></div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt.</p></section>
+<section><h2>Where the balance changed</h2>
+<p class="owner">Owner <code>CcXcW9Ad7DpvcWjv7iDz6RUUdmBSP8dXZS9EbQktQzXq</code></p>
+<p>The owner appears in the transaction account list.
+The owner did not sign.</p>
+<div class="scroll"><table><thead><tr><th>Account</th><th>Before (JUP)</th><th>After (JUP)</th></tr></thead>
+<tbody><tr><td class="address">CcXcW9Ad7DpvcWjv7iDz6RUUdmBSP8dXZS9EbQktQzXq</td><td>153,810.836794</td><td>153,933.988499</td></tr></tbody></table></div><details><summary>Mint and fee payer</summary><p>Asset <code>JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</code><br>
+Network fee 410,000 lamports. Fee payer <code>AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51</code>.</p></details>
+</section><footer><a href="https://explorer.solana.com/tx/3xkEt5AvibAwxJuog6W11s1322yjNrCazppvGi4kDw5Uk4WXPkXQDoYH8hJM9UYjX1E2nHRQsozRrwn27jWJKSXz">Open transaction ↗</a> · <a href="jup-credit.json">Evidence JSON</a><p>Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>.
+On-chain market data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>.</p></footer></article>
+</main></body></html>

@@ -1,0 +1,29 @@
+{
+  "signature": "awRxXJQKVM6MNQxdaxzsV3Yc581S7nDX5jz1sSPbdofjkJEJpvrEzudVr8qDD57UbKnnWNDtphnkbGMkp1cinSm",
+  "block_time": "2026-12-10T02:45:02+00:00",
+  "slot": 479636191,
+  "commitment": "finalized",
+  "explorer": "https://explorer.solana.com/tx/awRxXJQKVM6MNQxdaxzsV3Yc581S7nDX5jz1sSPbdofjkJEJpvrEzudVr8qDD57UbKnnWNDtphnkbGMkp1cinSm",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "read_at": "2026-12-10T03:06:06+00:00",
+  "balance_change": {
+    "asset": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "owner": "BACKsEEY2z3fMk33h7jtEDnVdE3gsqAnP8U1QQsYoTki",
+    "decimals": 6,
+    "delta_raw": "0",
+    "delta": "0.000000",
+    "accounts": [
+      {
+        "index": 1,
+        "before_raw": 0,
+        "after_raw": 0,
+        "address": "3qWjafSXGeWoh25jfDLJFqUfWGZKVBo7cBjnMaSojMXe"
+      }
+    ],
+    "owner_in_account_keys": true,
+    "owner_signed": true,
+    "fee_payer": "BACKsEEY2z3fMk33h7jtEDnVdE3gsqAnP8U1QQsYoTki",
+    "network_fee_lamports": 6153
+  },
+  "pricing": {}
+}

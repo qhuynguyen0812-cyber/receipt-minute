@@ -1,0 +1,52 @@
+{
+  "signature": "3xkEt5AvibAwxJuog6W11s1322yjNrCazppvGi4kDw5Uk4WXPkXQDoYH8hJM9UYjX1E2nHRQsozRrwn27jWJKSXz",
+  "block_time": "2026-12-10T02:33:52+00:00",
+  "slot": 479633057,
+  "commitment": "finalized",
+  "explorer": "https://explorer.solana.com/tx/3xkEt5AvibAwxJuog6W11s1322yjNrCazppvGi4kDw5Uk4WXPkXQDoYH8hJM9UYjX1E2nHRQsozRrwn27jWJKSXz",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "read_at": "2026-12-10T03:11:13+00:00",
+  "balance_change": {
+    "asset": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "owner": "CcXcW9Ad7DpvcWjv7iDz6RUUdmBSP8dXZS9EbQktQzXq",
+    "decimals": 6,
+    "delta_raw": "123151705",
+    "delta": "123.151705",
+    "accounts": [
+      {
+        "index": 21,
+        "before_raw": 153810836794,
+        "after_raw": 153933988499,
+        "address": "CcXcW9Ad7DpvcWjv7iDz6RUUdmBSP8dXZS9EbQktQzXq"
+      }
+    ],
+    "owner_in_account_keys": true,
+    "owner_signed": false,
+    "fee_payer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+    "network_fee_lamports": 410000
+  },
+  "pricing": {
+    "reference": {
+      "coin_id": "jupiter-exchange-solana",
+      "price": "0.20459351121666433",
+      "quoted_at": "2026-12-10T02:30:00+00:00",
+      "age_seconds": 232,
+      "mapping_url": "https://api.coingecko.com/api/v3/coins/solana/contract/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false",
+      "source": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart/range?vs_currency=usd&from=1796855632&to=1796870033",
+      "net_usd": "25.19603973826883665218265"
+    },
+    "candle": {
+      "pool": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "name": "JUP / SOL",
+      "side": "base",
+      "minute": "2026-12-10T02:33:00+00:00",
+      "low": "0.20507869959136396",
+      "high": "0.20748131209505394",
+      "volume_usd": "21362.45698009616",
+      "source": "https://api.geckoterminal.com/api/v2/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/minute?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&currency=usd&before_timestamp=1796870039&limit=2",
+      "pool_directory": null,
+      "net_usd_low": "25.25579151385927494955180",
+      "net_usd_high": "25.55167734014301477796770"
+    }
+  }
+}
