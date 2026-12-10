@@ -96,8 +96,13 @@ def main():
     opts = args.parse_args()
     opts.output.mkdir(exist_ok=True, parents=True)
     if opts.input:
-        receipt = json.loads(opts.input.read_bytes())
-        (opts.output / "index.html").write_text(page(receipt), encoding="utf-8")
+        evidence = opts.input.read_bytes()
+        evidence_name = "receipt.json"
+        html = page(json.loads(evidence), json_path=evidence_name)
+        evidence_path = opts.output / evidence_name
+        if evidence_path.resolve() != opts.input.resolve():
+            evidence_path.write_bytes(evidence)
+        (opts.output / "index.html").write_text(html, encoding="utf-8")
         return
     names = ["index.html", "jup-flat.html", "usdc-credit.html"]
     for (slug, _), filename in zip(SAMPLES, names):

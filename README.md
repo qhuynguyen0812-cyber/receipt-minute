@@ -8,7 +8,7 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 | Sample | What the records show |
 | --- | --- |
-| [JUP credit](examples/jup-credit.json) | The owner gained 123.151705 JUP. CoinGecko’s most recent observation available before the receipt valued it at $25.1960. The pool traded at prices equivalent to $25.2558–$25.5517 for that amount during the receipt minute. |
+| [JUP credit](examples/jup-credit.json) | The owner gained 123.151705 JUP. CoinGecko’s latest observation timestamped before the receipt valued it at $25.1960. The pool traded at prices equivalent to $25.2558–$25.5517 for that amount during the receipt minute. |
 | [JUP zero change](examples/jup-flat.json) | The owner signed and paid a network fee. Its recorded JUP balance began and ended at zero. The JUP valuation requires no price request. |
 | [USDC credit](examples/usdc-credit.json) | The owner is absent from the transaction account list. Token-account metadata still identifies a 0.427500 USDC credit. USDC is the quote asset of the selected SOL/USDC pool. |
 
@@ -20,7 +20,15 @@ These public transactions illustrate balance changes. A transfer’s business pu
 
 ## Run it
 
-Use Python 3.10 or newer. The bundled HTML and JSON open offline. To look up a transaction from mainnet, install the one dependency and pass a signature, owner address and mint. All three are public. Network calls are read-only.
+Use Python 3.10 or newer. To reproduce a report offline, run this from the repository root. This step uses the Python standard library.
+
+```sh
+python build_demo.py --input examples/usdc-credit.json --output my-report
+```
+
+Open `my-report/index.html`. The owner gained 0.427500 USDC. Follow **Evidence JSON** to inspect the before and after amounts, fee payer and market sources. The HTML and its evidence file can be shared together.
+
+To look up another transaction from mainnet, install the one dependency and pass a signature, owner address and mint. All three are public. Network calls are read-only.
 
 ```sh
 python -m pip install -r requirements.txt
