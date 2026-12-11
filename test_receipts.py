@@ -44,6 +44,29 @@ class Ownership(unittest.TestCase):
 class MarketData(unittest.TestCase):
     pool = "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
 
+    def test_missing_http_reference_retains_source_and_separate_candle(self):
+        from build_demo import pricing_block
+        status = {"value": [{"confirmationStatus": "finalized", "slot": 9, "err": None}]}
+        transfer = tx([token("alice", 0)], [token("alice", 1_000_000)])
+        response = rm.requests.Response()
+        response.status_code = 404
+        response.url = rm.CG + "/coins/solana/contract/" + rm.USDC
+        error = rm.requests.HTTPError(response=response)
+        candle = {"low": "2", "high": "3", "name": "Test pool", "volume_usd": "10",
+                  "source": rm.GT + "/test"}
+        with patch.object(rm, "rpc", side_effect=[status, transfer]), \
+             patch.object(rm, "reference_quote", side_effect=error), \
+             patch.object(rm, "pool_candle", return_value=candle):
+            report = rm.report(None, "sig", "alice", rm.USDC, None)
+        pricing = report["pricing"]
+        self.assertEqual(pricing["reference"], {"unavailable": "Source returned HTTP 404", "source": response.url})
+        self.assertEqual((pricing["candle"]["net_usd_low"], pricing["candle"]["net_usd_high"]), ("2.000000", "3.000000"))
+        html = pricing_block(pricing, Decimal("1"))
+        self.assertIn(response.url, html)
+        self.assertIn("This pool range alone", html)
+        missing = pricing_block({"reference": pricing["reference"], "candle": {"unavailable": "No trades"}}, Decimal("1"))
+        self.assertNotIn("range includes trades", missing)
+
     def test_quote_asset_is_base_of_returned_series(self):
         pair = {"data": {"attributes": {"address": self.pool, "name": "SOL / USDC"},
                          "relationships": {side + "_token": {"data": {"id": "solana_" + mint}}

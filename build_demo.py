@@ -12,6 +12,7 @@ SAMPLES = [
     ("jup-credit", "JUP credit"),
     ("jup-flat", "JUP zero change"),
     ("usdc-credit", "USDC credit"),
+    ("missing-reference", "Missing reference price"),
 ]
 SYMBOLS = {"JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": "JUP",
            "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC", "SOL": "SOL"}
@@ -39,6 +40,8 @@ def pricing_block(pricing, delta):
     for title, data in (("Reference before receipt", ref), ("Pool range in receipt minute", candle)):
         if "unavailable" in data:
             content = "<p>Unavailable. " + escape(data["unavailable"]) + "</p>"
+            if data.get("source"):
+                content += link(data["source"], "Inspect source request")
         elif data is ref:
             content = (f'<strong>{dollars(ref["net_usd"])}</strong>'
                        f'<p>Observed {ref["age_seconds"]} seconds before the receipt. '
@@ -48,7 +51,12 @@ def pricing_block(pricing, delta):
                        f'<p>{escape(candle["name"])} · volume {dollars(candle["volume_usd"])}. '
                        + link(candle["source"], "GeckoTerminal candle") + "</p>")
         blocks.append(f"<div><h2>{title}</h2>{content}</div>")
-    return '<div class="prices">' + "".join(blocks) + '</div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt.</p>'
+    note = ""
+    if "unavailable" not in candle:
+        note = "The range includes trades throughout the UTC minute, including trades after this receipt."
+        if "unavailable" in ref:
+            note += " The token balance change is confirmed. This pool range alone cannot establish its USD value at the instant of the transaction."
+    return '<div class="prices">' + "".join(blocks) + '</div>' + (f'<p class="note">{note}</p>' if note else "")
 
 
 def page(receipt, nav="", json_path=None):
@@ -104,7 +112,7 @@ def main():
             evidence_path.write_bytes(evidence)
         (opts.output / "index.html").write_text(html, encoding="utf-8")
         return
-    names = ["index.html", "jup-flat.html", "usdc-credit.html"]
+    names = ["index.html", *[slug + ".html" for slug, _ in SAMPLES[1:]]]
     for (slug, _), filename in zip(SAMPLES, names):
         links = []
         for (_, label), href in zip(SAMPLES, names):

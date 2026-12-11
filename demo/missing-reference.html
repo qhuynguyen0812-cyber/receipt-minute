@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D8rYG…xpump balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 32px, 1080px); margin: 20px auto 36px; }
+header, .hero, nav { display: flex; align-items: center; gap: 16px; }
+header { justify-content: space-between; padding: 0 0 14px; border-bottom: 2px solid #203e40; }
+header b { font: bold 32px/1.2 Georgia, serif; letter-spacing: -.04em; }
+header span, .slot, .note, footer p { font-size: 14px; }
+nav { gap: 4px; flex-wrap: wrap; margin: 14px 0; }
+a { color: #075e63; text-underline-offset: 3px; }
+nav a { color: #294144; text-decoration: none; padding: 7px 14px; border-radius: 3px; }
+nav a[aria-current] { color: white; background: #17494a; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #d65b28; outline-offset: 2px; }
+article { background: #fffcf6; border: 1px solid #c1c9c0; }
+.hero, section, footer { padding: 18px 30px; }
+.hero { justify-content: space-between; background: #173e3d; color: #f4f4e7; }
+.hero p { color: #d2e0d4; }
+.slot { text-align: right; padding-left: 12px; }
+.amount { font-size: clamp(30px, 4.5vw, 56px); font-weight: 650; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.amount small { font-size: .5em; color: #cfe6af; }
+h1, h2 { font-size: 16px; line-height: 1.3; margin: 0 0 5px; }
+section, footer { border-top: 1px solid #ccd2c8; }
+section strong { font-size: clamp(21px, 3vw, 32px); font-weight: 650; color: #17494a; }
+.prices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+p { margin: 5px 0; }
+.note { margin-top: 13px; color: #4b605e; }
+.owner, code, td { overflow-wrap: anywhere; }
+code, .address { font-family: "Cascadia Mono", Consolas, monospace; font-size: .85em; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid #c4cdc3; }
+th { font-size: 13px; color: #405a58; background: #eef1e8; }
+th:first-child, td:first-child { text-align: left; }
+summary { cursor: pointer; color: #075e63; width: fit-content; }
+footer { background: #f5f4ec; font-size: 15px; }
+@media(max-width: 650px) { main { width: min(100% - 16px, 1080px); } .prices { grid-template-columns: 1fr; gap: 15px; } .hero, section, footer { padding: 16px; } .hero { align-items: flex-start; flex-direction: column; gap: 5px; } .slot { text-align: left; padding: 0; } .slot br { display: none; } nav a { padding: 7px; } td.address { min-width: 110px; } }
+</style></head>
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a aria-current="page" href="missing-reference.html">Missing reference price</a></nav>
+<article><div class="hero"><div><h1>Owner balance change</h1>
+<div class="amount">+976,870.761923 <small>D8rYG…xpump</small></div>
+<p>10 Dec 2026 · 02:31:04 UTC</p></div><div class="slot">Finalized slot<br><b>479,632,277</b></div></div>
+<section><div class="prices"><div><h2>Reference before receipt</h2><p>Unavailable. Source returned HTTP 404</p><a href="https://api.coingecko.com/api/v3/coins/solana/contract/D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump?localization=false&amp;tickers=false&amp;market_data=false&amp;community_data=false&amp;developer_data=false">Inspect source request</a></div><div><h2>Pool range in receipt minute</h2><strong>$59.42 – $85.41</strong><p>DEADFRESH / SOL · volume $8,301.60. <a href="https://api.geckoterminal.com/api/v2/networks/solana/pools/5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V/ohlcv/minute?token=D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump&amp;currency=usd&amp;before_timestamp=1796869919&amp;limit=2">GeckoTerminal candle</a></p></div></div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt. The token balance change is confirmed. This pool range alone cannot establish its USD value at the instant of the transaction.</p></section>
+<section><h2>Where the balance changed</h2>
+<p class="owner">Owner <code>5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V</code></p>
+<p>The owner appears in the transaction account list.
+The owner did not sign.</p>
+<div class="scroll"><table><thead><tr><th>Account</th><th>Before (D8rYG…xpump)</th><th>After (D8rYG…xpump)</th></tr></thead>
+<tbody><tr><td class="address">FESBmW1RaXfQbySEJtPcSNFFbkYzfKfWgb38sBR14dJj</td><td>134,475,429.341329</td><td>135,452,300.103252</td></tr></tbody></table></div><details><summary>Mint and fee payer</summary><p>Asset <code>D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump</code><br>
+Network fee 2,100,184 lamports. Fee payer <code>AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51</code>.</p></details>
+</section><footer><a href="https://explorer.solana.com/tx/54aEjUBTwDCGBcof6X9jcGthEdan2nezMefM2cmpDVRNWTSSyaeEvhamb8Pg772Pzfa4VSiidug1dAxWv47Tmvch">Open transaction ↗</a> · <a href="missing-reference.json">Evidence JSON</a><p>Price data by <a href="https://www.coingecko.com/en/api">CoinGecko</a>.
+On-chain market data provided by <a href="https://www.geckoterminal.com/">GeckoTerminal</a>.</p></footer></article>
+</main></body></html>

@@ -2,15 +2,16 @@
 
 When someone sends a transaction signature as proof of payment, how much of the named asset actually reached the owner, and what was it worth at the time? Receipt Minute answers both questions from public records. A reviewer can follow each number back to an account balance or a timestamped market observation.
 
-[Open the three sample receipts](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Open the four sample reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
-## Three receipts to inspect
+## Four reports from three transactions
 
 | Sample | What the records show |
 | --- | --- |
 | [JUP credit](examples/jup-credit.json) | The owner gained 123.151705 JUP. CoinGecko’s latest observation timestamped before the receipt valued it at $25.1960. The pool traded at prices equivalent to $25.2558–$25.5517 for that amount during the receipt minute. |
 | [JUP zero change](examples/jup-flat.json) | The owner signed and paid a network fee. Its recorded JUP balance began and ended at zero. The JUP valuation requires no price request. |
 | [USDC credit](examples/usdc-credit.json) | The owner is absent from the transaction account list. Token-account metadata still identifies a 0.427500 USDC credit. USDC is the quote asset of the selected SOL/USDC pool. |
+| [Missing reference price](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/missing-reference.html) | In that same USDC transaction, a different owner’s pool balance also gained 976,870.761923 DEADFRESH. CoinGecko’s contract lookup returned HTTP 404. Prices in the DEADFRESH / SOL pool valued the change between $59.42 and $85.41 across the minute. The exact USD value at receipt remains unknown. |
 
 These public transactions illustrate balance changes. A transfer’s business purpose and the beneficiary’s income require separate evidence.
 
@@ -38,7 +39,7 @@ python build_demo.py --input receipt.json --output my-report
 
 Open `my-report/index.html`. Use `SOL` in place of the mint for a native SOL balance. This includes changes from fees, rent and account closure. Omitting `--pool` selects the highest 24-hour-volume eligible pool in the returned directory page paired with SOL, USDC or USDT. Pinning a pool makes the choice reproducible as liquidity moves. The selected venue is visible in the evidence.
 
-To run the regression checks and rebuild the three sample reports offline:
+To run the regression checks and rebuild the four sample reports offline:
 
 ```sh
 python -m unittest -v test_receipts

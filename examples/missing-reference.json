@@ -1,0 +1,47 @@
+{
+  "signature": "54aEjUBTwDCGBcof6X9jcGthEdan2nezMefM2cmpDVRNWTSSyaeEvhamb8Pg772Pzfa4VSiidug1dAxWv47Tmvch",
+  "block_time": "2026-12-10T02:31:04+00:00",
+  "slot": 479632277,
+  "commitment": "finalized",
+  "explorer": "https://explorer.solana.com/tx/54aEjUBTwDCGBcof6X9jcGthEdan2nezMefM2cmpDVRNWTSSyaeEvhamb8Pg772Pzfa4VSiidug1dAxWv47Tmvch",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "read_at": "2026-12-11T00:27:14+00:00",
+  "balance_change": {
+    "asset": "D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump",
+    "owner": "5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V",
+    "decimals": 6,
+    "delta_raw": "976870761923",
+    "delta": "976870.761923",
+    "accounts": [
+      {
+        "index": 29,
+        "before_raw": 134475429341329,
+        "after_raw": 135452300103252,
+        "address": "FESBmW1RaXfQbySEJtPcSNFFbkYzfKfWgb38sBR14dJj"
+      }
+    ],
+    "owner_in_account_keys": true,
+    "owner_signed": false,
+    "fee_payer": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+    "network_fee_lamports": 2100184
+  },
+  "pricing": {
+    "reference": {
+      "unavailable": "Source returned HTTP 404",
+      "source": "https://api.coingecko.com/api/v3/coins/solana/contract/D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false"
+    },
+    "candle": {
+      "pool": "5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V",
+      "name": "DEADFRESH / SOL",
+      "side": "base",
+      "minute": "2026-12-10T02:31:00+00:00",
+      "low": "0.00006082646481506198",
+      "high": "0.00008743307206812458",
+      "volume_usd": "8301.60493947458",
+      "source": "https://api.geckoterminal.com/api/v2/networks/solana/pools/5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V/ohlcv/minute?token=D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump&currency=usd&before_timestamp=1796869919&limit=2",
+      "pool_directory": null,
+      "net_usd_low": "59.41959502897214768906898754",
+      "net_usd_high": "85.41081172845742782628436734"
+    }
+  }
+}

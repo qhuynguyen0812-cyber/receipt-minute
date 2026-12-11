@@ -196,6 +196,14 @@ def report(client, signature, owner, asset, pool):
     for name, fn, args in (("reference",reference_quote,(mint,at)), ("candle",pool_candle,(mint,at,pool))):
         try:
             data = fn(client,*args)
+        except requests.HTTPError as exc:
+            response = exc.response
+            if response is None:
+                result["pricing"][name] = {"unavailable": str(exc)}
+            else:
+                result["pricing"][name] = {"unavailable": f"Source returned HTTP {response.status_code}",
+                                           "source": response.url}
+            continue
         except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
             result["pricing"][name] = {"unavailable":str(exc)}
             continue
