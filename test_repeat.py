@@ -1,4 +1,4 @@
-"""Checks for the later observation window and the two sample comparison."""
+"""Checks for the follow-up windows and three-sample comparison."""
 from copy import deepcopy
 from decimal import Decimal
 import json
@@ -70,9 +70,67 @@ class Repeat(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected source"):
             repeat.compare(self.a, self.b | {"sources": {"chart": "https://example.org/"}})
 
+    def test_prior_day(self):
+        prior = repeat.sample_windows()[-1]
+        blocks = prior["blocks"]
+        self.assertEqual([b["slot"] for b in blocks], list(range(480070000, 480185001, 5000)))
+        self.assertEqual([sum(b[key] for b in blocks) for key in ("transactions", "success", "with_usdc")],
+                         [8424, 5948, 532])
+        pair, windows = repeat.compare(self.a, self.b, prior)
+        self.assertEqual(self.pair, pair)
+        w = windows[2]
+        self.assertEqual((w["date"], w["max_age"], w["affected"]), ("2026-12-11", 3500, 23))
+        for name, expected in (("all", (99, 489, "100.00%")), ("dollar", (16, 241, "99.75%")),
+                               ("hundred", (4, 70, "91.79%")), ("omit", (46, 433, "99.77%"))):
+            v = w["stats"][name]
+            self.assertEqual((v["count"], v["population"], v["value_share"]), expected)
+            self.assertEqual(sum(name in e["views"] for e in w["records"]), v["count"])
+
+    def test_prior_signatures_cannot_recur(self):
+        for other in [self.a, self.b]:
+            prior = repeat.sample_windows()[-1]
+            prior["blocks"][0]["credits"][0]["signature"] = other["blocks"][0]["credits"][0]["signature"]
+            with self.assertRaisesRegex(ValueError, "Repeated transaction"):
+                repeat.compare(self.a, self.b, prior)
+
+    def test_parity_filter_changes_only_listed_cases_in_samples(self):
+        windows = repeat.compare(*repeat.sample_windows())[1]
+        changes = [e for w in windows for e in w["boundary"]]
+        self.assertEqual(sorted(e["cutoff"] for e in changes), [1, 1, 100, 100, 100])
+        for e in changes:
+            self.assertTrue(e["listed"])
+            self.assertEqual(Decimal(e["amount"]), e["cutoff"])
+            self.assertLess(Decimal(e["usd"]), e["cutoff"])
+            self.assertEqual(Decimal(e["price"]) * Decimal(e["amount"]), Decimal(e["usd"]))
+
+    def test_sensitivity_removes_largest_from_both_sums(self):
+        windows = repeat.compare(*repeat.sample_windows())[1]
+        self.assertEqual([w["residual"] for w in windows], ["99.50%", "99.54%", "99.14%"])
+        for win in windows:
+            values = [Decimal(e["value"]) for e in win["records"]]
+            values.remove(max(values))
+            self.assertEqual(win["residual"], repeat.ratio(sum(v for v in values if v >= 1), sum(values)))
+
+    def test_home_page_denominators(self):
+        windows = repeat.compare(*repeat.sample_windows())[1]
+        home = study.DATA.with_name("index.html").read_text(encoding="utf8")
+        self.assertIn(repeat.finding(windows), home)
+        self.assertIn("335 of 1,536", home)
+        self.assertIn("48 worth at least $1", home)
+        for w in windows:
+            self.assertIn(w["stats"]["dollar"]["value_share"], home)
+
+    def test_headline_cannot_silently_drift(self):
+        a, b, prior = repeat.sample_windows()
+        for block in prior["blocks"]:
+            for entry in block["credits"]:
+                entry["raw"] = "1200000"
+        with self.assertRaisesRegex(ValueError, "headline"):
+            repeat.render(a, b, prior)
+
     def test_render_reproducible(self):
         expected = study.DATA.with_name("repeat.html").read_text(encoding="utf8")
-        self.assertEqual(expected, repeat.render(self.a, self.b))
+        self.assertEqual(expected, repeat.render(*repeat.sample_windows()))
         self.assertNotIn("{{", expected)
         for name in ("index.html", "study.html"):
             self.assertIn('href="repeat.html"', study.DATA.with_name(name).read_text(encoding="utf8"))

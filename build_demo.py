@@ -79,11 +79,25 @@ def page(receipt, nav="", json_path=None):
     sheet = (ROOT / "report.css").read_text(encoding="utf-8")
     if 'class="finding"' in nav:
         sheet += """
-.finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
-.finding b { font: bold 22px/1.2 Georgia,serif; }
-.finding p { max-width:66ch; margin:5px 0 0; }
-.finding a { font-weight:650; display:block; padding:4px 0; }
-@media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
+.finding { background:#fffcf6; border-left:4px solid #ad4724; padding:18px 24px; margin-bottom:18px; }
+.finding .eyebrow { color:#745031; font-size:12px; letter-spacing:.065em; font-weight:650; text-transform:uppercase; }
+.finding h2 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
+.finding p { max-width:79ch; }
+.figures { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 9px; }
+.figures div { border-block:1px solid #c7d1c4; padding:9px 0; }
+.figures b,.figures span { display:block; font-variant-numeric:tabular-nums; }
+.figures b { font-size:28px; color:#164c47; }
+.figures span:last-child,.finding details { color:#465d56; font-size:14px; }
+.finding a { display:inline-block; font-weight:650; padding:7px 18px 7px 0; }
+.finding summary { padding:7px 0; }
+@media(max-width:680px) {
+.finding { padding:13px; }
+.figures { display:block; }
+.figures div { display:grid; grid-template-columns:5.2em 1fr; column-gap:9px; align-items:center; border-bottom:none; }
+.figures b { font-size:21px; grid-row:1/3; }
+.figures span { font-size:14px; }
+.finding a { padding-right:0; }
+}
 """
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,15 +148,8 @@ def main():
         (opts.output / evidence_name).write_bytes(src.read_bytes())
         nav = '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>"
         if filename == "index.html" and opts.output.resolve() == (ROOT / "demo").resolve():
-            from study import DATA, metrics
-            groups, _ = metrics(json.loads(DATA.read_bytes()))
-            all_rows, dollar = groups["all"], groups["dollar"]
-            nav += f"""<aside class="finding">
-            <div><b>What a wallet lookup misses</b>
-            <p>Checking only transaction account keys missed {all_rows['missing']} of {all_rows['n']} USDC credits in 24 sampled blocks.
-            At $1 or more, it missed {dollar['missing']} of {dollar['n']}.</p></div>
-            <div><a href="study.html">Explore the first 24 blocks →</a>
-            <a href="repeat.html">Compare 24 more blocks →</a></div></aside>"""
+            from repeat import compare, finding, sample_windows
+            nav += finding(compare(*sample_windows())[1])
         html = page(json.loads(src.read_bytes()), nav, evidence_name)
         (opts.output / filename).write_text(html, encoding="utf-8", newline="\n")
 

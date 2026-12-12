@@ -1,4 +1,4 @@
-"""Reproduce the two USDC samples. Only the explicit verification modes access the network."""
+"""Reproduce the USDC samples. Only the explicit verification modes access the network."""
 import argparse
 from decimal import Decimal
 import json
@@ -10,6 +10,7 @@ import receipt_minute as rm
 ROOT = Path(__file__).resolve().parent
 SLOTS = range(480475000, 480590001, 5000)
 LATER_SLOTS = range(480640000, 480755001, 5000)
+PRIOR_SLOTS = range(480070000, 480185001, 5000)
 GENESIS = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
 OPTIONS = {"transactionDetails": "accounts", "maxSupportedTransactionVersion": 1,
            "commitment": "finalized", "rewards": False, "encoding": "jsonParsed"}
@@ -145,10 +146,11 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--verify-chain", action="store_true", help="Re-query Solana and CoinGecko")
     modes.add_argument("--verify-blocks", action="store_true", help="Re-query only Solana. Prices stay unverified.")
-    parser.add_argument("--window", choices=["first", "second", "both"], default="first")
+    parser.add_argument("--window", choices=["first", "second", "both", "prior", "all"], default="first")
     args = parser.parse_args()
-    for name, path, slots in [("first", DATA, SLOTS), ("second", DATA.with_name("second.json"), LATER_SLOTS)]:
-        if args.window in (name, "both"):
+    for name, path, slots in [("first", DATA, SLOTS), ("second", DATA.with_name("second.json"), LATER_SLOTS),
+                              ("prior", DATA.with_name("prior.json"), PRIOR_SLOTS)]:
+        if args.window in (name, "all") or (args.window == "both" and name != "prior"):
             sample = json.loads(path.read_bytes())
             print(name, json.dumps(metrics(sample, slots)[0], indent=2))
             if args.verify_blocks:

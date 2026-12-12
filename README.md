@@ -6,18 +6,25 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 ## Does the finding repeat?
 
-[Compare both samples in the browser](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html) · [First sample](demo/sample.json) · [Second sample](demo/second.json)
+[Compare the three samples](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html) · [First sample](demo/sample.json) · [Later sample](demo/second.json) · [Prior day](demo/prior.json)
 
-For a payments reviewer, **sorting by value can make a long list of exceptions manageable**. We compared transaction account keys with actual net USDC increases by owner. Looking only at account keys missed some credits in both windows. A $1 filter kept less than 14% of the missed entries in each, but more than 99.6% of their dollar value. Keep the full ledger for reconciliation.
+**How can a reviewer prioritize 335 exceptions?** In 72 sampled Solana blocks, we counted 1,536 increases in USDC, one per owner per transaction. In 335 cases the owner did not appear in the transaction account keys. The 48 missed credits worth at least $1 account for over 99.6% of the missed value in each sample. Keep all entries for reconciliation. A balance increase can include a protocol or internal transfer.
 
-| 12 Dec 2026, UTC | Missed / all credits | Missed / all at least $1 | Missed value kept at $1 |
+![Three samples and the fraction of missed USDC value that a one-dollar review threshold keeps](output/playwright/comparison.png)
+
+| Sample, Dec 2026 UTC | Missed / all credits | Missed / all at least $1 | Missed value kept at $1 |
 | --- | ---: | ---: | ---: |
-| 04:43–11:33 | 90 / 380 | 12 / 134 | $2,545.27 of $2,554.98 (99.62%) |
-| 14:32–21:23 | 146 / 667 | 20 / 275 | $3,972.82 of $3,986.44 (99.66%) |
+| 12 Dec 04:43–11:33 | 90 / 380 | 12 / 134 | $2,545.27 of $2,554.98 (99.62%) |
+| 12 Dec 14:32–21:23 | 146 / 667 | 20 / 275 | $3,972.82 of $3,986.44 (99.66%) |
+| 11 Dec 04:35–11:26 | 99 / 489 | 16 / 241 | $4,285.15 of $4,296.09 (99.75%) |
 
-Expand the missed credits under either window to check a transaction, owner, block time and CoinGecko observation. The [repeat-owner check](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#omit) excludes the same two addresses in both windows, chosen by the highest omission counts in the first. That removes 41 and 76 omissions respectively, leaving 99.71% and 99.70% of the missed value.
+**Try to disprove it.** Open the comparison and expand the checks below the charts.
 
-For the second window we fixed 24 more slots before collecting the data, from 480,640,000 to 480,755,000 in steps of 5,000. All 24 were available. The second window contains 12,317 transactions, of which 7,630 succeeded. Of those, 894 included USDC balance records. It uses the same calculation as the first. Some owners recur across the two windows. These are within-day checks of a lookup method. An omission does not imply missing funds.
+- Remove the largest missed credit from each sample before calculating the shares. The remaining shares are 99.50%, 99.54% and 99.14%.
+- [Exclude two recurring owners](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#omit). We selected them by the highest omission counts in the first sample. That removes 41, 76 and 53 misses, leaving 99.71%, 99.70% and 99.77% of the original missed value.
+- Replace the recorded CoinGecko price with $1 per USDC. Five decisions change across the $1 and $100 thresholds, all for owners present in the keys. The comparison links to all five records.
+
+The two follow-ups each used 24 slots selected before reading that sample, spaced 5,000 apart. All were available. We checked slots 480,640,000–480,755,000 first (12,317 transactions, 7,630 successful, 894 with USDC records). Next we checked the previous day at a similar UTC hour to the first sample, slots 480,070,000–480,185,000 (8,424 transactions, 5,948 successful, 532 with USDC records). The previous day has coarser prices, up to 3,500 seconds old compared with 299 and 296 seconds for the 12 Dec samples. Some owners recur across samples. These results describe two dates, and the timestamps refer to market observations and can differ from execution prices.
 
 ## What a wallet lookup misses
 
@@ -35,7 +42,7 @@ Run these commands with Python 3.10+ from the repository root. The first command
 
 ```sh
 python -m pip install -r requirements.txt
-python study.py --window both
+python study.py --window all
 python build_study.py
 python repeat.py
 python build_demo.py
@@ -46,10 +53,10 @@ Open `demo/study.html` and choose **Inspect all 24 blocks**. Select a bar to che
 
 Omissions occurred in **22 of 24 blocks**. Leaving out one block at a time puts the overall miss rate between **22.95% and 24.65%**. This checks sensitivity to a single block within this sample. It gives no statistical confidence interval for other periods.
 
-Open `demo/repeat.html` to compare the two windows offline. The two optional checks below read public endpoints. Pick `first`, `second` or `both` for the window. Allow a few minutes per run.
+Open `demo/repeat.html` to compare all three windows offline. The two optional checks below read public endpoints. Use `first`, `second`, `prior` or `all` for the window. The older `both` flag still selects the two December 12 samples. Allow a few minutes per run.
 
-- `python study.py --window both --verify-blocks` checks the mainnet genesis, all 48 finalized blocks, the owner balances and key membership. It does not verify the stored prices.
-- `python study.py --window both --verify-chain` also checks the mint mapping, CoinGecko observations and timestamps. [Historical intervals and values can change](https://docs.coingecko.com/reference/coins-id-market-chart-range). A different price or timestamp stops this strict check. Neither command overwrites the captured evidence.
+- `python study.py --window all --verify-blocks` checks the mainnet genesis, all 72 finalized blocks, the owner balances and key membership. It does not verify the stored prices.
+- `python study.py --window all --verify-chain` also checks the mint mapping, CoinGecko observations and timestamps. [Historical intervals and values can change](https://docs.coingecko.com/reference/coins-id-market-chart-range). A different price or timestamp stops this strict check. Neither command overwrites the captured evidence.
 
 ## Four reports from three transactions
 
@@ -109,4 +116,4 @@ The CLI checks successful finalized signature status, reads the parsed mainnet t
 
 ## Build disclosure
 
-This project was built with AI assistance for the December 2026 Long Tail Analytics, Data & Media track. Both the receipt processor and the HTML evidence viewer were created during the event. The screenshots and narrated walkthrough use the bundled mainnet examples.
+This project was built with AI assistance for the December 2026 Long Tail Analytics, Data & Media track. Both the receipt processor and the HTML evidence viewer were created during the event. The video covers the four receipt reports. The follow-up study above uses additional mainnet evidence.

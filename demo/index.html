@@ -37,18 +37,46 @@ summary { cursor: pointer; color: #075e63; width: fit-content; }
 footer { background: #f5f4ec; font-size: 15px; }
 @media(max-width: 650px) { main { width: min(100% - 16px, 1080px); } .prices { grid-template-columns: 1fr; gap: 15px; } .hero, section, footer { padding: 16px; } .hero { align-items: flex-start; flex-direction: column; gap: 5px; } .slot { text-align: left; padding: 0; } .slot br { display: none; } nav a { padding: 7px; } td.address { min-width: 110px; } }
 
-.finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
-.finding b { font: bold 22px/1.2 Georgia,serif; }
-.finding p { max-width:66ch; margin:5px 0 0; }
-.finding a { font-weight:650; display:block; padding:4px 0; }
-@media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
+.finding { background:#fffcf6; border-left:4px solid #ad4724; padding:18px 24px; margin-bottom:18px; }
+.finding .eyebrow { color:#745031; font-size:12px; letter-spacing:.065em; font-weight:650; text-transform:uppercase; }
+.finding h2 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
+.finding p { max-width:79ch; }
+.figures { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 9px; }
+.figures div { border-block:1px solid #c7d1c4; padding:9px 0; }
+.figures b,.figures span { display:block; font-variant-numeric:tabular-nums; }
+.figures b { font-size:28px; color:#164c47; }
+.figures span:last-child,.finding details { color:#465d56; font-size:14px; }
+.finding a { display:inline-block; font-weight:650; padding:7px 18px 7px 0; }
+.finding summary { padding:7px 0; }
+@media(max-width:680px) {
+.finding { padding:13px; }
+.figures { display:block; }
+.figures div { display:grid; grid-template-columns:5.2em 1fr; column-gap:9px; align-items:center; border-bottom:none; }
+.figures b { font-size:21px; grid-row:1/3; }
+.figures span { font-size:14px; }
+.finding a { padding-right:0; }
+}
 </style></head>
-<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav><aside class="finding">
-            <div><b>What a wallet lookup misses</b>
-            <p>Checking only transaction account keys missed 90 of 380 USDC credits in 24 sampled blocks.
-            At $1 or more, it missed 12 of 134.</p></div>
-            <div><a href="study.html">Explore the first 24 blocks →</a>
-            <a href="repeat.html">Compare 24 more blocks →</a></div></aside>
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav><aside class="finding" aria-label="Solana USDC study">
+    <div class="eyebrow">Solana USDC · 72 sampled blocks · December 2026</div>
+    <h2>Which credits would a wallet search miss?</h2>
+    <p>Checking transaction keys alone missed 335 of 1,536 owner balance increases. Review the 48 worth at least $1 first.
+    Here’s how much of the missed value that covers in each sample.</p>
+    <div class="figures"><div><b>99.62%</b>
+        <span>12 of 90 misses</span>
+        <span>12 Dec · 04:43 UTC</span></div><div><b>99.66%</b>
+        <span>20 of 146 misses</span>
+        <span>12 Dec · 14:32 UTC</span></div><div><b>99.75%</b>
+        <span>16 of 99 misses</span>
+        <span>11 Dec · 04:35 UTC</span></div></div>
+    <a href="repeat.html">Compare samples and inspect transactions →</a>
+    <a href="study.html">Explore the first 24 blocks →</a>
+    <details><summary>What counts as a miss?</summary>
+    <p>A credit is a net USDC increase for an owner in one successful transaction.
+    We flag it when the owner is absent from the transaction keys. The funds still arrived.
+    In the first sample, the lookup missed 90 of 380 increases overall
+    and 12 of 134 worth at least $1.
+    Keep every entry for reconciliation. Dollar values use <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> prices.</p></details></aside>
 <article><div class="hero"><div><h1>Owner balance change</h1>
 <div class="amount">+123.151705 <small>JUP</small></div>
 <p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot <br><b>479,633,057</b></div></div>
