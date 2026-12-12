@@ -55,7 +55,7 @@ def render(sample):
 <body><main><header><b>Receipt Minute</b><a href="index.html">Sample receipts ↗</a></header>
 <article><div class="intro"><div class="kicker">Field study &nbsp; / &nbsp; Solana USDC &nbsp; · &nbsp; 12 Dec 2026</div>
 <h1>What a wallet lookup misses</h1>
-<p>In 24 sampled blocks, {groups['all']['missing']} of {len(rows)} USDC credits belonged to owners absent from the transaction’s account list. A search for the owner address alone would miss them.</p></div>
+<p>Searching only the account keys in {len(blocks)} sampled blocks misses {groups['all']['missing']} of {len(rows)} USDC credits ({groups['all']['count_pct']}). For credits worth at least $1 it misses {groups['dollar']['missing']} of {groups['dollar']['n']} ({groups['dollar']['count_pct']}). These rates describe this sample only.</p></div>
 <section><h2>How much slips past an owner filter?</h2>
 <p>Compare a count of credits with their value at the latest CoinGecko observation at or before each block.</p>
 <fieldset><legend>Choose a sample</legend>{radios}</fieldset>
