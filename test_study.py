@@ -95,6 +95,42 @@ class PublishedSample(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.metrics(self.data)
 
+
+    def test_sample_omissions_survive_removing_one_block(self):
+        groups, rows = study.metrics(self.data)
+        blocks = html.spread(self.data["blocks"], rows)
+        self.assertEqual(sum(bool(b["lost"]) for b in blocks), 22)
+        rates = [b["without"] for b in blocks]
+        self.assertEqual((f"{min(rates):.2f}", f"{max(rates):.2f}"), ("22.95", "24.65"))
+        self.assertEqual(max(b["example"][1] for b in blocks if b["example"]), next(r[1] for r in rows if not r[2]))
+
+    def test_bar_counts_match_every_filter(self):
+        groups, rows = study.metrics(self.data)
+        views = study.selections(rows)
+        groups["par"], at_par = html.at_par(self.data)
+        views["par"] = study.selections(at_par)["hundred"]
+        for key, subset in views.items():
+            with self.subTest(key=key):
+                blocks = html.spread(self.data["blocks"], subset)
+                self.assertEqual(sum(b["n"] for b in blocks), groups[key]["n"])
+                self.assertEqual(sum(b["lost"] for b in blocks), groups[key]["missing"])
+                for b in blocks:
+                    found = [row for row in subset if row[-1]["slot"] == b["slot"] and not row[2]]
+                    self.assertEqual(len(found), b["lost"])
+                    self.assertEqual(max(found, key=lambda row: row[0], default=None), b["example"])
+
+    def test_empty_cutoff_has_no_rate_or_example(self):
+        for b in html.spread(self.data["blocks"], []):
+            self.assertIsNone(b["example"])
+            self.assertIsNone(b["without"])
+
+    def test_home_page_matches_both_populations(self):
+        groups, _ = study.metrics(self.data)
+        home = study.DATA.with_name("index.html").read_text(encoding="utf8")
+        for k in ("all", "dollar"):
+            self.assertIn(f"{groups[k]['missing']} of {groups[k]['n']}", home)
+        self.assertIn('href="study.html"', home)
+
     def test_html_matches_evidence(self):
         self.assertEqual(study.DATA.with_name("study.html").read_text(encoding="utf8"),
                          html.render(self.data) + "\n")

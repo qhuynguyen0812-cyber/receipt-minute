@@ -36,11 +36,21 @@ th:first-child, td:first-child { text-align: left; }
 summary { cursor: pointer; color: #075e63; width: fit-content; }
 footer { background: #f5f4ec; font-size: 15px; }
 @media(max-width: 650px) { main { width: min(100% - 16px, 1080px); } .prices { grid-template-columns: 1fr; gap: 15px; } .hero, section, footer { padding: 16px; } .hero { align-items: flex-start; flex-direction: column; gap: 5px; } .slot { text-align: left; padding: 0; } .slot br { display: none; } nav a { padding: 7px; } td.address { min-width: 110px; } }
+
+.finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
+.finding b { font: bold 22px/1.2 Georgia,serif; }
+.finding p { max-width:66ch; margin:5px 0 0; }
+.finding a { font-weight:650; }
+@media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
 </style></head>
-<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a><a href="study.html"><b>24-block study →</b></a></nav>
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav><aside class="finding">
+            <div><b>What a wallet lookup misses</b>
+            <p>Checking only transaction account keys missed 90 of 380 USDC credits in 24 sampled blocks.
+            At $1 or more, it missed 12 of 134.</p></div>
+            <a href="study.html">Explore the 24-block study →</a></aside>
 <article><div class="hero"><div><h1>Owner balance change</h1>
 <div class="amount">+123.151705 <small>JUP</small></div>
-<p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot<br><b>479,633,057</b></div></div>
+<p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot <br><b>479,633,057</b></div></div>
 <section><div class="prices"><div><h2>Reference before receipt</h2><strong>$25.20</strong><p>Observed 232 seconds before the receipt. <a href="https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart/range?vs_currency=usd&amp;from=1796855632&amp;to=1796870033">CoinGecko observation</a></p></div><div><h2>Pool range in receipt minute</h2><strong>$25.26 – $25.55</strong><p>JUP / SOL · volume $21,362.46. <a href="https://api.geckoterminal.com/api/v2/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/minute?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&amp;currency=usd&amp;before_timestamp=1796870039&amp;limit=2">GeckoTerminal candle</a></p></div></div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt.</p></section>
 <section><h2>Where the balance changed</h2>
 <p class="owner">Owner <code>CcXcW9Ad7DpvcWjv7iDz6RUUdmBSP8dXZS9EbQktQzXq</code></p>

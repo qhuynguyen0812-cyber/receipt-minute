@@ -23,7 +23,11 @@ python build_study.py
 python -m unittest discover -v
 ```
 
-Open `demo/study.html`. The filters work offline. To check the saved results against the public providers, run `python study.py --verify-chain`. It checks the mainnet genesis and mint, re-reads the historical CoinGecko series and all 24 finalized blocks, and compares every row. Expect roughly two minutes. Historical granularity, retention and rate limits may change. A failed request leaves the saved evidence unchanged.
+Open `demo/study.html` and choose **Inspect all 24 blocks**. Select a bar to check the count and follow a missed credit to its Solana transaction. The filters and counts work offline. Share the address bar link to reproduce a filter, for example [credits worth at least $1](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/study.html#view-dollar).
+
+Omissions occurred in **22 of 24 blocks**. Leaving out one block at a time puts the overall miss rate between **22.95% and 24.65%**. This checks sensitivity to a single block within this sample. It gives no statistical confidence interval for other periods.
+
+To check the saved results against the public providers, run `python study.py --verify-chain`. It checks the mainnet genesis and mint, re-reads the historical CoinGecko series and all 24 finalized blocks, and compares every row. Expect roughly two minutes. Historical granularity, retention and rate limits may change. A failed request leaves the saved evidence unchanged.
 
 ## Four reports from three transactions
 

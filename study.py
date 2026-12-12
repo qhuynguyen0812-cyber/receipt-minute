@@ -102,9 +102,12 @@ def metrics(sample):
             return f"{100 * Decimal(n) / d:.1f}%" if d else "n/a"
         return dict(n=len(items), missing=len(kept), count_pct=pct(len(kept), len(items)),
                     value=f"{total:,.2f}", absent=f"{missed:,.2f}", value_pct=pct(missed, total))
-    groups = {"all": totals(rows), "dollar": totals([r for r in rows if r[0] >= 1]),
-              "hundred": totals([r for r in rows if r[0] >= 100]), "trim": totals(rows[1:])}
-    return groups, rows
+    return {key: totals(items) for key, items in selections(rows).items()}, rows
+
+
+def selections(rows):
+    return {"all": rows, "dollar": [r for r in rows if r[0] >= 1],
+            "hundred": [r for r in rows if r[0] >= 100], "trim": rows[1:]}
 
 
 def verify(sample):

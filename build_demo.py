@@ -77,13 +77,21 @@ def page(receipt, nav="", json_path=None):
     explorer = link(receipt["explorer"], "Open transaction ↗")
     evidence = f' · <a href="{escape(json_path, quote=True)}">Evidence JSON</a>' if json_path else ""
     sheet = (ROOT / "report.css").read_text(encoding="utf-8")
+    if 'class="finding"' in nav:
+        sheet += """
+.finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
+.finding b { font: bold 22px/1.2 Georgia,serif; }
+.finding p { max-width:66ch; margin:5px 0 0; }
+.finding a { font-weight:650; }
+@media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
+"""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(symbol)} balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>{sheet}</style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header>{nav}
 <article><div class="hero"><div><h1>Owner balance change</h1>
 <div class="amount">{signed} <small>{escape(symbol)}</small></div>
-<p>{when}</p></div><div class="slot">Finalized slot<br><b>{receipt["slot"]:,}</b></div></div>
+<p>{when}</p></div><div class="slot">Finalized slot <br><b>{receipt["slot"]:,}</b></div></div>
 <section>{pricing_block(receipt["pricing"], delta)}</section>
 <section><h2>Where the balance changed</h2>
 <p class="owner">Owner <code>{escape(c["owner"])}</code></p>
@@ -119,12 +127,23 @@ def main():
             current = ' aria-current="page"' if href == filename else ""
             links.append(f'<a{current} href="{href}">{label}</a>')
         if opts.output.resolve() == (ROOT / "demo").resolve():
-            links.append('<a href="study.html"><b>24-block study →</b></a>')
+            if filename != "index.html":
+                links.append('<a href="study.html"><b>24-block study →</b></a>')
         src = ROOT / "examples" / (slug + ".json")
         evidence_name = slug + ".json"
         (opts.output / evidence_name).write_bytes(src.read_bytes())
-        html = page(json.loads(src.read_bytes()), '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>", evidence_name)
-        (opts.output / filename).write_text(html, encoding="utf-8")
+        nav = '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>"
+        if filename == "index.html" and opts.output.resolve() == (ROOT / "demo").resolve():
+            from study import DATA, metrics
+            groups, _ = metrics(json.loads(DATA.read_bytes()))
+            all_rows, dollar = groups["all"], groups["dollar"]
+            nav += f"""<aside class="finding">
+            <div><b>What a wallet lookup misses</b>
+            <p>Checking only transaction account keys missed {all_rows['missing']} of {all_rows['n']} USDC credits in 24 sampled blocks.
+            At $1 or more, it missed {dollar['missing']} of {dollar['n']}.</p></div>
+            <a href="study.html">Explore the 24-block study →</a></aside>"""
+        html = page(json.loads(src.read_bytes()), nav, evidence_name)
+        (opts.output / filename).write_text(html, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

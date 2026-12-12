@@ -68,32 +68,316 @@ details p { margin-top:12px; }
 summary { font-weight:600; }
 code { display:block; margin-top:10px; }
 @media(max-width:650px) { .examples { grid-template-columns:100%; } .intro { padding:22px 16px; } .intro p { font-size:16px; } label span { font-size:14px; padding:9px 10px; } header {gap:8px;} header b {font-size:26px;} }
+
+.spread { margin-top: 22px; }
+.spread h3 { font: bold 21px Georgia, serif; margin: 0; }
+.spread details { margin: 10px 0; }
+.legend { color: #445555; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.legend b, .legend em { font-style: normal; font-weight: 600; }
+.legend b::before, .legend em::before { content:""; display:inline-block; width:11px; height:11px; margin-right:5px; background:#26655f; }
+.legend em::before { background:#bf4f23; }
+.columns { display: grid; grid-template-columns: repeat(24,minmax(0,1fr)); margin: 8px 0; }
+.columns button { padding: 3px; border: 0; color: #173e3d; background: transparent; cursor: pointer; font: 13px/1.7 "Segoe UI",sans-serif; font-variant-numeric: tabular-nums; }
+.columns button:hover, .columns button[aria-pressed=true] { background: #e2ecdb; box-shadow: inset 0 -3px #194d4a; }
+.columns button:focus-visible { outline: 2px solid #17494a; }
+.stack { height: 110px; display: flex; flex-direction: column; justify-content: end; border-bottom: 1px solid #6f8481; }
+.stack i { background: #26655f; }
+.stack i + i { background: #bf4f23; }
+.readout { background: #eff3e9; padding: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.readout a { display:block; margin-top:4px; }
+@media(max-width:780px) { .columns { grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: 6px; } .stack { height: 70px; } }
+@media(max-width:410px) { .columns { grid-template-columns: repeat(8,minmax(0,1fr)); } .stack { height: 48px; } }
 </style></head>
 <body><main><header><b>Receipt Minute</b><a href="index.html">Sample receipts ↗</a></header>
 <article><div class="intro"><div class="kicker">Field study &nbsp; / &nbsp; Solana USDC &nbsp; · &nbsp; 12 Dec 2026</div>
 <h1>What a wallet lookup misses</h1>
 <p>Searching only the account keys in 24 sampled blocks misses 90 of 380 USDC credits (23.7%). For credits worth at least $1 it misses 12 of 134 (9.0%). These rates describe this sample only.</p></div>
 <section><h2>How much slips past an owner filter?</h2>
-<p>Compare a count of credits with their value at the latest CoinGecko observation at or before each block.</p>
+<p>Compare counts with dollar values. Each filter has its own link in the address bar.</p>
 <fieldset><legend>Choose a sample</legend><label><input type="radio" name="view" value="all" checked><span>All credits</span></label><label><input type="radio" name="view" value="dollar"><span>≥ $1</span></label><label><input type="radio" name="view" value="hundred"><span>≥ $100</span></label><label><input type="radio" name="view" value="par"><span>≥ $100 at par</span></label><label><input type="radio" name="view" value="trim"><span>Exclude largest</span></label></fieldset>
 <div aria-live="polite"><div id="all" class="panel"><div class="measure"><div><b>Credits missed</b><strong>23.7%</strong></div>
         <div class="track"><div style="width:23.7%"></div></div><p>90 of 380 positive changes</p></div><div class="measure"><div><b>Value missed</b><strong>10.3%</strong></div>
         <div class="track"><div style="width:10.3%"></div></div><p>$2,554.98 of $24,716.77</p></div>
-        <p class="note">78 of the 90 omissions were under $1. Count and dollar exposure tell different stories.</p></div><div id="dollar" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>9.0%</strong></div>
+        <p class="note">78 of the 90 omissions were under $1. Count and dollar exposure tell different stories.</p><div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>22 of 24 sampled blocks</b>. Leave out any one block and the overall miss rate ranges from <b>22.95% to 24.65%</b>.</p>
+    <details><summary>Inspect all 24 blocks</summary>
+    <p class="legend">Credits per block · 0 to 43 <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns"><button type="button" aria-label="Block 1, slot 480,475,000. Missed 12 of 43 credits." title="Block 1, slot 480,475,000. Missed 12 of 43 credits." data-time="04:43:19" data-slot="480,475,000" data-n="43" data-missed="12" data-tx="5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo" data-amount="599.400001">
+        <span class="stack"><i style="height:72.09%"></i>
+        <i style="height:27.91%"></i></span>1</button><button type="button" aria-label="Block 2, slot 480,480,000. Missed 4 of 17 credits." title="Block 2, slot 480,480,000. Missed 4 of 17 credits." data-time="05:01:11" data-slot="480,480,000" data-n="17" data-missed="4" data-tx="5L8SKCSHmXFN2dY4vSwNt88XCZnwFJ3gx583hA34mkBCkAk6Hmd6Va9qth19sMVdcVRiNT8kCGKAiQsK3Zgx38yw" data-amount="0.258812">
+        <span class="stack"><i style="height:30.23%"></i>
+        <i style="height:9.30%"></i></span>2</button><button type="button" aria-label="Block 3, slot 480,485,000. Missed 2 of 12 credits." title="Block 3, slot 480,485,000. Missed 2 of 12 credits." data-time="05:19:06" data-slot="480,485,000" data-n="12" data-missed="2" data-tx="4moGDHixqVAveAb27sQtrE9r9uZHq6QagSvAqEVzQoqpWosEcawnaAP664TERzpmZvLAbr7dEgGTa8vNCqcPXMHa" data-amount="0.950000">
+        <span class="stack"><i style="height:23.26%"></i>
+        <i style="height:4.65%"></i></span>3</button><button type="button" aria-label="Block 4, slot 480,490,000. Missed 2 of 10 credits." title="Block 4, slot 480,490,000. Missed 2 of 10 credits." data-time="05:36:50" data-slot="480,490,000" data-n="10" data-missed="2" data-tx="3u4sRVPrTbJqT4RJ5mR88FSgwXx31juZ2KfdqvzoxkTi4LnB89NE5DrezPFR7spj9GEF5J1MQTNVRnqedTHzzZ7z" data-amount="20.722983">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:4.65%"></i></span>4</button><button type="button" aria-label="Block 5, slot 480,495,000. Missed 2 of 8 credits." title="Block 5, slot 480,495,000. Missed 2 of 8 credits." data-time="05:54:42" data-slot="480,495,000" data-n="8" data-missed="2" data-tx="2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef" data-amount="0.142500">
+        <span class="stack"><i style="height:13.95%"></i>
+        <i style="height:4.65%"></i></span>5</button><button type="button" aria-label="Block 6, slot 480,500,000. Missed 5 of 25 credits." title="Block 6, slot 480,500,000. Missed 5 of 25 credits." data-time="06:12:31" data-slot="480,500,000" data-n="25" data-missed="5" data-tx="Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX" data-amount="508.249808">
+        <span class="stack"><i style="height:46.51%"></i>
+        <i style="height:11.63%"></i></span>6</button><button type="button" aria-label="Block 7, slot 480,505,000. Missed 1 of 6 credits." title="Block 7, slot 480,505,000. Missed 1 of 6 credits." data-time="06:30:22" data-slot="480,505,000" data-n="6" data-missed="1" data-tx="2NZxJkXzBj7PmsEgwZv9znzBPSu5DACDtaz7nwZq2du2ekdHraYKwT2RtTpmxpejppidvtRvF4rUeECHCuzdnt2t" data-amount="0.000075">
+        <span class="stack"><i style="height:11.63%"></i>
+        <i style="height:2.33%"></i></span>7</button><button type="button" aria-label="Block 8, slot 480,510,000. Missed 5 of 11 credits." title="Block 8, slot 480,510,000. Missed 5 of 11 credits." data-time="06:48:10" data-slot="480,510,000" data-n="11" data-missed="5" data-tx="3PeUACjM25n87WWdhpYYmhCkJM6XrKnbe8xmmqtJeGETtsihKWVqpGafxahTJxd2p9MDyvvJVQm7aLZumH7H8Yn" data-amount="9.780000">
+        <span class="stack"><i style="height:13.95%"></i>
+        <i style="height:11.63%"></i></span>8</button><button type="button" aria-label="Block 9, slot 480,515,000. Missed 7 of 26 credits." title="Block 9, slot 480,515,000. Missed 7 of 26 credits." data-time="07:06:02" data-slot="480,515,000" data-n="26" data-missed="7" data-tx="4SW2CaGDXUtR31Yidd8ixviqWPLoH6NG5hT4XcyCC4Ki3xuWPaGbX6pqd4H7LRS1BmAw3fcvfijmfYe9TZwqEfNc" data-amount="0.505841">
+        <span class="stack"><i style="height:44.19%"></i>
+        <i style="height:16.28%"></i></span>9</button><button type="button" aria-label="Block 10, slot 480,520,000. Missed 3 of 11 credits." title="Block 10, slot 480,520,000. Missed 3 of 11 credits." data-time="07:23:50" data-slot="480,520,000" data-n="11" data-missed="3" data-tx="FRummiUHpFDmpgj9BQxrFBaC8mqPKXYsjG5UXPTDTFbcJhbno9kxPfvcTvCtermkVMuMjL7t67MYuhD9pF6iE9n" data-amount="9.800000">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:6.98%"></i></span>10</button><button type="button" aria-label="Block 11, slot 480,525,000. Missed 3 of 27 credits." title="Block 11, slot 480,525,000. Missed 3 of 27 credits." data-time="07:41:37" data-slot="480,525,000" data-n="27" data-missed="3" data-tx="5qi4yMXozai2HCB9TvF2WHHGME1SLTEsjmY96tRsskUQr5R3W8bXFMZJnBC8MAWe65YcKm3zxpFYbxXppCFWmWdX" data-amount="0.805500">
+        <span class="stack"><i style="height:55.81%"></i>
+        <i style="height:6.98%"></i></span>11</button><button type="button" aria-label="Block 12, slot 480,530,000. Missed 6 of 14 credits." title="Block 12, slot 480,530,000. Missed 6 of 14 credits." data-time="07:59:20" data-slot="480,530,000" data-n="14" data-missed="6" data-tx="2Y8cv7d8eMikEQuKCeVqnyLkmabPLuh32zRZQ9PMYzAThRtmyCMUytdoXKaanvztHtA53Qvug4P8bXxF9eY3xGCV" data-amount="0.950000">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:13.95%"></i></span>12</button><button type="button" aria-label="Block 13, slot 480,535,000. Missed 4 of 21 credits." title="Block 13, slot 480,535,000. Missed 4 of 21 credits." data-time="08:17:09" data-slot="480,535,000" data-n="21" data-missed="4" data-tx="5Mjd27ZjF8aBBnGtHMEchmEeHC7uTMhh8tgqKtQLetaMmooqMxmZTLJgomoqYTg4M6A9jnyq8WQdgDwwhYZWwiUn" data-amount="0.261187">
+        <span class="stack"><i style="height:39.53%"></i>
+        <i style="height:9.30%"></i></span>13</button><button type="button" aria-label="Block 14, slot 480,540,000. Missed 0 of 7 credits." title="Block 14, slot 480,540,000. Missed 0 of 7 credits." data-time="08:34:59" data-slot="480,540,000" data-n="7" data-missed="0">
+        <span class="stack"><i style="height:16.28%"></i>
+        <i style="height:0.00%"></i></span>14</button><button type="button" aria-label="Block 15, slot 480,545,000. Missed 7 of 24 credits." title="Block 15, slot 480,545,000. Missed 7 of 24 credits." data-time="08:52:47" data-slot="480,545,000" data-n="24" data-missed="7" data-tx="3KqacRa8iUPmJTAZMkHatonUZgnB2q4MCs8cSnrhxTfZaamV9m8Zt8LXkXtkc9KGYwBKjnJaraSZN4JQKdTsZSYR" data-amount="22.998764">
+        <span class="stack"><i style="height:39.53%"></i>
+        <i style="height:16.28%"></i></span>15</button><button type="button" aria-label="Block 16, slot 480,550,000. Missed 4 of 9 credits." title="Block 16, slot 480,550,000. Missed 4 of 9 credits." data-time="09:10:42" data-slot="480,550,000" data-n="9" data-missed="4" data-tx="5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F" data-amount="222.434000">
+        <span class="stack"><i style="height:11.63%"></i>
+        <i style="height:9.30%"></i></span>16</button><button type="button" aria-label="Block 17, slot 480,555,000. Missed 2 of 11 credits." title="Block 17, slot 480,555,000. Missed 2 of 11 credits." data-time="09:28:33" data-slot="480,555,000" data-n="11" data-missed="2" data-tx="4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w" data-amount="500.010000">
+        <span class="stack"><i style="height:20.93%"></i>
+        <i style="height:4.65%"></i></span>17</button><button type="button" aria-label="Block 18, slot 480,560,000. Missed 4 of 18 credits." title="Block 18, slot 480,560,000. Missed 4 of 18 credits." data-time="09:46:21" data-slot="480,560,000" data-n="18" data-missed="4" data-tx="66FeW7Vqd22f1kTqNiqNgztKxUKGzM4CZPs9LjdkxSPXjDpTDT5oHt47Tw5MN47EpcZBwEkCfwFvVVWTsbg5FktZ" data-amount="24.000000">
+        <span class="stack"><i style="height:32.56%"></i>
+        <i style="height:9.30%"></i></span>18</button><button type="button" aria-label="Block 19, slot 480,565,000. Missed 3 of 19 credits." title="Block 19, slot 480,565,000. Missed 3 of 19 credits." data-time="10:04:15" data-slot="480,565,000" data-n="19" data-missed="3" data-tx="4AD1tqh5p3zXzP6XtnPs9RWvG5JJccN1ziLWs3WxDE173LigSGJ4zWTiutfyicRgyBkkH2WXsyuKxAS2dUHbPT5c" data-amount="8.000000">
+        <span class="stack"><i style="height:37.21%"></i>
+        <i style="height:6.98%"></i></span>19</button><button type="button" aria-label="Block 20, slot 480,570,000. Missed 3 of 14 credits." title="Block 20, slot 480,570,000. Missed 3 of 14 credits." data-time="10:22:05" data-slot="480,570,000" data-n="14" data-missed="3" data-tx="5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv" data-amount="0.190000">
+        <span class="stack"><i style="height:25.58%"></i>
+        <i style="height:6.98%"></i></span>20</button><button type="button" aria-label="Block 21, slot 480,575,000. Missed 3 of 10 credits." title="Block 21, slot 480,575,000. Missed 3 of 10 credits." data-time="10:40:04" data-slot="480,575,000" data-n="10" data-missed="3" data-tx="3FqwcHZtQyNbZXjooRsWamGmm7WzgNEfVDYX1MVJDXWixHdU3JrXxQVRhrJGmNYAug6dpbGhcNUKZxsXoAWN1FiU" data-amount="20.780036">
+        <span class="stack"><i style="height:16.28%"></i>
+        <i style="height:6.98%"></i></span>21</button><button type="button" aria-label="Block 22, slot 480,580,000. Missed 1 of 11 credits." title="Block 22, slot 480,580,000. Missed 1 of 11 credits." data-time="10:57:54" data-slot="480,580,000" data-n="11" data-missed="1" data-tx="4x1t4TLRLWkaN9v5gMcEBN9ErVhwhXPA86eUfqdHh3EZZFnTk2d52xoZzarWMEsuHmFBMXdjb6r8pu7cdq8fj5rC" data-amount="0.007142">
+        <span class="stack"><i style="height:23.26%"></i>
+        <i style="height:2.33%"></i></span>22</button><button type="button" aria-label="Block 23, slot 480,585,000. Missed 7 of 22 credits." title="Block 23, slot 480,585,000. Missed 7 of 22 credits." data-time="11:15:47" data-slot="480,585,000" data-n="22" data-missed="7" data-tx="2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd" data-amount="599.445661">
+        <span class="stack"><i style="height:34.88%"></i>
+        <i style="height:16.28%"></i></span>23</button><button type="button" aria-label="Block 24, slot 480,590,000. Missed 0 of 4 credits." title="Block 24, slot 480,590,000. Missed 0 of 4 credits." data-time="11:33:40" data-slot="480,590,000" data-n="4" data-missed="0">
+        <span class="stack"><i style="height:9.30%"></i>
+        <i style="height:0.00%"></i></span>24</button></div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div></div><div id="dollar" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>9.0%</strong></div>
         <div class="track"><div style="width:9.0%"></div></div><p>12 of 134 positive changes</p></div><div class="measure"><div><b>Value missed</b><strong>10.3%</strong></div>
         <div class="track"><div style="width:10.3%"></div></div><p>$2,545.27 of $24,682.74</p></div>
-        <p class="note">The small entries disappear, yet almost all of the missing dollar value remains.</p></div><div id="hundred" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>20.8%</strong></div>
+        <p class="note">The small entries disappear, yet almost all of the missing dollar value remains.</p><div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>12 of 24 sampled blocks</b>. Leave out any one block and the overall miss rate ranges from <b>8.27% to 9.92%</b>.</p>
+    <details><summary>Inspect all 24 blocks</summary>
+    <p class="legend">Credits per block · 0 to 15 <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns"><button type="button" aria-label="Block 1, slot 480,475,000. Missed 1 of 15 credits." title="Block 1, slot 480,475,000. Missed 1 of 15 credits." data-time="04:43:19" data-slot="480,475,000" data-n="15" data-missed="1" data-tx="5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo" data-amount="599.400001">
+        <span class="stack"><i style="height:93.33%"></i>
+        <i style="height:6.67%"></i></span>1</button><button type="button" aria-label="Block 2, slot 480,480,000. Missed 0 of 10 credits." title="Block 2, slot 480,480,000. Missed 0 of 10 credits." data-time="05:01:11" data-slot="480,480,000" data-n="10" data-missed="0">
+        <span class="stack"><i style="height:66.67%"></i>
+        <i style="height:0.00%"></i></span>2</button><button type="button" aria-label="Block 3, slot 480,485,000. Missed 0 of 7 credits." title="Block 3, slot 480,485,000. Missed 0 of 7 credits." data-time="05:19:06" data-slot="480,485,000" data-n="7" data-missed="0">
+        <span class="stack"><i style="height:46.67%"></i>
+        <i style="height:0.00%"></i></span>3</button><button type="button" aria-label="Block 4, slot 480,490,000. Missed 1 of 2 credits." title="Block 4, slot 480,490,000. Missed 1 of 2 credits." data-time="05:36:50" data-slot="480,490,000" data-n="2" data-missed="1" data-tx="3u4sRVPrTbJqT4RJ5mR88FSgwXx31juZ2KfdqvzoxkTi4LnB89NE5DrezPFR7spj9GEF5J1MQTNVRnqedTHzzZ7z" data-amount="20.722983">
+        <span class="stack"><i style="height:6.67%"></i>
+        <i style="height:6.67%"></i></span>4</button><button type="button" aria-label="Block 5, slot 480,495,000. Missed 0 of 2 credits." title="Block 5, slot 480,495,000. Missed 0 of 2 credits." data-time="05:54:42" data-slot="480,495,000" data-n="2" data-missed="0">
+        <span class="stack"><i style="height:13.33%"></i>
+        <i style="height:0.00%"></i></span>5</button><button type="button" aria-label="Block 6, slot 480,500,000. Missed 1 of 12 credits." title="Block 6, slot 480,500,000. Missed 1 of 12 credits." data-time="06:12:31" data-slot="480,500,000" data-n="12" data-missed="1" data-tx="Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX" data-amount="508.249808">
+        <span class="stack"><i style="height:73.33%"></i>
+        <i style="height:6.67%"></i></span>6</button><button type="button" aria-label="Block 7, slot 480,505,000. Missed 0 of 1 credits." title="Block 7, slot 480,505,000. Missed 0 of 1 credits." data-time="06:30:22" data-slot="480,505,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:6.67%"></i>
+        <i style="height:0.00%"></i></span>7</button><button type="button" aria-label="Block 8, slot 480,510,000. Missed 1 of 4 credits." title="Block 8, slot 480,510,000. Missed 1 of 4 credits." data-time="06:48:10" data-slot="480,510,000" data-n="4" data-missed="1" data-tx="3PeUACjM25n87WWdhpYYmhCkJM6XrKnbe8xmmqtJeGETtsihKWVqpGafxahTJxd2p9MDyvvJVQm7aLZumH7H8Yn" data-amount="9.780000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:6.67%"></i></span>8</button><button type="button" aria-label="Block 9, slot 480,515,000. Missed 0 of 13 credits." title="Block 9, slot 480,515,000. Missed 0 of 13 credits." data-time="07:06:02" data-slot="480,515,000" data-n="13" data-missed="0">
+        <span class="stack"><i style="height:86.67%"></i>
+        <i style="height:0.00%"></i></span>9</button><button type="button" aria-label="Block 10, slot 480,520,000. Missed 1 of 1 credits." title="Block 10, slot 480,520,000. Missed 1 of 1 credits." data-time="07:23:50" data-slot="480,520,000" data-n="1" data-missed="1" data-tx="FRummiUHpFDmpgj9BQxrFBaC8mqPKXYsjG5UXPTDTFbcJhbno9kxPfvcTvCtermkVMuMjL7t67MYuhD9pF6iE9n" data-amount="9.800000">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:6.67%"></i></span>10</button><button type="button" aria-label="Block 11, slot 480,525,000. Missed 0 of 13 credits." title="Block 11, slot 480,525,000. Missed 0 of 13 credits." data-time="07:41:37" data-slot="480,525,000" data-n="13" data-missed="0">
+        <span class="stack"><i style="height:86.67%"></i>
+        <i style="height:0.00%"></i></span>11</button><button type="button" aria-label="Block 12, slot 480,530,000. Missed 0 of 6 credits." title="Block 12, slot 480,530,000. Missed 0 of 6 credits." data-time="07:59:20" data-slot="480,530,000" data-n="6" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>12</button><button type="button" aria-label="Block 13, slot 480,535,000. Missed 0 of 4 credits." title="Block 13, slot 480,535,000. Missed 0 of 4 credits." data-time="08:17:09" data-slot="480,535,000" data-n="4" data-missed="0">
+        <span class="stack"><i style="height:26.67%"></i>
+        <i style="height:0.00%"></i></span>13</button><button type="button" aria-label="Block 14, slot 480,540,000. Missed 0 of 6 credits." title="Block 14, slot 480,540,000. Missed 0 of 6 credits." data-time="08:34:59" data-slot="480,540,000" data-n="6" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>14</button><button type="button" aria-label="Block 15, slot 480,545,000. Missed 1 of 6 credits." title="Block 15, slot 480,545,000. Missed 1 of 6 credits." data-time="08:52:47" data-slot="480,545,000" data-n="6" data-missed="1" data-tx="3KqacRa8iUPmJTAZMkHatonUZgnB2q4MCs8cSnrhxTfZaamV9m8Zt8LXkXtkc9KGYwBKjnJaraSZN4JQKdTsZSYR" data-amount="22.998764">
+        <span class="stack"><i style="height:33.33%"></i>
+        <i style="height:6.67%"></i></span>15</button><button type="button" aria-label="Block 16, slot 480,550,000. Missed 1 of 4 credits." title="Block 16, slot 480,550,000. Missed 1 of 4 credits." data-time="09:10:42" data-slot="480,550,000" data-n="4" data-missed="1" data-tx="5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F" data-amount="222.434000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:6.67%"></i></span>16</button><button type="button" aria-label="Block 17, slot 480,555,000. Missed 1 of 3 credits." title="Block 17, slot 480,555,000. Missed 1 of 3 credits." data-time="09:28:33" data-slot="480,555,000" data-n="3" data-missed="1" data-tx="4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w" data-amount="500.010000">
+        <span class="stack"><i style="height:13.33%"></i>
+        <i style="height:6.67%"></i></span>17</button><button type="button" aria-label="Block 18, slot 480,560,000. Missed 1 of 3 credits." title="Block 18, slot 480,560,000. Missed 1 of 3 credits." data-time="09:46:21" data-slot="480,560,000" data-n="3" data-missed="1" data-tx="66FeW7Vqd22f1kTqNiqNgztKxUKGzM4CZPs9LjdkxSPXjDpTDT5oHt47Tw5MN47EpcZBwEkCfwFvVVWTsbg5FktZ" data-amount="24.000000">
+        <span class="stack"><i style="height:13.33%"></i>
+        <i style="height:6.67%"></i></span>18</button><button type="button" aria-label="Block 19, slot 480,565,000. Missed 1 of 3 credits." title="Block 19, slot 480,565,000. Missed 1 of 3 credits." data-time="10:04:15" data-slot="480,565,000" data-n="3" data-missed="1" data-tx="4AD1tqh5p3zXzP6XtnPs9RWvG5JJccN1ziLWs3WxDE173LigSGJ4zWTiutfyicRgyBkkH2WXsyuKxAS2dUHbPT5c" data-amount="8.000000">
+        <span class="stack"><i style="height:13.33%"></i>
+        <i style="height:6.67%"></i></span>19</button><button type="button" aria-label="Block 20, slot 480,570,000. Missed 0 of 3 credits." title="Block 20, slot 480,570,000. Missed 0 of 3 credits." data-time="10:22:05" data-slot="480,570,000" data-n="3" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>20</button><button type="button" aria-label="Block 21, slot 480,575,000. Missed 1 of 3 credits." title="Block 21, slot 480,575,000. Missed 1 of 3 credits." data-time="10:40:04" data-slot="480,575,000" data-n="3" data-missed="1" data-tx="3FqwcHZtQyNbZXjooRsWamGmm7WzgNEfVDYX1MVJDXWixHdU3JrXxQVRhrJGmNYAug6dpbGhcNUKZxsXoAWN1FiU" data-amount="20.780036">
+        <span class="stack"><i style="height:13.33%"></i>
+        <i style="height:6.67%"></i></span>21</button><button type="button" aria-label="Block 22, slot 480,580,000. Missed 0 of 6 credits." title="Block 22, slot 480,580,000. Missed 0 of 6 credits." data-time="10:57:54" data-slot="480,580,000" data-n="6" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>22</button><button type="button" aria-label="Block 23, slot 480,585,000. Missed 1 of 7 credits." title="Block 23, slot 480,585,000. Missed 1 of 7 credits." data-time="11:15:47" data-slot="480,585,000" data-n="7" data-missed="1" data-tx="2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd" data-amount="599.445661">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:6.67%"></i></span>23</button><button type="button" aria-label="Block 24, slot 480,590,000. Missed 0 of 0 credits." title="Block 24, slot 480,590,000. Missed 0 of 0 credits." data-time="11:33:40" data-slot="480,590,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>24</button></div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div></div><div id="hundred" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>20.8%</strong></div>
         <div class="track"><div style="width:20.8%"></div></div><p>5 of 24 positive changes</p></div><div class="measure"><div><b>Value missed</b><strong>10.9%</strong></div>
         <div class="track"><div style="width:10.9%"></div></div><p>$2,429.20 of $22,194.80</p></div>
-        <p class="note">The price at the last observation puts one 100 USDC credit just below the $100 cutoff.</p></div><div id="par" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>20.0%</strong></div>
+        <p class="note">The price at the last observation puts one 100 USDC credit just below the $100 cutoff.</p><div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>5 of 24 sampled blocks</b>. Leave out any one block and the overall miss rate ranges from <b>18.18% to 22.73%</b>.</p>
+    <details><summary>Inspect all 24 blocks</summary>
+    <p class="legend">Credits per block · 0 to 5 <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns"><button type="button" aria-label="Block 1, slot 480,475,000. Missed 1 of 5 credits." title="Block 1, slot 480,475,000. Missed 1 of 5 credits." data-time="04:43:19" data-slot="480,475,000" data-n="5" data-missed="1" data-tx="5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo" data-amount="599.400001">
+        <span class="stack"><i style="height:80.00%"></i>
+        <i style="height:20.00%"></i></span>1</button><button type="button" aria-label="Block 2, slot 480,480,000. Missed 0 of 1 credits." title="Block 2, slot 480,480,000. Missed 0 of 1 credits." data-time="05:01:11" data-slot="480,480,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>2</button><button type="button" aria-label="Block 3, slot 480,485,000. Missed 0 of 0 credits." title="Block 3, slot 480,485,000. Missed 0 of 0 credits." data-time="05:19:06" data-slot="480,485,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>3</button><button type="button" aria-label="Block 4, slot 480,490,000. Missed 0 of 0 credits." title="Block 4, slot 480,490,000. Missed 0 of 0 credits." data-time="05:36:50" data-slot="480,490,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>4</button><button type="button" aria-label="Block 5, slot 480,495,000. Missed 0 of 1 credits." title="Block 5, slot 480,495,000. Missed 0 of 1 credits." data-time="05:54:42" data-slot="480,495,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>5</button><button type="button" aria-label="Block 6, slot 480,500,000. Missed 1 of 4 credits." title="Block 6, slot 480,500,000. Missed 1 of 4 credits." data-time="06:12:31" data-slot="480,500,000" data-n="4" data-missed="1" data-tx="Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX" data-amount="508.249808">
+        <span class="stack"><i style="height:60.00%"></i>
+        <i style="height:20.00%"></i></span>6</button><button type="button" aria-label="Block 7, slot 480,505,000. Missed 0 of 0 credits." title="Block 7, slot 480,505,000. Missed 0 of 0 credits." data-time="06:30:22" data-slot="480,505,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>7</button><button type="button" aria-label="Block 8, slot 480,510,000. Missed 0 of 0 credits." title="Block 8, slot 480,510,000. Missed 0 of 0 credits." data-time="06:48:10" data-slot="480,510,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>8</button><button type="button" aria-label="Block 9, slot 480,515,000. Missed 0 of 2 credits." title="Block 9, slot 480,515,000. Missed 0 of 2 credits." data-time="07:06:02" data-slot="480,515,000" data-n="2" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>9</button><button type="button" aria-label="Block 10, slot 480,520,000. Missed 0 of 0 credits." title="Block 10, slot 480,520,000. Missed 0 of 0 credits." data-time="07:23:50" data-slot="480,520,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>10</button><button type="button" aria-label="Block 11, slot 480,525,000. Missed 0 of 1 credits." title="Block 11, slot 480,525,000. Missed 0 of 1 credits." data-time="07:41:37" data-slot="480,525,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>11</button><button type="button" aria-label="Block 12, slot 480,530,000. Missed 0 of 0 credits." title="Block 12, slot 480,530,000. Missed 0 of 0 credits." data-time="07:59:20" data-slot="480,530,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>12</button><button type="button" aria-label="Block 13, slot 480,535,000. Missed 0 of 0 credits." title="Block 13, slot 480,535,000. Missed 0 of 0 credits." data-time="08:17:09" data-slot="480,535,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>13</button><button type="button" aria-label="Block 14, slot 480,540,000. Missed 0 of 0 credits." title="Block 14, slot 480,540,000. Missed 0 of 0 credits." data-time="08:34:59" data-slot="480,540,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>14</button><button type="button" aria-label="Block 15, slot 480,545,000. Missed 0 of 1 credits." title="Block 15, slot 480,545,000. Missed 0 of 1 credits." data-time="08:52:47" data-slot="480,545,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>15</button><button type="button" aria-label="Block 16, slot 480,550,000. Missed 1 of 2 credits." title="Block 16, slot 480,550,000. Missed 1 of 2 credits." data-time="09:10:42" data-slot="480,550,000" data-n="2" data-missed="1" data-tx="5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F" data-amount="222.434000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:20.00%"></i></span>16</button><button type="button" aria-label="Block 17, slot 480,555,000. Missed 1 of 2 credits." title="Block 17, slot 480,555,000. Missed 1 of 2 credits." data-time="09:28:33" data-slot="480,555,000" data-n="2" data-missed="1" data-tx="4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w" data-amount="500.010000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:20.00%"></i></span>17</button><button type="button" aria-label="Block 18, slot 480,560,000. Missed 0 of 0 credits." title="Block 18, slot 480,560,000. Missed 0 of 0 credits." data-time="09:46:21" data-slot="480,560,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>18</button><button type="button" aria-label="Block 19, slot 480,565,000. Missed 0 of 1 credits." title="Block 19, slot 480,565,000. Missed 0 of 1 credits." data-time="10:04:15" data-slot="480,565,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>19</button><button type="button" aria-label="Block 20, slot 480,570,000. Missed 0 of 0 credits." title="Block 20, slot 480,570,000. Missed 0 of 0 credits." data-time="10:22:05" data-slot="480,570,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>20</button><button type="button" aria-label="Block 21, slot 480,575,000. Missed 0 of 0 credits." title="Block 21, slot 480,575,000. Missed 0 of 0 credits." data-time="10:40:04" data-slot="480,575,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>21</button><button type="button" aria-label="Block 22, slot 480,580,000. Missed 0 of 1 credits." title="Block 22, slot 480,580,000. Missed 0 of 1 credits." data-time="10:57:54" data-slot="480,580,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>22</button><button type="button" aria-label="Block 23, slot 480,585,000. Missed 1 of 3 credits." title="Block 23, slot 480,585,000. Missed 1 of 3 credits." data-time="11:15:47" data-slot="480,585,000" data-n="3" data-missed="1" data-tx="2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd" data-amount="599.445661">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:20.00%"></i></span>23</button><button type="button" aria-label="Block 24, slot 480,590,000. Missed 0 of 0 credits." title="Block 24, slot 480,590,000. Missed 0 of 0 credits." data-time="11:33:40" data-slot="480,590,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>24</button></div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div></div><div id="par" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>20.0%</strong></div>
         <div class="track"><div style="width:20.0%"></div></div><p>5 of 25 positive changes</p></div><div class="measure"><div><b>Value missed</b><strong>10.9%</strong></div>
         <div class="track"><div style="width:10.9%"></div></div><p>$2,429.54 of $22,297.98</p></div>
-        <p class="note">Treating every USDC as exactly $1 admits one more credit. This is a hypothetical comparison.</p></div><div id="trim" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>23.7%</strong></div>
+        <p class="note">Treating every USDC as exactly $1 admits one more credit. This is a hypothetical comparison.</p><div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>5 of 24 sampled blocks</b>. Leave out any one block and the overall miss rate ranges from <b>17.39% to 21.74%</b>.</p>
+    <details><summary>Inspect all 24 blocks</summary>
+    <p class="legend">Credits per block · 0 to 5 <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns"><button type="button" aria-label="Block 1, slot 480,475,000. Missed 1 of 5 credits." title="Block 1, slot 480,475,000. Missed 1 of 5 credits." data-time="04:43:19" data-slot="480,475,000" data-n="5" data-missed="1" data-tx="5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo" data-amount="599.400001">
+        <span class="stack"><i style="height:80.00%"></i>
+        <i style="height:20.00%"></i></span>1</button><button type="button" aria-label="Block 2, slot 480,480,000. Missed 0 of 1 credits." title="Block 2, slot 480,480,000. Missed 0 of 1 credits." data-time="05:01:11" data-slot="480,480,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>2</button><button type="button" aria-label="Block 3, slot 480,485,000. Missed 0 of 0 credits." title="Block 3, slot 480,485,000. Missed 0 of 0 credits." data-time="05:19:06" data-slot="480,485,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>3</button><button type="button" aria-label="Block 4, slot 480,490,000. Missed 0 of 0 credits." title="Block 4, slot 480,490,000. Missed 0 of 0 credits." data-time="05:36:50" data-slot="480,490,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>4</button><button type="button" aria-label="Block 5, slot 480,495,000. Missed 0 of 1 credits." title="Block 5, slot 480,495,000. Missed 0 of 1 credits." data-time="05:54:42" data-slot="480,495,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>5</button><button type="button" aria-label="Block 6, slot 480,500,000. Missed 1 of 4 credits." title="Block 6, slot 480,500,000. Missed 1 of 4 credits." data-time="06:12:31" data-slot="480,500,000" data-n="4" data-missed="1" data-tx="Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX" data-amount="508.249808">
+        <span class="stack"><i style="height:60.00%"></i>
+        <i style="height:20.00%"></i></span>6</button><button type="button" aria-label="Block 7, slot 480,505,000. Missed 0 of 0 credits." title="Block 7, slot 480,505,000. Missed 0 of 0 credits." data-time="06:30:22" data-slot="480,505,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>7</button><button type="button" aria-label="Block 8, slot 480,510,000. Missed 0 of 0 credits." title="Block 8, slot 480,510,000. Missed 0 of 0 credits." data-time="06:48:10" data-slot="480,510,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>8</button><button type="button" aria-label="Block 9, slot 480,515,000. Missed 0 of 2 credits." title="Block 9, slot 480,515,000. Missed 0 of 2 credits." data-time="07:06:02" data-slot="480,515,000" data-n="2" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>9</button><button type="button" aria-label="Block 10, slot 480,520,000. Missed 0 of 0 credits." title="Block 10, slot 480,520,000. Missed 0 of 0 credits." data-time="07:23:50" data-slot="480,520,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>10</button><button type="button" aria-label="Block 11, slot 480,525,000. Missed 0 of 1 credits." title="Block 11, slot 480,525,000. Missed 0 of 1 credits." data-time="07:41:37" data-slot="480,525,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>11</button><button type="button" aria-label="Block 12, slot 480,530,000. Missed 0 of 0 credits." title="Block 12, slot 480,530,000. Missed 0 of 0 credits." data-time="07:59:20" data-slot="480,530,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>12</button><button type="button" aria-label="Block 13, slot 480,535,000. Missed 0 of 0 credits." title="Block 13, slot 480,535,000. Missed 0 of 0 credits." data-time="08:17:09" data-slot="480,535,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>13</button><button type="button" aria-label="Block 14, slot 480,540,000. Missed 0 of 0 credits." title="Block 14, slot 480,540,000. Missed 0 of 0 credits." data-time="08:34:59" data-slot="480,540,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>14</button><button type="button" aria-label="Block 15, slot 480,545,000. Missed 0 of 1 credits." title="Block 15, slot 480,545,000. Missed 0 of 1 credits." data-time="08:52:47" data-slot="480,545,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>15</button><button type="button" aria-label="Block 16, slot 480,550,000. Missed 1 of 2 credits." title="Block 16, slot 480,550,000. Missed 1 of 2 credits." data-time="09:10:42" data-slot="480,550,000" data-n="2" data-missed="1" data-tx="5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F" data-amount="222.434000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:20.00%"></i></span>16</button><button type="button" aria-label="Block 17, slot 480,555,000. Missed 1 of 2 credits." title="Block 17, slot 480,555,000. Missed 1 of 2 credits." data-time="09:28:33" data-slot="480,555,000" data-n="2" data-missed="1" data-tx="4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w" data-amount="500.010000">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:20.00%"></i></span>17</button><button type="button" aria-label="Block 18, slot 480,560,000. Missed 0 of 0 credits." title="Block 18, slot 480,560,000. Missed 0 of 0 credits." data-time="09:46:21" data-slot="480,560,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>18</button><button type="button" aria-label="Block 19, slot 480,565,000. Missed 0 of 1 credits." title="Block 19, slot 480,565,000. Missed 0 of 1 credits." data-time="10:04:15" data-slot="480,565,000" data-n="1" data-missed="0">
+        <span class="stack"><i style="height:20.00%"></i>
+        <i style="height:0.00%"></i></span>19</button><button type="button" aria-label="Block 20, slot 480,570,000. Missed 0 of 0 credits." title="Block 20, slot 480,570,000. Missed 0 of 0 credits." data-time="10:22:05" data-slot="480,570,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>20</button><button type="button" aria-label="Block 21, slot 480,575,000. Missed 0 of 0 credits." title="Block 21, slot 480,575,000. Missed 0 of 0 credits." data-time="10:40:04" data-slot="480,575,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>21</button><button type="button" aria-label="Block 22, slot 480,580,000. Missed 0 of 2 credits." title="Block 22, slot 480,580,000. Missed 0 of 2 credits." data-time="10:57:54" data-slot="480,580,000" data-n="2" data-missed="0">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:0.00%"></i></span>22</button><button type="button" aria-label="Block 23, slot 480,585,000. Missed 1 of 3 credits." title="Block 23, slot 480,585,000. Missed 1 of 3 credits." data-time="11:15:47" data-slot="480,585,000" data-n="3" data-missed="1" data-tx="2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd" data-amount="599.445661">
+        <span class="stack"><i style="height:40.00%"></i>
+        <i style="height:20.00%"></i></span>23</button><button type="button" aria-label="Block 24, slot 480,590,000. Missed 0 of 0 credits." title="Block 24, slot 480,590,000. Missed 0 of 0 credits." data-time="11:33:40" data-slot="480,590,000" data-n="0" data-missed="0">
+        <span class="stack"><i style="height:0.00%"></i>
+        <i style="height:0.00%"></i></span>24</button></div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div></div><div id="trim" class="panel" hidden><div class="measure"><div><b>Credits missed</b><strong>23.7%</strong></div>
         <div class="track"><div style="width:23.7%"></div></div><p>90 of 379 positive changes</p></div><div class="measure"><div><b>Value missed</b><strong>22.2%</strong></div>
         <div class="track"><div style="width:22.2%"></div></div><p>$2,554.98 of $11,518.63</p></div>
-        <p class="note">The biggest credit (13,200 USDC) had its owner listed. Removing it changes only the denominator.</p></div></div>
-<p class="source">USD reference from <a href="https://api.coingecko.com/api/v3/coins/usd-coin/market_chart/range?vs_currency=usd&amp;from=1797046099&amp;to=1797075221">CoinGecko</a> · Bars run from 0 to 100% · Orange marks omissions</p>
-<noscript>The first comparison is visible offline. Enable JavaScript for the filters.</noscript></section>
+        <p class="note">The biggest credit (13,200 USDC) had its owner listed. Removing it changes only the denominator.</p><div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>22 of 24 sampled blocks</b>. Leave out any one block and the overall miss rate ranges from <b>23.01% to 24.72%</b>.</p>
+    <details><summary>Inspect all 24 blocks</summary>
+    <p class="legend">Credits per block · 0 to 43 <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns"><button type="button" aria-label="Block 1, slot 480,475,000. Missed 12 of 43 credits." title="Block 1, slot 480,475,000. Missed 12 of 43 credits." data-time="04:43:19" data-slot="480,475,000" data-n="43" data-missed="12" data-tx="5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo" data-amount="599.400001">
+        <span class="stack"><i style="height:72.09%"></i>
+        <i style="height:27.91%"></i></span>1</button><button type="button" aria-label="Block 2, slot 480,480,000. Missed 4 of 17 credits." title="Block 2, slot 480,480,000. Missed 4 of 17 credits." data-time="05:01:11" data-slot="480,480,000" data-n="17" data-missed="4" data-tx="5L8SKCSHmXFN2dY4vSwNt88XCZnwFJ3gx583hA34mkBCkAk6Hmd6Va9qth19sMVdcVRiNT8kCGKAiQsK3Zgx38yw" data-amount="0.258812">
+        <span class="stack"><i style="height:30.23%"></i>
+        <i style="height:9.30%"></i></span>2</button><button type="button" aria-label="Block 3, slot 480,485,000. Missed 2 of 12 credits." title="Block 3, slot 480,485,000. Missed 2 of 12 credits." data-time="05:19:06" data-slot="480,485,000" data-n="12" data-missed="2" data-tx="4moGDHixqVAveAb27sQtrE9r9uZHq6QagSvAqEVzQoqpWosEcawnaAP664TERzpmZvLAbr7dEgGTa8vNCqcPXMHa" data-amount="0.950000">
+        <span class="stack"><i style="height:23.26%"></i>
+        <i style="height:4.65%"></i></span>3</button><button type="button" aria-label="Block 4, slot 480,490,000. Missed 2 of 10 credits." title="Block 4, slot 480,490,000. Missed 2 of 10 credits." data-time="05:36:50" data-slot="480,490,000" data-n="10" data-missed="2" data-tx="3u4sRVPrTbJqT4RJ5mR88FSgwXx31juZ2KfdqvzoxkTi4LnB89NE5DrezPFR7spj9GEF5J1MQTNVRnqedTHzzZ7z" data-amount="20.722983">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:4.65%"></i></span>4</button><button type="button" aria-label="Block 5, slot 480,495,000. Missed 2 of 8 credits." title="Block 5, slot 480,495,000. Missed 2 of 8 credits." data-time="05:54:42" data-slot="480,495,000" data-n="8" data-missed="2" data-tx="2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef" data-amount="0.142500">
+        <span class="stack"><i style="height:13.95%"></i>
+        <i style="height:4.65%"></i></span>5</button><button type="button" aria-label="Block 6, slot 480,500,000. Missed 5 of 25 credits." title="Block 6, slot 480,500,000. Missed 5 of 25 credits." data-time="06:12:31" data-slot="480,500,000" data-n="25" data-missed="5" data-tx="Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX" data-amount="508.249808">
+        <span class="stack"><i style="height:46.51%"></i>
+        <i style="height:11.63%"></i></span>6</button><button type="button" aria-label="Block 7, slot 480,505,000. Missed 1 of 6 credits." title="Block 7, slot 480,505,000. Missed 1 of 6 credits." data-time="06:30:22" data-slot="480,505,000" data-n="6" data-missed="1" data-tx="2NZxJkXzBj7PmsEgwZv9znzBPSu5DACDtaz7nwZq2du2ekdHraYKwT2RtTpmxpejppidvtRvF4rUeECHCuzdnt2t" data-amount="0.000075">
+        <span class="stack"><i style="height:11.63%"></i>
+        <i style="height:2.33%"></i></span>7</button><button type="button" aria-label="Block 8, slot 480,510,000. Missed 5 of 11 credits." title="Block 8, slot 480,510,000. Missed 5 of 11 credits." data-time="06:48:10" data-slot="480,510,000" data-n="11" data-missed="5" data-tx="3PeUACjM25n87WWdhpYYmhCkJM6XrKnbe8xmmqtJeGETtsihKWVqpGafxahTJxd2p9MDyvvJVQm7aLZumH7H8Yn" data-amount="9.780000">
+        <span class="stack"><i style="height:13.95%"></i>
+        <i style="height:11.63%"></i></span>8</button><button type="button" aria-label="Block 9, slot 480,515,000. Missed 7 of 25 credits." title="Block 9, slot 480,515,000. Missed 7 of 25 credits." data-time="07:06:02" data-slot="480,515,000" data-n="25" data-missed="7" data-tx="4SW2CaGDXUtR31Yidd8ixviqWPLoH6NG5hT4XcyCC4Ki3xuWPaGbX6pqd4H7LRS1BmAw3fcvfijmfYe9TZwqEfNc" data-amount="0.505841">
+        <span class="stack"><i style="height:41.86%"></i>
+        <i style="height:16.28%"></i></span>9</button><button type="button" aria-label="Block 10, slot 480,520,000. Missed 3 of 11 credits." title="Block 10, slot 480,520,000. Missed 3 of 11 credits." data-time="07:23:50" data-slot="480,520,000" data-n="11" data-missed="3" data-tx="FRummiUHpFDmpgj9BQxrFBaC8mqPKXYsjG5UXPTDTFbcJhbno9kxPfvcTvCtermkVMuMjL7t67MYuhD9pF6iE9n" data-amount="9.800000">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:6.98%"></i></span>10</button><button type="button" aria-label="Block 11, slot 480,525,000. Missed 3 of 27 credits." title="Block 11, slot 480,525,000. Missed 3 of 27 credits." data-time="07:41:37" data-slot="480,525,000" data-n="27" data-missed="3" data-tx="5qi4yMXozai2HCB9TvF2WHHGME1SLTEsjmY96tRsskUQr5R3W8bXFMZJnBC8MAWe65YcKm3zxpFYbxXppCFWmWdX" data-amount="0.805500">
+        <span class="stack"><i style="height:55.81%"></i>
+        <i style="height:6.98%"></i></span>11</button><button type="button" aria-label="Block 12, slot 480,530,000. Missed 6 of 14 credits." title="Block 12, slot 480,530,000. Missed 6 of 14 credits." data-time="07:59:20" data-slot="480,530,000" data-n="14" data-missed="6" data-tx="2Y8cv7d8eMikEQuKCeVqnyLkmabPLuh32zRZQ9PMYzAThRtmyCMUytdoXKaanvztHtA53Qvug4P8bXxF9eY3xGCV" data-amount="0.950000">
+        <span class="stack"><i style="height:18.60%"></i>
+        <i style="height:13.95%"></i></span>12</button><button type="button" aria-label="Block 13, slot 480,535,000. Missed 4 of 21 credits." title="Block 13, slot 480,535,000. Missed 4 of 21 credits." data-time="08:17:09" data-slot="480,535,000" data-n="21" data-missed="4" data-tx="5Mjd27ZjF8aBBnGtHMEchmEeHC7uTMhh8tgqKtQLetaMmooqMxmZTLJgomoqYTg4M6A9jnyq8WQdgDwwhYZWwiUn" data-amount="0.261187">
+        <span class="stack"><i style="height:39.53%"></i>
+        <i style="height:9.30%"></i></span>13</button><button type="button" aria-label="Block 14, slot 480,540,000. Missed 0 of 7 credits." title="Block 14, slot 480,540,000. Missed 0 of 7 credits." data-time="08:34:59" data-slot="480,540,000" data-n="7" data-missed="0">
+        <span class="stack"><i style="height:16.28%"></i>
+        <i style="height:0.00%"></i></span>14</button><button type="button" aria-label="Block 15, slot 480,545,000. Missed 7 of 24 credits." title="Block 15, slot 480,545,000. Missed 7 of 24 credits." data-time="08:52:47" data-slot="480,545,000" data-n="24" data-missed="7" data-tx="3KqacRa8iUPmJTAZMkHatonUZgnB2q4MCs8cSnrhxTfZaamV9m8Zt8LXkXtkc9KGYwBKjnJaraSZN4JQKdTsZSYR" data-amount="22.998764">
+        <span class="stack"><i style="height:39.53%"></i>
+        <i style="height:16.28%"></i></span>15</button><button type="button" aria-label="Block 16, slot 480,550,000. Missed 4 of 9 credits." title="Block 16, slot 480,550,000. Missed 4 of 9 credits." data-time="09:10:42" data-slot="480,550,000" data-n="9" data-missed="4" data-tx="5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F" data-amount="222.434000">
+        <span class="stack"><i style="height:11.63%"></i>
+        <i style="height:9.30%"></i></span>16</button><button type="button" aria-label="Block 17, slot 480,555,000. Missed 2 of 11 credits." title="Block 17, slot 480,555,000. Missed 2 of 11 credits." data-time="09:28:33" data-slot="480,555,000" data-n="11" data-missed="2" data-tx="4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w" data-amount="500.010000">
+        <span class="stack"><i style="height:20.93%"></i>
+        <i style="height:4.65%"></i></span>17</button><button type="button" aria-label="Block 18, slot 480,560,000. Missed 4 of 18 credits." title="Block 18, slot 480,560,000. Missed 4 of 18 credits." data-time="09:46:21" data-slot="480,560,000" data-n="18" data-missed="4" data-tx="66FeW7Vqd22f1kTqNiqNgztKxUKGzM4CZPs9LjdkxSPXjDpTDT5oHt47Tw5MN47EpcZBwEkCfwFvVVWTsbg5FktZ" data-amount="24.000000">
+        <span class="stack"><i style="height:32.56%"></i>
+        <i style="height:9.30%"></i></span>18</button><button type="button" aria-label="Block 19, slot 480,565,000. Missed 3 of 19 credits." title="Block 19, slot 480,565,000. Missed 3 of 19 credits." data-time="10:04:15" data-slot="480,565,000" data-n="19" data-missed="3" data-tx="4AD1tqh5p3zXzP6XtnPs9RWvG5JJccN1ziLWs3WxDE173LigSGJ4zWTiutfyicRgyBkkH2WXsyuKxAS2dUHbPT5c" data-amount="8.000000">
+        <span class="stack"><i style="height:37.21%"></i>
+        <i style="height:6.98%"></i></span>19</button><button type="button" aria-label="Block 20, slot 480,570,000. Missed 3 of 14 credits." title="Block 20, slot 480,570,000. Missed 3 of 14 credits." data-time="10:22:05" data-slot="480,570,000" data-n="14" data-missed="3" data-tx="5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv" data-amount="0.190000">
+        <span class="stack"><i style="height:25.58%"></i>
+        <i style="height:6.98%"></i></span>20</button><button type="button" aria-label="Block 21, slot 480,575,000. Missed 3 of 10 credits." title="Block 21, slot 480,575,000. Missed 3 of 10 credits." data-time="10:40:04" data-slot="480,575,000" data-n="10" data-missed="3" data-tx="3FqwcHZtQyNbZXjooRsWamGmm7WzgNEfVDYX1MVJDXWixHdU3JrXxQVRhrJGmNYAug6dpbGhcNUKZxsXoAWN1FiU" data-amount="20.780036">
+        <span class="stack"><i style="height:16.28%"></i>
+        <i style="height:6.98%"></i></span>21</button><button type="button" aria-label="Block 22, slot 480,580,000. Missed 1 of 11 credits." title="Block 22, slot 480,580,000. Missed 1 of 11 credits." data-time="10:57:54" data-slot="480,580,000" data-n="11" data-missed="1" data-tx="4x1t4TLRLWkaN9v5gMcEBN9ErVhwhXPA86eUfqdHh3EZZFnTk2d52xoZzarWMEsuHmFBMXdjb6r8pu7cdq8fj5rC" data-amount="0.007142">
+        <span class="stack"><i style="height:23.26%"></i>
+        <i style="height:2.33%"></i></span>22</button><button type="button" aria-label="Block 23, slot 480,585,000. Missed 7 of 22 credits." title="Block 23, slot 480,585,000. Missed 7 of 22 credits." data-time="11:15:47" data-slot="480,585,000" data-n="22" data-missed="7" data-tx="2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd" data-amount="599.445661">
+        <span class="stack"><i style="height:34.88%"></i>
+        <i style="height:16.28%"></i></span>23</button><button type="button" aria-label="Block 24, slot 480,590,000. Missed 0 of 4 credits." title="Block 24, slot 480,590,000. Missed 0 of 4 credits." data-time="11:33:40" data-slot="480,590,000" data-n="4" data-missed="0">
+        <span class="stack"><i style="height:9.30%"></i>
+        <i style="height:0.00%"></i></span>24</button></div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div></div></div>
+<p class="source">Observed prices from <a href="https://api.coingecko.com/api/v3/coins/usd-coin/market_chart/range?vs_currency=usd&amp;from=1797046099&amp;to=1797075221">CoinGecko</a> · Horizontal bars show percentages from 0 to 100% · Orange marks omissions. The at-par filter uses $1 per USDC</p>
+<noscript>Enable JavaScript to change filters or inspect individual blocks.</noscript></section>
 <section class="examples"><div><h2>Owner absent</h2><strong>+599.445661 USDC</strong>
 <p>Check the token balances in this transaction. The owner appears in balance metadata and is absent from the account keys. The increase was worth about $599.39.</p><a href="https://explorer.solana.com/tx/2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd">Slot 480,585,000 ↗</a>
         <details><summary>Check owner and price</summary><code>FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru</code>
@@ -114,12 +398,37 @@ code { display:block; margin-top:10px; }
 <footer><a href="sample.json">Download evidence JSON</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#what-a-wallet-lookup-misses">Reproduce the study</a>
 <p>Market data provided by <a href="https://api.coingecko.com/api/v3/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?localization=false&amp;tickers=false&amp;market_data=false&amp;community_data=false&amp;developer_data=false">CoinGecko</a>. Balance data from Solana mainnet.</p></footer></article></main>
 <script>
-const selector = document.querySelector('fieldset');
-function refresh() {
-  const choice = selector.querySelector(':checked').value;
-  document.querySelectorAll('.panel').forEach(panel => { panel.hidden = panel.id !== choice });
+const choices = Array.from(document.querySelectorAll('fieldset input'));
+function showBlock(button) {
+  const area = button.closest('.spread');
+  for (const item of area.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
+  const {slot,time,missed,n,tx,amount} = button.dataset;
+  const out = area.querySelector('.readout');
+  const result = n === '0' ? 'No qualifying credits.' : missed + ' of ' + n + ' credits missed.';
+  out.textContent = 'Slot ' + slot + ' · ' + time + ' UTC · ' + result;
+  if (tx) {
+    const link = document.createElement('a');
+    link.href = 'https://explorer.solana.com/tx/' + tx;
+    link.textContent = 'View the largest missed credit in this block (+' + amount + ' USDC) ↗';
+    out.append(link);
+  }
 }
-selector.addEventListener('change', refresh);
+for (const area of document.querySelectorAll('.spread')) {
+  for (const button of area.querySelectorAll('button')) button.addEventListener('click', () => showBlock(button));
+  showBlock(area.querySelector('button[data-tx]') || area.querySelector('button'));
+}
+function refresh() {
+  const target = choices.find(radio => '#view-' + radio.value === location.hash) || choices[0];
+  const previous = document.querySelector('.panel:not([hidden]) .spread details');
+  target.checked = true;
+  document.querySelectorAll('.panel').forEach(panel => { panel.hidden = panel.id !== target.value });
+  if (previous) document.getElementById(target.value).querySelector('.spread details').open = previous.open;
+}
+for (const radio of choices) radio.addEventListener('change', () => {
+  location.hash = 'view-' + radio.value;
+  refresh();
+});
+window.addEventListener('hashchange', refresh);
 window.addEventListener('pageshow', refresh);
 refresh();
 </script></body></html>

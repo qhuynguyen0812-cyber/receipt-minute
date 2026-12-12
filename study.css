@@ -28,3 +28,22 @@ details p { margin-top:12px; }
 summary { font-weight:600; }
 code { display:block; margin-top:10px; }
 @media(max-width:650px) { .examples { grid-template-columns:100%; } .intro { padding:22px 16px; } .intro p { font-size:16px; } label span { font-size:14px; padding:9px 10px; } header {gap:8px;} header b {font-size:26px;} }
+
+.spread { margin-top: 22px; }
+.spread h3 { font: bold 21px Georgia, serif; margin: 0; }
+.spread details { margin: 10px 0; }
+.legend { color: #445555; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.legend b, .legend em { font-style: normal; font-weight: 600; }
+.legend b::before, .legend em::before { content:""; display:inline-block; width:11px; height:11px; margin-right:5px; background:#26655f; }
+.legend em::before { background:#bf4f23; }
+.columns { display: grid; grid-template-columns: repeat(24,minmax(0,1fr)); margin: 8px 0; }
+.columns button { padding: 3px; border: 0; color: #173e3d; background: transparent; cursor: pointer; font: 13px/1.7 "Segoe UI",sans-serif; font-variant-numeric: tabular-nums; }
+.columns button:hover, .columns button[aria-pressed=true] { background: #e2ecdb; box-shadow: inset 0 -3px #194d4a; }
+.columns button:focus-visible { outline: 2px solid #17494a; }
+.stack { height: 110px; display: flex; flex-direction: column; justify-content: end; border-bottom: 1px solid #6f8481; }
+.stack i { background: #26655f; }
+.stack i + i { background: #bf4f23; }
+.readout { background: #eff3e9; padding: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.readout a { display:block; margin-top:4px; }
+@media(max-width:780px) { .columns { grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: 6px; } .stack { height: 70px; } }
+@media(max-width:410px) { .columns { grid-template-columns: repeat(8,minmax(0,1fr)); } .stack { height: 48px; } }

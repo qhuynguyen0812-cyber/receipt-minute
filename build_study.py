@@ -2,8 +2,50 @@
 from html import escape
 from urllib.parse import urlparse
 import json
-from study import DATA, ROOT, metrics
+from decimal import Decimal
+from study import DATA, ROOT, metrics, selections
 from receipt_minute import utc
+
+
+def spread(blocks, rows):
+    """Recompute the omission rate with each sampled block left out once."""
+    data = []
+    total = len(rows)
+    absent = sum(not row[2] for row in rows)
+    for block in blocks:
+        subset = [row for row in rows if row[-1]["slot"] == block["slot"]]
+        lost = [row for row in subset if not row[2]]
+        kept = total - len(subset)
+        without = (Decimal(100) * (absent - len(lost)) / kept) if kept else None
+        data.append(dict(slot=block["slot"], time=utc(block["time"])[11:19], n=len(subset),
+                         lost=len(lost), without=without,
+                         example=lost[0] if lost else None))
+    return data
+
+
+def block_chart(blocks, rows):
+    data = spread(blocks, rows)
+    worst = max(1, max(d["n"] for d in data))
+    affected = sum(bool(d["lost"]) for d in data)
+    rates = [d["without"] for d in data if d["without"] is not None]
+    bounds = (f"Leave out any one block and the overall miss rate ranges from "
+              f"<b>{min(rates):.2f}% to {max(rates):.2f}%</b>." if len(rates) == len(data) else "")
+    bars = []
+    for i, d in enumerate(data):
+        label = f"Block {i+1}, slot {d['slot']:,}. Missed {d['lost']} of {d['n']} credits."
+        attrs = f'data-time="{d["time"]}" data-slot="{d["slot"]:,}" data-n="{d["n"]}" data-missed="{d["lost"]}"'
+        if d["example"]:
+            _, amount, _, (sig, _), _ = d["example"]
+            attrs += f' data-tx="{escape(sig)}" data-amount="{amount:,f}"'
+        bars.append(f"""<button type="button" aria-label="{label}" title="{label}" {attrs}>
+        <span class="stack"><i style="height:{100*(d['n']-d['lost'])/worst:.2f}%"></i>
+        <i style="height:{100*d['lost']/worst:.2f}%"></i></span>{i+1}</button>""")
+    return f"""<div class="spread"><h3>Did one block drive the result?</h3>
+    <p>The key lookup missed credits in <b>{affected} of {len(data)} sampled blocks</b>. {bounds}</p>
+    <details><summary>Inspect all {len(data)} blocks</summary>
+    <p class="legend">Credits per block · 0 to {worst} <b>Owner listed</b> <em>Owner absent</em></p>
+    <div class="columns">{''.join(bars)}</div>
+    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div>"""
 
 
 def render(sample):
@@ -13,7 +55,9 @@ def render(sample):
             raise ValueError("Unexpected market data link")
     groups, rows = metrics(sample)
     blocks = sample["blocks"]
-    groups["par"], _ = at_par(sample)
+    groups["par"], par_rows = at_par(sample)
+    views = selections(rows)
+    views["par"] = selections(par_rows)["hundred"]
     missing = next(x for x in rows if not x[2])
     border = next(x for x in rows if x[1] >= 100 > x[0])
     nsmall = groups["all"]["missing"] - groups["dollar"]["missing"]
@@ -38,7 +82,7 @@ def render(sample):
         head = bar("Credits missed", g["count_pct"], f"{g['missing']} of {g['n']} positive changes")
         money = bar("Value missed", g["value_pct"], f"${g['absent']} of ${g['value']}")
         panels.append(f"""<div id="{key}" class="panel"{"" if key=="all" else " hidden"}>{head}{money}
-        <p class="note">{notes[key]}</p></div>""")
+        <p class="note">{notes[key]}</p>{block_chart(blocks, views[key])}</div>""")
     def trace(row):
         sig, owner = row[3]
         return f"""<a href="https://explorer.solana.com/tx/{sig}">Slot {row[-1]['slot']:,} ↗</a>
@@ -57,11 +101,11 @@ def render(sample):
 <h1>What a wallet lookup misses</h1>
 <p>Searching only the account keys in {len(blocks)} sampled blocks misses {groups['all']['missing']} of {len(rows)} USDC credits ({groups['all']['count_pct']}). For credits worth at least $1 it misses {groups['dollar']['missing']} of {groups['dollar']['n']} ({groups['dollar']['count_pct']}). These rates describe this sample only.</p></div>
 <section><h2>How much slips past an owner filter?</h2>
-<p>Compare a count of credits with their value at the latest CoinGecko observation at or before each block.</p>
+<p>Compare counts with dollar values. Each filter has its own link in the address bar.</p>
 <fieldset><legend>Choose a sample</legend>{radios}</fieldset>
 <div aria-live="polite">{''.join(panels)}</div>
-<p class="source">USD reference from <a href="{escape(sample['sources']['chart'])}">CoinGecko</a> · Bars run from 0 to 100% · Orange marks omissions</p>
-<noscript>The first comparison is visible offline. Enable JavaScript for the filters.</noscript></section>
+<p class="source">Observed prices from <a href="{escape(sample['sources']['chart'])}">CoinGecko</a> · Horizontal bars show percentages from 0 to 100% · Orange marks omissions. The at-par filter uses $1 per USDC</p>
+<noscript>Enable JavaScript to change filters or inspect individual blocks.</noscript></section>
 <section class="examples"><div><h2>Owner absent</h2><strong>+{missing[1]} USDC</strong>
 <p>Check the token balances in this transaction. The owner appears in balance metadata and is absent from the account keys. The increase was worth about ${missing[0]:,.2f}.</p>{trace(missing)}</div>
 <div><h2>Owner present, value below $100</h2><strong>{border[1]:.0f} USDC ≈ ${border[0]:.4f}</strong>
@@ -76,12 +120,37 @@ def render(sample):
 <footer><a href="sample.json">Download evidence JSON</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#what-a-wallet-lookup-misses">Reproduce the study</a>
 <p>Market data provided by <a href="{escape(sample['sources']['mapping'])}">CoinGecko</a>. Balance data from Solana mainnet.</p></footer></article></main>
 <script>
-const selector = document.querySelector('fieldset');
-function refresh() {{
-  const choice = selector.querySelector(':checked').value;
-  document.querySelectorAll('.panel').forEach(panel => {{ panel.hidden = panel.id !== choice }});
+const choices = Array.from(document.querySelectorAll('fieldset input'));
+function showBlock(button) {{
+  const area = button.closest('.spread');
+  for (const item of area.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
+  const {{slot,time,missed,n,tx,amount}} = button.dataset;
+  const out = area.querySelector('.readout');
+  const result = n === '0' ? 'No qualifying credits.' : missed + ' of ' + n + ' credits missed.';
+  out.textContent = 'Slot ' + slot + ' · ' + time + ' UTC · ' + result;
+  if (tx) {{
+    const link = document.createElement('a');
+    link.href = 'https://explorer.solana.com/tx/' + tx;
+    link.textContent = 'View the largest missed credit in this block (+' + amount + ' USDC) ↗';
+    out.append(link);
+  }}
 }}
-selector.addEventListener('change', refresh);
+for (const area of document.querySelectorAll('.spread')) {{
+  for (const button of area.querySelectorAll('button')) button.addEventListener('click', () => showBlock(button));
+  showBlock(area.querySelector('button[data-tx]') || area.querySelector('button'));
+}}
+function refresh() {{
+  const target = choices.find(radio => '#view-' + radio.value === location.hash) || choices[0];
+  const previous = document.querySelector('.panel:not([hidden]) .spread details');
+  target.checked = true;
+  document.querySelectorAll('.panel').forEach(panel => {{ panel.hidden = panel.id !== target.value }});
+  if (previous) document.getElementById(target.value).querySelector('.spread details').open = previous.open;
+}}
+for (const radio of choices) radio.addEventListener('change', () => {{
+  location.hash = 'view-' + radio.value;
+  refresh();
+}});
+window.addEventListener('hashchange', refresh);
 window.addEventListener('pageshow', refresh);
 refresh();
 </script></body></html>"""
