@@ -4,6 +4,27 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 [Open the four sample reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
+## What a wallet lookup misses
+
+[Explore the 24-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/study.html) · [Download the evidence](demo/sample.json)
+
+In 24 sampled finalized Solana blocks, searching transaction account keys alone would miss **90 of 380 positive owner-level USDC changes**. Those omissions represent 23.7% of credits and 10.3% of their USD reference value. One 13,200 USDC credit accounts for over half of all sampled value. Excluding it raises the missing share of value to 22.2%. Try **≥ $100** and **≥ $100 at par** to see why a 100 USDC credit crossed only one of these thresholds.
+
+The sample takes one block every 5,000 slots from 480,475,000 through 480,590,000 on 12 December 2026. It includes 7,046 transactions. Of 5,173 successful ones, 548 had USDC balance metadata. We summed the change across each owner's accounts per transaction, retained strictly positive changes, and compared the owner with all resolved account keys. The 380 credits involve 198 distinct owners. They can include programs, pools and repeated owners. This short, systematic sample cannot establish a chain-wide error rate or a count of people paid.
+
+We verified the mint against [CoinGecko](https://www.coingecko.com/en/coins/usd-coin) and applied the latest USD observation at or before each block, with no interpolation. Maximum age in this sample was 299 seconds. All filters run on unrounded decimal amounts. The saved file includes block hashes, source URLs, observations, signature, owner, raw USDC change and the result of the account lookup. It omits unrelated balances.
+
+Run these commands with Python 3.10+ from the repository root. The first command installs the same dependency as the receipt CLI.
+
+```sh
+python -m pip install -r requirements.txt
+python study.py
+python build_study.py
+python -m unittest discover -v
+```
+
+Open `demo/study.html`. The filters work offline. To check the saved results against the public providers, run `python study.py --verify-chain`. It checks the mainnet genesis and mint, re-reads the historical CoinGecko series and all 24 finalized blocks, and compares every row. Expect roughly two minutes. Historical granularity, retention and rate limits may change. A failed request leaves the saved evidence unchanged.
+
 ## Four reports from three transactions
 
 | Sample | What the records show |

@@ -1,0 +1,2630 @@
+{
+  "network": "Solana mainnet-beta",
+  "commitment": "finalized",
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "coin": "usd-coin",
+  "sources": {
+    "mapping": "https://api.coingecko.com/api/v3/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false",
+    "chart": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart/range?vs_currency=usd&from=1797046099&to=1797075221",
+    "captured": "2026-12-12T12:04:01+00:00"
+  },
+  "blocks": [
+    {
+      "slot": 480475000,
+      "blockhash": "GHVY1i35fsQzAAtC5rBeScevz9nuTbmF3JVU3Ae7c8M9",
+      "time": 1797050599,
+      "transactions": 527,
+      "success": 325,
+      "with_usdc": 48,
+      "credits": [
+        {
+          "signature": "2Cj6zPC71m5gVsZUXcBUgc3QRHfvLWWJ2EggduKRfKNkedA56wuRj3zxgtWeZ6GF2367qfoSYWYm82V9oNs89oe3",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "150000000",
+          "listed": true
+        },
+        {
+          "signature": "5N44ac8YHhGUTGHHWUiA7fCEeKAtWZvJb9kBfvfvbd61JeyY7pJnE4dPaMRats8XDmdm5byMGpM1UKFYYevfa9RF",
+          "owner": "7EPbhZ9ez9yvDPT3vuwic4FXFbWj3Z4yWnuCbZy94oKT",
+          "raw": "2500",
+          "listed": true
+        },
+        {
+          "signature": "3u2Q7uWTeuX3fSLPsYe3n3ESbQw6SgUtD9n2LmfnmD2Nk6sbqQnvjKpdkQbVrdBCvp19ZBqViSkB61pkzNCV8XUs",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "4",
+          "listed": false
+        },
+        {
+          "signature": "3NjR4g131EeieeLrK24LRjr1iXkUgdyom8ACrznJq99YHTCfw3Qj8GhZdAXht2ZKVLWyBbsDjfBJE9nzGTb3LBUm",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "3460",
+          "listed": true
+        },
+        {
+          "signature": "3NjR4g131EeieeLrK24LRjr1iXkUgdyom8ACrznJq99YHTCfw3Qj8GhZdAXht2ZKVLWyBbsDjfBJE9nzGTb3LBUm",
+          "owner": "HFqp6ErWHY6Uzhj8rFyjYuDya2mXUpYEk8VW75K9PSiY",
+          "raw": "15455",
+          "listed": true
+        },
+        {
+          "signature": "3NjR4g131EeieeLrK24LRjr1iXkUgdyom8ACrznJq99YHTCfw3Qj8GhZdAXht2ZKVLWyBbsDjfBJE9nzGTb3LBUm",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "69445",
+          "listed": false
+        },
+        {
+          "signature": "3NjR4g131EeieeLrK24LRjr1iXkUgdyom8ACrznJq99YHTCfw3Qj8GhZdAXht2ZKVLWyBbsDjfBJE9nzGTb3LBUm",
+          "owner": "yd7hecpNePmKnEEvdkDDBM3v4989wXUTbxWswCv91j9",
+          "raw": "15367217",
+          "listed": true
+        },
+        {
+          "signature": "4zeo6j4PakH2voDYa51rr1FrKBcnAfcFsw59hvn2PuXmxZywg5CbkUBoKAfy1PxmuyE9HLB8K91DqgAGZuvGdSJ2",
+          "owner": "2yqDqpGDRvY3EFNttdDKWYqYwqWmA8Bwf4Dgb4GvV5W3",
+          "raw": "115752",
+          "listed": true
+        },
+        {
+          "signature": "4zeo6j4PakH2voDYa51rr1FrKBcnAfcFsw59hvn2PuXmxZywg5CbkUBoKAfy1PxmuyE9HLB8K91DqgAGZuvGdSJ2",
+          "owner": "Apj7PD2cTTiUEgfD4kwL85x2B3eW8ABsyQHW8qy7WF2Y",
+          "raw": "874248",
+          "listed": true
+        },
+        {
+          "signature": "4zeo6j4PakH2voDYa51rr1FrKBcnAfcFsw59hvn2PuXmxZywg5CbkUBoKAfy1PxmuyE9HLB8K91DqgAGZuvGdSJ2",
+          "owner": "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+          "raw": "15010000",
+          "listed": true
+        },
+        {
+          "signature": "cLRhUdmj67kaUEff5L7eEpw4k2Ap812XnUKeY4tAQEupjQezhrRvFuUA8oBZBzmgRTi8afrR51yuYLvXEtm7jKw",
+          "owner": "6gTTt2Gb2EY8rVghG8YHTkmFH1pV6QNngwHPYHqyRuEo",
+          "raw": "18794196",
+          "listed": true
+        },
+        {
+          "signature": "cLRhUdmj67kaUEff5L7eEpw4k2Ap812XnUKeY4tAQEupjQezhrRvFuUA8oBZBzmgRTi8afrR51yuYLvXEtm7jKw",
+          "owner": "AKxa8p45pTKqXD6Ho5QEXtopHaQTK7QRnKVnNudXWfLr",
+          "raw": "100037",
+          "listed": true
+        },
+        {
+          "signature": "cLRhUdmj67kaUEff5L7eEpw4k2Ap812XnUKeY4tAQEupjQezhrRvFuUA8oBZBzmgRTi8afrR51yuYLvXEtm7jKw",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "300113",
+          "listed": false
+        },
+        {
+          "signature": "36dBcQwn2X7wMLocVRkKw8WpCCxZc3ntiYZESVMp9d96QepYueQM16iHNVKhsxKT2ZLNhv3kT3N4CAQXoWoiyHsg",
+          "owner": "FkEB6uvyzuoaGpgs4yRtFtxC4WJxhejNFbUkj5R6wR32",
+          "raw": "4803847",
+          "listed": true
+        },
+        {
+          "signature": "36dBcQwn2X7wMLocVRkKw8WpCCxZc3ntiYZESVMp9d96QepYueQM16iHNVKhsxKT2ZLNhv3kT3N4CAQXoWoiyHsg",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "100000",
+          "listed": false
+        },
+        {
+          "signature": "42iFUjnDt19JEscgTSnJ98qyJAtKkcL5gh6KJJvFXLEtf7LPbDLkZGmcudh4LnodbdAc6ESFDyPYhM4wZZePJHjX",
+          "owner": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+          "raw": "90030",
+          "listed": true
+        },
+        {
+          "signature": "42iFUjnDt19JEscgTSnJ98qyJAtKkcL5gh6KJJvFXLEtf7LPbDLkZGmcudh4LnodbdAc6ESFDyPYhM4wZZePJHjX",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "718632",
+          "listed": true
+        },
+        {
+          "signature": "42iFUjnDt19JEscgTSnJ98qyJAtKkcL5gh6KJJvFXLEtf7LPbDLkZGmcudh4LnodbdAc6ESFDyPYhM4wZZePJHjX",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "90329",
+          "listed": true
+        },
+        {
+          "signature": "42iFUjnDt19JEscgTSnJ98qyJAtKkcL5gh6KJJvFXLEtf7LPbDLkZGmcudh4LnodbdAc6ESFDyPYhM4wZZePJHjX",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "132080",
+          "listed": true
+        },
+        {
+          "signature": "42iFUjnDt19JEscgTSnJ98qyJAtKkcL5gh6KJJvFXLEtf7LPbDLkZGmcudh4LnodbdAc6ESFDyPYhM4wZZePJHjX",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "4252",
+          "listed": false
+        },
+        {
+          "signature": "9sV8JEi9EJZZzaziS4BQSpWdcaDeoea284Ld76Nr429NctTZ7sGqo1NMwf83Gda8Y9A9TgNtwuZbWp84uXUZ9gW",
+          "owner": "4tgA77vUnDaTADqGJYhJYT1Qf8nnukxFGohoXR3tzPau",
+          "raw": "13314446",
+          "listed": true
+        },
+        {
+          "signature": "3o82F5KiNPTfz7yuJdozfT6f1bfmVjKBxxu65ZibzN9VeuEwhX1Rd9ctv9j5DcH2AQh87AiEzcc6zsPqGnBsZQS5",
+          "owner": "CBRSiXuPjFTx55VDTTfBK5pp7HjHFMkzgixANzAccGWp",
+          "raw": "599400000",
+          "listed": true
+        },
+        {
+          "signature": "5Y9epMtEut1qz5G98QhvZ6uZ2fQMtN2rEP4YhoF6exAfNMRuMeay8CrQT9k6ELVtbg6CzT5FLiUzzgCJXiTra9Yo",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "599400001",
+          "listed": false
+        },
+        {
+          "signature": "ch3vEwTJoJikRiCqqii1ZnZr5EfcQvexMNRcx3sEUyXx4QvbA11kuEfuwRAM4YERxfD6b9txAVs3UcMewPD6UE5",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "504",
+          "listed": false
+        },
+        {
+          "signature": "ch3vEwTJoJikRiCqqii1ZnZr5EfcQvexMNRcx3sEUyXx4QvbA11kuEfuwRAM4YERxfD6b9txAVs3UcMewPD6UE5",
+          "owner": "BKLaPBRLa8QVbfNYyZg2wp7iESDXyCqBtUY4zRLESSgf",
+          "raw": "61814",
+          "listed": true
+        },
+        {
+          "signature": "2zCJRU233HyWDRfFP5D6NSeJAWj1w6oLZkLE1EFH9daCWAEbBaPFcE1VvxrhENMM9FP8JtUNCU77spqUaSJRKMa7",
+          "owner": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "raw": "528",
+          "listed": true
+        },
+        {
+          "signature": "2zCJRU233HyWDRfFP5D6NSeJAWj1w6oLZkLE1EFH9daCWAEbBaPFcE1VvxrhENMM9FP8JtUNCU77spqUaSJRKMa7",
+          "owner": "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+          "raw": "6932903",
+          "listed": true
+        },
+        {
+          "signature": "2YrC2gwJft9kX6H9BAgm9SJms6xuRFJHyjpKYNVPnc5wsjmS8j2vug1pyopBK3FMikz3YHWVWFMCCRzmppGjE8bN",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "16610",
+          "listed": false
+        },
+        {
+          "signature": "HhJ55xGQKeyqnX1XcrqEsYXARdwyk5uhmRSR23B1DkWAZmnJgY2d5epTB5M4XMov9gdN5jAdpbLZwHDfd2teBzV",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "26168",
+          "listed": false
+        },
+        {
+          "signature": "24fdivWPcQjKwHJWjoFvUEd1UyRJnUs1N7gVcRDBzhWpN9FHyg57x1L7mccTgEervDA3hpEWBVmY3cn4NS3jkQ2t",
+          "owner": "4vHigdPVsYdwsgA9RxqzyUdfyhJf6V4QYNR4yLeK5FYv",
+          "raw": "2500",
+          "listed": true
+        },
+        {
+          "signature": "24fdivWPcQjKwHJWjoFvUEd1UyRJnUs1N7gVcRDBzhWpN9FHyg57x1L7mccTgEervDA3hpEWBVmY3cn4NS3jkQ2t",
+          "owner": "GyU4rZX7rBKFfNcVVPqCSPhGYyH2NzuACQzgDbPPAZmR",
+          "raw": "2500",
+          "listed": true
+        },
+        {
+          "signature": "3ZtBdidsPM2XzHXb8iSN8zR9dsCrfMMFT27yiWfwRvo7w4p5nk5Jqddr3YQmLiEPtUXw8TMbWUmxisC8jCKYChfk",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "2988000",
+          "listed": true
+        },
+        {
+          "signature": "3ZtBdidsPM2XzHXb8iSN8zR9dsCrfMMFT27yiWfwRvo7w4p5nk5Jqddr3YQmLiEPtUXw8TMbWUmxisC8jCKYChfk",
+          "owner": "BNhegjSTdfJdXn7Jw27eMkCay9jSHjRj145Q7gXoeZqa",
+          "raw": "6000",
+          "listed": false
+        },
+        {
+          "signature": "3ZtBdidsPM2XzHXb8iSN8zR9dsCrfMMFT27yiWfwRvo7w4p5nk5Jqddr3YQmLiEPtUXw8TMbWUmxisC8jCKYChfk",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "90249",
+          "listed": true
+        },
+        {
+          "signature": "3ZtBdidsPM2XzHXb8iSN8zR9dsCrfMMFT27yiWfwRvo7w4p5nk5Jqddr3YQmLiEPtUXw8TMbWUmxisC8jCKYChfk",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "6000",
+          "listed": false
+        },
+        {
+          "signature": "45kgwbgJzxCHgwiBj1AddqpVigWCmB997ZMtC48udJ7Wom4tXJF6pH3yRZ4siVnEgxkYTvCdts4SouCLTQQfyGxy",
+          "owner": "HsK7nknVVv6E9PEuovdQG1orUKvzZnWZfSpXkLpMCy9U",
+          "raw": "1563000",
+          "listed": true
+        },
+        {
+          "signature": "4vpVKcjeN6D3dpd3HoueqaVqFX6XNPxxDqEoeQBAbjS6dtcQ9eguB2avvvToGcDLuGzrYpxxvseiAKRqduZG5UCr",
+          "owner": "8tjDqRuhYN1PZcZkwLy9sRTUb1hbJNyijJeAESxG5zxv",
+          "raw": "2400",
+          "listed": true
+        },
+        {
+          "signature": "4vHBpjkCGCfNrmRzV1jPRy8VD7tpFqnBkqTuW1v3f2iHiW9AK1nZE6Cta8PKLxT3kLZq6g5QuGnX511RdKZxxREs",
+          "owner": "8R5qdXKMn2KcfHBy9rEpi43KScHewqvRAcpFyqoL3wap",
+          "raw": "76510354",
+          "listed": true
+        },
+        {
+          "signature": "4vHBpjkCGCfNrmRzV1jPRy8VD7tpFqnBkqTuW1v3f2iHiW9AK1nZE6Cta8PKLxT3kLZq6g5QuGnX511RdKZxxREs",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "287824666",
+          "listed": true
+        },
+        {
+          "signature": "5zzf8Yz212EZcGMFVupNLkywmDmQgBtmCejG3J3dwVYJYg54xCtw2zEN9UuKKSoMu4hbgEJNAqDqAPGBpyUK9SbB",
+          "owner": "9doBF7amFR8fn5Qs1Q5QcL4FvwK8nGgGfz983k3EsqXk",
+          "raw": "387995799",
+          "listed": true
+        },
+        {
+          "signature": "5zzf8Yz212EZcGMFVupNLkywmDmQgBtmCejG3J3dwVYJYg54xCtw2zEN9UuKKSoMu4hbgEJNAqDqAPGBpyUK9SbB",
+          "owner": "A64BuUURBPrjm4g5VNmR8FyzmBkuP1LJGHtuSqqGUdCj",
+          "raw": "1069877",
+          "listed": true
+        },
+        {
+          "signature": "5zzf8Yz212EZcGMFVupNLkywmDmQgBtmCejG3J3dwVYJYg54xCtw2zEN9UuKKSoMu4hbgEJNAqDqAPGBpyUK9SbB",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "857831",
+          "listed": true
+        },
+        {
+          "signature": "66ppGprANbYpVRSfQpE3wKuvTtoCZDrpXY7NdNF5VJDtmkzWFukcxMfDqh4hzTVotWD8SGoUTBbA58j2UaNJc3nX",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "4",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797050400000,
+        "usd": "0.9998263920474628"
+      }
+    },
+    {
+      "slot": 480480000,
+      "blockhash": "HU89ETuTMoVRxYDk36MfEWFwRLn785TqgHfK95u7nRUs",
+      "time": 1797051671,
+      "transactions": 411,
+      "success": 233,
+      "with_usdc": 23,
+      "credits": [
+        {
+          "signature": "5L8SKCSHmXFN2dY4vSwNt88XCZnwFJ3gx583hA34mkBCkAk6Hmd6Va9qth19sMVdcVRiNT8kCGKAiQsK3Zgx38yw",
+          "owner": "7sHXjs1j7sDJGVSMSPjD1b4v3FD6uRSvRWfhRdfv5BiA",
+          "raw": "258812",
+          "listed": false
+        },
+        {
+          "signature": "5L8SKCSHmXFN2dY4vSwNt88XCZnwFJ3gx583hA34mkBCkAk6Hmd6Va9qth19sMVdcVRiNT8kCGKAiQsK3Zgx38yw",
+          "owner": "FzKMh22HM3xJh1csXH6ghiNjtkRHDUNb5m4Q19cupQuC",
+          "raw": "25572051",
+          "listed": true
+        },
+        {
+          "signature": "vCmkzPwYdQdBULbfir9BUbUFpBpLiKCWvUWssv9EZzYUYWPzGR7cgNV9dbj88BB5zdFMLBuke1BJpDAKuaoqs13",
+          "owner": "7Hvt1uyg9c6N7oUMujfpmenswfM25zmZPLPe2XGFpAct",
+          "raw": "16713924",
+          "listed": true
+        },
+        {
+          "signature": "vCmkzPwYdQdBULbfir9BUbUFpBpLiKCWvUWssv9EZzYUYWPzGR7cgNV9dbj88BB5zdFMLBuke1BJpDAKuaoqs13",
+          "owner": "8FJYcF8AW3Gin2QqsL8dCB2tCXhd8BxW7sgaLmvVN4mF",
+          "raw": "1942092",
+          "listed": true
+        },
+        {
+          "signature": "2R44QdTWRQ4vwhkTAb6RTuvHwXjTKE3hitbRqcuMXr1gWmG6tAyN2ZHEY2WBvfqTHY7kesZWyyQ5ABBeMKfPgBDk",
+          "owner": "CYbD9RaToYMtWKA7QZyoLahnHdWq553Vm62Lh6qWtuxq",
+          "raw": "3619638",
+          "listed": true
+        },
+        {
+          "signature": "2R44QdTWRQ4vwhkTAb6RTuvHwXjTKE3hitbRqcuMXr1gWmG6tAyN2ZHEY2WBvfqTHY7kesZWyyQ5ABBeMKfPgBDk",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45452",
+          "listed": true
+        },
+        {
+          "signature": "2R44QdTWRQ4vwhkTAb6RTuvHwXjTKE3hitbRqcuMXr1gWmG6tAyN2ZHEY2WBvfqTHY7kesZWyyQ5ABBeMKfPgBDk",
+          "owner": "FpCMFDFGYotvufJ7HrFHsWEiiQCGbkLCtwHiDnh7o28Q",
+          "raw": "2438975",
+          "listed": true
+        },
+        {
+          "signature": "2R44QdTWRQ4vwhkTAb6RTuvHwXjTKE3hitbRqcuMXr1gWmG6tAyN2ZHEY2WBvfqTHY7kesZWyyQ5ABBeMKfPgBDk",
+          "owner": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+          "raw": "3896387",
+          "listed": true
+        },
+        {
+          "signature": "2R44QdTWRQ4vwhkTAb6RTuvHwXjTKE3hitbRqcuMXr1gWmG6tAyN2ZHEY2WBvfqTHY7kesZWyyQ5ABBeMKfPgBDk",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "45000",
+          "listed": false
+        },
+        {
+          "signature": "5T1h9DovhctQLfkRN54iPNVm4XhzHppHqPg1B6x4fcRA1pugkRYicCpgy9pPsggZgZrEZ5LKbWgsvD5grbYYkLs3",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "2000000000",
+          "listed": true
+        },
+        {
+          "signature": "5Zf49NRUrvx3yJwtPXEzarnugvNyx2Q4eZZFr4sQEQsFYqGJdbmNyexwNSMZ8qrNpgACo9Q2NWWznViQ1LAEAVVe",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "1773595",
+          "listed": true
+        },
+        {
+          "signature": "5Zf49NRUrvx3yJwtPXEzarnugvNyx2Q4eZZFr4sQEQsFYqGJdbmNyexwNSMZ8qrNpgACo9Q2NWWznViQ1LAEAVVe",
+          "owner": "9GTj99g9tbz9U6UYDsX6YeRTgUnkYG6GTnHv3qLa5aXq",
+          "raw": "487915",
+          "listed": true
+        },
+        {
+          "signature": "5Zf49NRUrvx3yJwtPXEzarnugvNyx2Q4eZZFr4sQEQsFYqGJdbmNyexwNSMZ8qrNpgACo9Q2NWWznViQ1LAEAVVe",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "46289",
+          "listed": true
+        },
+        {
+          "signature": "5Zf49NRUrvx3yJwtPXEzarnugvNyx2Q4eZZFr4sQEQsFYqGJdbmNyexwNSMZ8qrNpgACo9Q2NWWznViQ1LAEAVVe",
+          "owner": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+          "raw": "3117912",
+          "listed": true
+        },
+        {
+          "signature": "5Zf49NRUrvx3yJwtPXEzarnugvNyx2Q4eZZFr4sQEQsFYqGJdbmNyexwNSMZ8qrNpgACo9Q2NWWznViQ1LAEAVVe",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "24316",
+          "listed": false
+        },
+        {
+          "signature": "4ED8zLAxesJ7LbY8hSCMXsYiNBhjtSaEBQWwkRoW639p4UPpBtuMrouoDkVFhekwR3ggGTb3GBHuE51P9zbRSha7",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "1900000",
+          "listed": true
+        },
+        {
+          "signature": "4ED8zLAxesJ7LbY8hSCMXsYiNBhjtSaEBQWwkRoW639p4UPpBtuMrouoDkVFhekwR3ggGTb3GBHuE51P9zbRSha7",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "100000",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797051600000,
+        "usd": "0.9998355655997899"
+      }
+    },
+    {
+      "slot": 480485000,
+      "blockhash": "8u8GMsmuCWgHwbK613dyTb5J8xSow7Jy1sfK7GckWeS3",
+      "time": 1797052746,
+      "transactions": 437,
+      "success": 249,
+      "with_usdc": 29,
+      "credits": [
+        {
+          "signature": "vuuGhX2Te2yeLpz2Eo3nT4nCjB8Ru5xBV175qKKwD9RcJvsbQc8LaB3MqZUAGqvXujJ8eDY53a9FZEMnXQsZSEK",
+          "owner": "HUmqrwX6XPHpo6UGDaSFhpKMrUBiPghZNxXR2o4LE5fi",
+          "raw": "10592087",
+          "listed": true
+        },
+        {
+          "signature": "4moGDHixqVAveAb27sQtrE9r9uZHq6QagSvAqEVzQoqpWosEcawnaAP664TERzpmZvLAbr7dEgGTa8vNCqcPXMHa",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "49050000",
+          "listed": true
+        },
+        {
+          "signature": "4moGDHixqVAveAb27sQtrE9r9uZHq6QagSvAqEVzQoqpWosEcawnaAP664TERzpmZvLAbr7dEgGTa8vNCqcPXMHa",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "950000",
+          "listed": false
+        },
+        {
+          "signature": "5FGNMnmVf5iMa7CMdin1RhNPbSCUSazY7xYGMPGFFE3LmBH621oDpTK6bhjXrpGMJTMEeobM7ETSgKukKaNYcqRD",
+          "owner": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+          "raw": "1209518",
+          "listed": true
+        },
+        {
+          "signature": "5guRn5QZDb4qSRVCzsStteieoqcxaoijWkV5Sf8AG5fgmqNuZiRiCzTBWRq5JpUF7hEJxZm5nKPZJCsmM1WK9ZcU",
+          "owner": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+          "raw": "1209518",
+          "listed": true
+        },
+        {
+          "signature": "55e49HFHdR7HJuaSzN7MVAGQFE48xWYammWR2fLvqNTCFkH7sMAJ3FiwWvi3EDMd5heuWmnNrbu1sZxucyY85kXz",
+          "owner": "39aDuA7Dnm2fKnmsr7PD7hvTAGEaN1yxkiHDuqSneJsR",
+          "raw": "156368",
+          "listed": true
+        },
+        {
+          "signature": "2WDrbL5K8qStEf7vLYu2bA3dQHvCb4QmpaA7FoCm9djDYSeNZHzf4xrf2rrsLshv5txeQH8Arsc2AMmw9qPqFr6H",
+          "owner": "AQqnMFBwGZEoti85aTVRy8XYpKrho7GaMDx9ZB3CEeKA",
+          "raw": "4794",
+          "listed": false
+        },
+        {
+          "signature": "55mKDfT9tnF8bUqqvkxcK4fjL3PNQopzdv8urDFuqiSvT1cufDHKQDB1VGyyoaaEgh8QtghFh4FfANHw1SBptUDN",
+          "owner": "8NrPeFoQjfPTVm6BxLjZzJsU3HX5zXxk3hZNKZjxXV9Q",
+          "raw": "31450000",
+          "listed": true
+        },
+        {
+          "signature": "3d3s5wotnZ16DkD2DRuZ1DX1MZDCMXq666gEMDiLLqpE72gmfhG5CtC2LAGcZxaaaEPfpQPYeYQMjS6bEDqf2vef",
+          "owner": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "raw": "1609589",
+          "listed": true
+        },
+        {
+          "signature": "4DqxbA36obfqEbcHcY1v6Lcn4H8XC85K6z6kpwSun41Q7mU5NEYu6rUnsMNAyBqXi7VEtPUJyc84G7YE1rxD9ePy",
+          "owner": "4tgA77vUnDaTADqGJYhJYT1Qf8nnukxFGohoXR3tzPau",
+          "raw": "5209020",
+          "listed": true
+        },
+        {
+          "signature": "5WFe2DP5SBzywFEEzhVK5eaHe7mMU8kefFwJfEjW2U623o1ZWVLH1ZPYrZFjsctFEUzY7X6iZy2X8EaW5iJNFPj5",
+          "owner": "64LoMjcmVq43pTwWKQSQJQzg7Tkw27TtWh6toUxNChch",
+          "raw": "461371",
+          "listed": true
+        },
+        {
+          "signature": "5MRhUT3sA8xQ25qXEjosyTwSE1am4Pkb61RFWymrv6B2f6v5YfNrgtfAtXQmtFeLAAoKd5An6KX3G1yB5UjoJk31",
+          "owner": "CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED",
+          "raw": "282751",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797052500000,
+        "usd": "0.9998297719297016"
+      }
+    },
+    {
+      "slot": 480490000,
+      "blockhash": "GmTWXS3GZgf6REf7SvqaGWvjT7S5VAMGqDAqHyFW2tw6",
+      "time": 1797053810,
+      "transactions": 464,
+      "success": 322,
+      "with_usdc": 33,
+      "credits": [
+        {
+          "signature": "3u4sRVPrTbJqT4RJ5mR88FSgwXx31juZ2KfdqvzoxkTi4LnB89NE5DrezPFR7spj9GEF5J1MQTNVRnqedTHzzZ7z",
+          "owner": "FxmrpAFvRUYQwY67AstmZ4oDQWLZcTDzRst4mg3xi3BQ",
+          "raw": "20722983",
+          "listed": false
+        },
+        {
+          "signature": "XaaswMk1XbbFneUNzSfJEbEPts8bJVtBkqrxpgA966XPr7jm4ctrCbmEK1CujuRJFQsuRi2ibtWvhm2c9w7m8aG",
+          "owner": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+          "raw": "402",
+          "listed": true
+        },
+        {
+          "signature": "XaaswMk1XbbFneUNzSfJEbEPts8bJVtBkqrxpgA966XPr7jm4ctrCbmEK1CujuRJFQsuRi2ibtWvhm2c9w7m8aG",
+          "owner": "8njE4Rq7nWX5XiQMH5sNcJy5GrHV2aFUFaZzuQUBFQZ8",
+          "raw": "301865",
+          "listed": true
+        },
+        {
+          "signature": "4enR3HFkwrJscDjaz4GyL1c4XTuzo6VPBxYGxwGRoYCUpEsYyrX3RH7mF3Dt5UXjVmLTAW3ZSn3rmDvNVFLcCiTW",
+          "owner": "2ksM35zXy3CDwmknddjse99RxBefstyp1hYXRKdGrXzB",
+          "raw": "1900000",
+          "listed": true
+        },
+        {
+          "signature": "4enR3HFkwrJscDjaz4GyL1c4XTuzo6VPBxYGxwGRoYCUpEsYyrX3RH7mF3Dt5UXjVmLTAW3ZSn3rmDvNVFLcCiTW",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "100000",
+          "listed": false
+        },
+        {
+          "signature": "WLFbScugVLMqtpwbNZYywXFDC3oNt7x5mJK4uhEE64S14vKowWXTXmq5bgcdQUA9qRXpm9jLRRSTj6cSDvbrZmm",
+          "owner": "7Hvt1uyg9c6N7oUMujfpmenswfM25zmZPLPe2XGFpAct",
+          "raw": "771434",
+          "listed": true
+        },
+        {
+          "signature": "WLFbScugVLMqtpwbNZYywXFDC3oNt7x5mJK4uhEE64S14vKowWXTXmq5bgcdQUA9qRXpm9jLRRSTj6cSDvbrZmm",
+          "owner": "8FJYcF8AW3Gin2QqsL8dCB2tCXhd8BxW7sgaLmvVN4mF",
+          "raw": "224094",
+          "listed": true
+        },
+        {
+          "signature": "3A1AxbAABDdBhwdRjTrFcvjuTG5a75neeUsJrkjWTZitcKoVEAAX3cg5equSWStpssiMt8YZVj1fxmy4Y4yEwgJo",
+          "owner": "8njE4Rq7nWX5XiQMH5sNcJy5GrHV2aFUFaZzuQUBFQZ8",
+          "raw": "238497",
+          "listed": true
+        },
+        {
+          "signature": "3Gi6SAEAT8ZLMu2Hvxi5mZoaPmkysm7p91kjVztMxxRpuKfjxK6zszSSKmoBXCsyJHWYFkZB9MBwrf14nYVErbzR",
+          "owner": "5iZBnvjgQdQn7iDf5tay5usxkf2qkVgvTNddvyD3UiTT",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "5GLDne5F1wEMgxZ7iHNztUKFab3mTzk1U7BFgcNhxhMVuFaR2cAJsAymWQFPdvuFmXyNbvaA4dqJDNyrpQgTiSpp",
+          "owner": "4nFbdT7DeXATvaRZfR3WqALGJnogMjqe9vf2H6C1WXBr",
+          "raw": "103186",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797053700000,
+        "usd": "0.9998536190706994"
+      }
+    },
+    {
+      "slot": 480495000,
+      "blockhash": "AgDQGkCmfNWBH6wx3bcpRjcGwMyLBfmJqtWDoas816mF",
+      "time": 1797054882,
+      "transactions": 375,
+      "success": 270,
+      "with_usdc": 34,
+      "credits": [
+        {
+          "signature": "3prkXpaWHAdgm9w7sRXNurKV6JRb6WZk3yCXRHHKyeCr5KS4fodaB94xWgRUctKpnGTY2awVxdVZ9Sv4mvGYaJgP",
+          "owner": "CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED",
+          "raw": "3088443",
+          "listed": true
+        },
+        {
+          "signature": "2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef",
+          "owner": "2nKaqHvJPvpn8r7YC2YoZKnkCq5MtUKmvu9tYmCGVKgt",
+          "raw": "285000",
+          "listed": true
+        },
+        {
+          "signature": "2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef",
+          "owner": "ErnWcgQA6GZBfCQNM3arPLk1xZQwCbqsauB2hcFqSx4s",
+          "raw": "522500",
+          "listed": true
+        },
+        {
+          "signature": "2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef",
+          "owner": "HUmqrwX6XPHpo6UGDaSFhpKMrUBiPghZNxXR2o4LE5fi",
+          "raw": "103050000",
+          "listed": true
+        },
+        {
+          "signature": "2gr74m6MqqCpuYo25v2QBSszXNEkgoPMcxNnnf3AbzjtVYesAbprnyKRaRK8e22uMWjnUf6JfhN7oPCpk2ZGPRef",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "142500",
+          "listed": false
+        },
+        {
+          "signature": "49T16F589QTiZksRfGYRkvkWVmqAvF2cbgBkXNNeyiHGqJERBFAkdK3jJVMhoDrBs95afjq4mxefKohsatzEMzYr",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "162",
+          "listed": false
+        },
+        {
+          "signature": "49T16F589QTiZksRfGYRkvkWVmqAvF2cbgBkXNNeyiHGqJERBFAkdK3jJVMhoDrBs95afjq4mxefKohsatzEMzYr",
+          "owner": "Ar9tqBi1wp9fhMsFZcnQgnaCZcW8uwjxsh3jrwAHyzqV",
+          "raw": "19838",
+          "listed": true
+        },
+        {
+          "signature": "2TVJiBbsnhu5hHucmkGUjHNaWTw3Dh51219voSwDyGpi7bXshMdpqzaXmfaAUG4s8TzYkKaff9hXCNyqBaesXKUj",
+          "owner": "AAR1arJnaFyivUCa92p51d4CCrM1yUutHZymidhzrhG6",
+          "raw": "1111",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797054600000,
+        "usd": "0.9998788467276717"
+      }
+    },
+    {
+      "slot": 480500000,
+      "blockhash": "DiZstn1ao2NhKiyozH9Mk41xTYzVD6dR657a31iR8aVX",
+      "time": 1797055951,
+      "transactions": 641,
+      "success": 455,
+      "with_usdc": 44,
+      "credits": [
+        {
+          "signature": "Krxx9vPL1bTzTWgnfPfBtpwvh7ZiZSPBhw25YzRYBDcKpPTJiFSciGr3fC7RHcc7Q53XQPT3KK2XaWcM9oPdePX",
+          "owner": "ApFro73uVL1XoKvRf3ZzeFbnVM6B6rQ8TUgWMRrvbvnL",
+          "raw": "508249808",
+          "listed": false
+        },
+        {
+          "signature": "2UAqMjn5ynt4FYYWgVGxF3GFYmyUzmufyBmNUBXhvLTGXKHMrX6Q4UTGY8LB7wY1dm41EktmUcjfZzpVM6mxtmfS",
+          "owner": "2vPjbPRnz7V1SLGr56CmLLc7JspzfSfccWp3Th5KbrMJ",
+          "raw": "371152",
+          "listed": true
+        },
+        {
+          "signature": "3C91wY8v6zYyc6Uo8g6tZo14e3arMNJAFw9LR6RnmXPGaPWyAifzm1tGXNU5Tf2NNtJ8dQUXvExu3ac3oE4UWMSt",
+          "owner": "8MLw3uc6mLn3yfGRPw38jBFutZn4cW4uUK81wkQZcgyk",
+          "raw": "96401317",
+          "listed": true
+        },
+        {
+          "signature": "3C91wY8v6zYyc6Uo8g6tZo14e3arMNJAFw9LR6RnmXPGaPWyAifzm1tGXNU5Tf2NNtJ8dQUXvExu3ac3oE4UWMSt",
+          "owner": "Fcfo55vD45YgNh5YxS8n32EK2FWwv3GQ8WzNa4iFU4T4",
+          "raw": "522500",
+          "listed": true
+        },
+        {
+          "signature": "3C91wY8v6zYyc6Uo8g6tZo14e3arMNJAFw9LR6RnmXPGaPWyAifzm1tGXNU5Tf2NNtJ8dQUXvExu3ac3oE4UWMSt",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "427500",
+          "listed": false
+        },
+        {
+          "signature": "2z9HWN54HMPPEu12ychsmGG38TWFqNNeqrpaUCxwUhz8gjyXVywRkFsVxMQPmFe69g88iS6pM9jVgAGqcHtoRPDv",
+          "owner": "8FJYcF8AW3Gin2QqsL8dCB2tCXhd8BxW7sgaLmvVN4mF",
+          "raw": "625047",
+          "listed": true
+        },
+        {
+          "signature": "5h4dkMotjW7kRid4vhYDB2btqWFd7phwJqTD1yak5yRUtzB3XB5eRsD3294RF95m1rq9sSsM9eLnbgnDRdygJfRn",
+          "owner": "CoytskTK9N5V1Wx8ZSYJEmeGBx1LRd7wV8HoEXJgihY1",
+          "raw": "102179145",
+          "listed": true
+        },
+        {
+          "signature": "3CpJCGqyWudJ26AHrxierAhDu4naYrDUKbgf9VHJSJ9TXpJbtCX2p8D4xNfQ3MfBpfAaLu6fMRvLaVDe3M9HcHnd",
+          "owner": "7Wh6v5zB91TuntFeE17wV93c98JKrBDpHm8LXVK4b7Vg",
+          "raw": "764856",
+          "listed": true
+        },
+        {
+          "signature": "4LxJeYsBSFevFdSfrReNxGQSYmPsWpuCJ69Y82SEJMM93v57LU6y2QY2qXfck2HsS3waexnjjUXQiCYb6v4KKZTS",
+          "owner": "2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW",
+          "raw": "65725866",
+          "listed": true
+        },
+        {
+          "signature": "5AzK31s8LhMLqGGyvjYzbN5TecMwKWgEtcoaASLPV6Mtvoj1b44RDfUbYuVsmqPCYUfLmR5BBrQRMPR7Uo93vBUZ",
+          "owner": "2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW",
+          "raw": "105572131",
+          "listed": true
+        },
+        {
+          "signature": "4xbRYJJXs7Ch9c94KZvoigCV9yvVXgvV4nX2tDMJ8Sbc4bNnF9qJGQJLjvSSvhyrSJNwQTPrGPHMaj3wKooU6CWo",
+          "owner": "2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW",
+          "raw": "102161920",
+          "listed": true
+        },
+        {
+          "signature": "5dEApn6Ac6fJvvpELSeYJdP3dKLdZntPGLAuRNogk2k7AjZZn2pbYbJhuu2EXrP1A6ZYjj8DoY6SiJ96aejebd2U",
+          "owner": "2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW",
+          "raw": "72047579",
+          "listed": true
+        },
+        {
+          "signature": "Qx2cLAVhdVQ4RCFbzbmQvLvjKEYdLtqR1jMuFW2X67E9qYjDpSE3RNpbgs2sHXcq1umXVvPR5gVvRrqFA25YWc8",
+          "owner": "2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW",
+          "raw": "70680645",
+          "listed": true
+        },
+        {
+          "signature": "59BfkvqYbKxQ8Ds8Lrm9bkw21mBSedjFcGq7z255qV7yuzrD2918j6bTmYRso3xP5WxnuyxmXUsU9ShdNrCcfywo",
+          "owner": "BWJcJcBRAdJUJ6FUXcmQvQJkAGJsYxpxsCtkRj2DjGau",
+          "raw": "34127831",
+          "listed": true
+        },
+        {
+          "signature": "59BfkvqYbKxQ8Ds8Lrm9bkw21mBSedjFcGq7z255qV7yuzrD2918j6bTmYRso3xP5WxnuyxmXUsU9ShdNrCcfywo",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45366",
+          "listed": true
+        },
+        {
+          "signature": "59BfkvqYbKxQ8Ds8Lrm9bkw21mBSedjFcGq7z255qV7yuzrD2918j6bTmYRso3xP5WxnuyxmXUsU9ShdNrCcfywo",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "154455",
+          "listed": false
+        },
+        {
+          "signature": "2EwTrTv7Vt1XH4wKDRRXDzbK9FDvehsYUzL8zowhxnep4mSiu3WDnsHa2Xx3PrWBGf8DaiqKRs1oNKWtCddYDPPW",
+          "owner": "ECf68g38XhDqTAJoaknZs3E4TpFun3cm9fLxmKrwoFme",
+          "raw": "197702",
+          "listed": true
+        },
+        {
+          "signature": "Bd9mEJfaYwz3WeKAuB6uDfZVEJNKrnpCLivr2wE16xT2eM7UuYUbsnqmKCcqD8huAD2X3f4DSy3nhTGv2v199N3",
+          "owner": "3S3tyTNNzXuLPykPgs3Mm2qZLBpS1WF3xA9RyoU5ATWk",
+          "raw": "36695",
+          "listed": false
+        },
+        {
+          "signature": "Bd9mEJfaYwz3WeKAuB6uDfZVEJNKrnpCLivr2wE16xT2eM7UuYUbsnqmKCcqD8huAD2X3f4DSy3nhTGv2v199N3",
+          "owner": "9b7rDdjo36qgTmuKhot6thEzTchcmGqBnAk7oHibjmic",
+          "raw": "26369711",
+          "listed": true
+        },
+        {
+          "signature": "Bd9mEJfaYwz3WeKAuB6uDfZVEJNKrnpCLivr2wE16xT2eM7UuYUbsnqmKCcqD8huAD2X3f4DSy3nhTGv2v199N3",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45369",
+          "listed": true
+        },
+        {
+          "signature": "Bd9mEJfaYwz3WeKAuB6uDfZVEJNKrnpCLivr2wE16xT2eM7UuYUbsnqmKCcqD8huAD2X3f4DSy3nhTGv2v199N3",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "61158",
+          "listed": false
+        },
+        {
+          "signature": "4CKmvgbo3WLUXziSfTnqxJzjoo2vHYm6NJ9tvyYbM3h3R9g7jABXyfC9nis4fprJEd1YCAbNmrqvrC1w6PjE7FcZ",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "32192192",
+          "listed": true
+        },
+        {
+          "signature": "3KQxgNLmx52muJ3uq7wotvBmq3yv1m36agAEGMLHDdeHfeL5oZjX9zRYpiaa1wFUHP8ShUhitWGTEmuJMoijnfT4",
+          "owner": "DhTydvpyaG2n1Gkf1466Rwb7DKYPsc86idp2x1duJH9q",
+          "raw": "9947025",
+          "listed": true
+        },
+        {
+          "signature": "8dj67PHsSJ6Fa8nQV4XFVLTaj1V98RCLeqcrZKzL3RyySzsCPzhpLJen1t1vEMEUjMbAmf6zgjrNXaUALGpw66t",
+          "owner": "4D7qX3mZkRPh1HusxjeYXAt3vSYnccRqFF5gRyU7ZZ9M",
+          "raw": "85",
+          "listed": true
+        },
+        {
+          "signature": "4pdVtpr7s5wof875RXwYMG7V5jsQ3KtLC4Any7WhEpPdnFLcgpQsARqJRJKQkXBtektGCETWTL4pGmJY3KdjLJqo",
+          "owner": "8tjDqRuhYN1PZcZkwLy9sRTUb1hbJNyijJeAESxG5zxv",
+          "raw": "2400",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797055800000,
+        "usd": "0.9998523903254737"
+      }
+    },
+    {
+      "slot": 480505000,
+      "blockhash": "2tU8kM879Mi1TgVaa8rD5wLDemC8Dx27hnb7YbYbBsWW",
+      "time": 1797057022,
+      "transactions": 275,
+      "success": 200,
+      "with_usdc": 24,
+      "credits": [
+        {
+          "signature": "2e1nPeDQYrzaspNAygjxacWv2SzmqUKjA4jDMiWMdkTsqjtHGPvjrcbq1KTt3hVbsXVV282KUCDT62rE9CeM3XZf",
+          "owner": "9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U",
+          "raw": "422808",
+          "listed": true
+        },
+        {
+          "signature": "HYe71dFgmhKFNRfTWPmbKp2Tp1o2hFqoV7q9JrHY6p6LRNGmmwxcyeGdbTCQKuNssE2TiTqovHNUJJKJEdddCL9",
+          "owner": "5Zs2Gi9kKvMzzRxmXc5TPEhGBhon2TdMMRAqRx26B4aC",
+          "raw": "9763653",
+          "listed": true
+        },
+        {
+          "signature": "HYe71dFgmhKFNRfTWPmbKp2Tp1o2hFqoV7q9JrHY6p6LRNGmmwxcyeGdbTCQKuNssE2TiTqovHNUJJKJEdddCL9",
+          "owner": "DQBStqFW9afWUuGKDkKg3RxhLynTnSK7rDi1THWHTRy8",
+          "raw": "195478",
+          "listed": true
+        },
+        {
+          "signature": "HYe71dFgmhKFNRfTWPmbKp2Tp1o2hFqoV7q9JrHY6p6LRNGmmwxcyeGdbTCQKuNssE2TiTqovHNUJJKJEdddCL9",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "3919",
+          "listed": true
+        },
+        {
+          "signature": "2NZxJkXzBj7PmsEgwZv9znzBPSu5DACDtaz7nwZq2du2ekdHraYKwT2RtTpmxpejppidvtRvF4rUeECHCuzdnt2t",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "75",
+          "listed": false
+        },
+        {
+          "signature": "2NZxJkXzBj7PmsEgwZv9znzBPSu5DACDtaz7nwZq2du2ekdHraYKwT2RtTpmxpejppidvtRvF4rUeECHCuzdnt2t",
+          "owner": "8TpJ1A7tTWDC4epWhJWYP2gy6yfXFovaSmRRVs5ay2A8",
+          "raw": "9250",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797057000000,
+        "usd": "0.9998572587568588"
+      }
+    },
+    {
+      "slot": 480510000,
+      "blockhash": "83vcnSiVCYaFZjxjYHtv1JPdMwfZgvwYdWukWLY65vjc",
+      "time": 1797058090,
+      "transactions": 268,
+      "success": 223,
+      "with_usdc": 27,
+      "credits": [
+        {
+          "signature": "2bo173rD65e66jfoFcY5bpx2hnf3qKktp8xwbLHhN1Y9vDWteDoEEbpy34MxzHgAD8wiXymekdX6q3p1wJBwDxsw",
+          "owner": "7KCfD6C9GbEmU1U7VWGxwQzzYVLchUPQRxehCLiY7FgL",
+          "raw": "117000",
+          "listed": false
+        },
+        {
+          "signature": "2bo173rD65e66jfoFcY5bpx2hnf3qKktp8xwbLHhN1Y9vDWteDoEEbpy34MxzHgAD8wiXymekdX6q3p1wJBwDxsw",
+          "owner": "Fk3CMG5zkQKxXhpr8ytKAfQ6zPtnBdMZvU51JQsX8wXx",
+          "raw": "77688000",
+          "listed": true
+        },
+        {
+          "signature": "2bo173rD65e66jfoFcY5bpx2hnf3qKktp8xwbLHhN1Y9vDWteDoEEbpy34MxzHgAD8wiXymekdX6q3p1wJBwDxsw",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "195000",
+          "listed": false
+        },
+        {
+          "signature": "ydKpYzpytE1Ue772dxs4u3FY6gLH2RESF9VgSgt2sWiEAtFoi8WY8YCyLz7urvyCdqNNTgRyvmNV7VHFaftxkYv",
+          "owner": "DiEaE4vtzLPAhzRHRKbSQ5DUh75NBQWs2zeDoD7Td1RJ",
+          "raw": "598811",
+          "listed": false
+        },
+        {
+          "signature": "ydKpYzpytE1Ue772dxs4u3FY6gLH2RESF9VgSgt2sWiEAtFoi8WY8YCyLz7urvyCdqNNTgRyvmNV7VHFaftxkYv",
+          "owner": "ESfsjFRENDVbdQZk1sNXKtT9qrjVs8H4Nuwtoqimfhce",
+          "raw": "256633",
+          "listed": true
+        },
+        {
+          "signature": "WRf7fav7NG9bpC28JHwhQT5W5bBX4tDVZyoFdAZho29rN5Gi6ydwTDriUDLphYZkvpSWpMpxkuy26hT1LfLBLAR",
+          "owner": "ECABeTg2TQhk1fEzPYdzy9jegizfCsEQ5zh7xJwZnQFi",
+          "raw": "1000",
+          "listed": true
+        },
+        {
+          "signature": "498rao1Qr95pUUNhTXyPATbecdk9KmdJ2oNASPpWi5nkwKp2TgzaVJQgVHXraehAJvGDGzyBXimvCuaHfRExT6SG",
+          "owner": "2FPvfeg74Ma2S4HkiUxeYeN94uKdSLBaDu9U6jiCJfFH",
+          "raw": "3325508",
+          "listed": true
+        },
+        {
+          "signature": "2QBL7PbbKX2RTqe6XVxWfZKjW82snuqqzRrQ35Eb4FqgUaoG9mjLakkiod8gpqBRrYxCj7VZdWjNvkftpKD9MCiR",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "9404",
+          "listed": false
+        },
+        {
+          "signature": "2QBL7PbbKX2RTqe6XVxWfZKjW82snuqqzRrQ35Eb4FqgUaoG9mjLakkiod8gpqBRrYxCj7VZdWjNvkftpKD9MCiR",
+          "owner": "VFtTyDrbWaGVaBCijJiRkqx69QDov6yeHAZmoC9pik9",
+          "raw": "1148006",
+          "listed": true
+        },
+        {
+          "signature": "39FGDppCWbATB93NpNhxdJjkyYqtVW9gFoiR6UzsFj6DjSYDsQhCzGmV9b1GTfugejXkfaLKGLbzx3Su2nYC1vtq",
+          "owner": "BwYiwYTmru6b7ACEpU12Djz5apFDZYxjh9Kso1MH3cmG",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "3PeUACjM25n87WWdhpYYmhCkJM6XrKnbe8xmmqtJeGETtsihKWVqpGafxahTJxd2p9MDyvvJVQm7aLZumH7H8Yn",
+          "owner": "GkRNvZURAUAaw2skoXThmbydufAMm8HoTG9ZmLUraAJS",
+          "raw": "9780000",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797057900000,
+        "usd": "0.9998863063740088"
+      }
+    },
+    {
+      "slot": 480515000,
+      "blockhash": "6dNPud5LS4sYB3zvwmhctFyBMN9tzTKorm2Nm8v6AH6W",
+      "time": 1797059162,
+      "transactions": 320,
+      "success": 261,
+      "with_usdc": 44,
+      "credits": [
+        {
+          "signature": "37C9HJ2zQFDrZnHwyCYAMkazTPbT8n1aq16FqS3j3XeHS66Xeq9SDWAzkGf5MmYnMWwWCzw74DBYJKGXt6SRZNYi",
+          "owner": "By71uRtKQLCn8xd3m7WK8L9kG5X3aJz4YivuYjsvJALk",
+          "raw": "13200000000",
+          "listed": true
+        },
+        {
+          "signature": "5WZFPg15Mq9psdqRqE9n6XLLXo26tVaZEi9oKnkm8wVCxJJGttiLzBqjFcUJ7xU2wzCRV2a2JTXRcbNuLbL5Q8QU",
+          "owner": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "raw": "9945539",
+          "listed": true
+        },
+        {
+          "signature": "5kRiZihAHUi2viy8Qpkku82yjUCbdTzfLU8CmpVM7sS6KdCg5zojcNfJ58wJhEDMTBjPfv3Ed6DD1jxfjhQxWTcN",
+          "owner": "8tjDqRuhYN1PZcZkwLy9sRTUb1hbJNyijJeAESxG5zxv",
+          "raw": "2200",
+          "listed": true
+        },
+        {
+          "signature": "M82YYMZRWVx36fywbx7taLrkNpumu8ztPoc9GHmm2FLPuH79vxJLVgMG4EpdJJt3i3RdKxbAQo8sMteALdoYBPj",
+          "owner": "FNAY5TNu6m4paLwBeVbTyJTAb23vVWp5Kg9d4dPJnZfL",
+          "raw": "34410000",
+          "listed": true
+        },
+        {
+          "signature": "3qbEAsaYyiouKee1N5bvQM7ArF7puzDs4ANfJBPk7jyo3VgcUBMKzKyoX73tVX8DRxHZeoQtfkUqke4HNGsRnqUg",
+          "owner": "ECS5PPBJcvimwjaNH1AKGp2bupoEVscwEt3fDR1rrRZz",
+          "raw": "115741",
+          "listed": false
+        },
+        {
+          "signature": "23gHYuGMJdn4UyPLrquTxRaxGKcUGKqM4h7YKtMbYQv1866rPetHwVt4Do6zTAX7i61ZiR147ThfNpqz529S44iJ",
+          "owner": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+          "raw": "18568912",
+          "listed": true
+        },
+        {
+          "signature": "36gJjzDvkbo6C1fPVLTkVaaA6ziGQtJmKhT6rk2EiKsRV5S7VZHoygxTjR82PDt9RhwnpthBAj6j9EZuBP5ZrPi6",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "1568000",
+          "listed": true
+        },
+        {
+          "signature": "36gJjzDvkbo6C1fPVLTkVaaA6ziGQtJmKhT6rk2EiKsRV5S7VZHoygxTjR82PDt9RhwnpthBAj6j9EZuBP5ZrPi6",
+          "owner": "HUmqrwX6XPHpo6UGDaSFhpKMrUBiPghZNxXR2o4LE5fi",
+          "raw": "3332000",
+          "listed": true
+        },
+        {
+          "signature": "36gJjzDvkbo6C1fPVLTkVaaA6ziGQtJmKhT6rk2EiKsRV5S7VZHoygxTjR82PDt9RhwnpthBAj6j9EZuBP5ZrPi6",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "100000",
+          "listed": false
+        },
+        {
+          "signature": "5u6PmmuM7UiMysLJMzhWGED8ntFzWcyjrcFc4rBi93tbcQgsniKvN6KqnaKJLmdiCbrLpKKd6Z5bx7ihnN7n4Jyi",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "13862109",
+          "listed": true
+        },
+        {
+          "signature": "3iw5EYJ8Pq8Zh3emK5deX72YDseCABE4W96JTLMW1tN7Z6uTz7gdG7X7X2AWSEnk9NjnfKqtS63Mh8U86hGy8xNE",
+          "owner": "FZChWSMCkt1Reb5VXT5PSGv33ZCiELMQDc6TdVr3SRPJ",
+          "raw": "111103890",
+          "listed": true
+        },
+        {
+          "signature": "4rYifaLTVBmhX21YMtFk9zRqTn8DXu7jXaQWTcmth8H6TSdCX6MUy2jriZAbZiz9X1efvxQMUNu83U7BG8swkB6",
+          "owner": "2k8YcswYPNoMqSKg5ECEFFwnvGvV5PXrribsfPAeV8J7",
+          "raw": "6745",
+          "listed": false
+        },
+        {
+          "signature": "4rYifaLTVBmhX21YMtFk9zRqTn8DXu7jXaQWTcmth8H6TSdCX6MUy2jriZAbZiz9X1efvxQMUNu83U7BG8swkB6",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "11242",
+          "listed": false
+        },
+        {
+          "signature": "4npkUCWvFHA58yMqPKRGv5qauM6byfGpe6CvBzCRhFPuhe8DZk5ULh4qTS8oVWneCbhoZWGTaZQvUypes3UBf5RN",
+          "owner": "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v",
+          "raw": "49976199",
+          "listed": true
+        },
+        {
+          "signature": "4npkUCWvFHA58yMqPKRGv5qauM6byfGpe6CvBzCRhFPuhe8DZk5ULh4qTS8oVWneCbhoZWGTaZQvUypes3UBf5RN",
+          "owner": "J5XGHmzrRmnYWbmw45DbYkdZAU2bwERFZ11qCDXPvFB5",
+          "raw": "504811",
+          "listed": false
+        },
+        {
+          "signature": "4SW2CaGDXUtR31Yidd8ixviqWPLoH6NG5hT4XcyCC4Ki3xuWPaGbX6pqd4H7LRS1BmAw3fcvfijmfYe9TZwqEfNc",
+          "owner": "2yqUECPvxBiaqEj5hS9sUTjuqBKBkhc2oycQcCqy7hBE",
+          "raw": "25435667",
+          "listed": true
+        },
+        {
+          "signature": "4SW2CaGDXUtR31Yidd8ixviqWPLoH6NG5hT4XcyCC4Ki3xuWPaGbX6pqd4H7LRS1BmAw3fcvfijmfYe9TZwqEfNc",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "505841",
+          "listed": false
+        },
+        {
+          "signature": "5u93AQFTACEkjgxETHQXBxzjDf4kUyTnpQF25zDRdmmw3dLBHx3qgq1z5n5dUizg1mjMVGpBvUxe1jigbtp9TogE",
+          "owner": "8pzG8wKnYjXcKxFSsyWFExZWzSswYVJAvsww6fxqkhD8",
+          "raw": "578647",
+          "listed": true
+        },
+        {
+          "signature": "4SRf61hMMX4kZk6QuVQikmMgfMtUNgvBheSktGRXSEtnqpGkDZ3CGXhQkwJ1d6zMQqx1Wiu55C8P2XHL1iE4Asqb",
+          "owner": "ApFBqsWkgPG7tQsdyLLy6tZuR7at2P5vWumYJ3fRFPmU",
+          "raw": "150000",
+          "listed": true
+        },
+        {
+          "signature": "4SRf61hMMX4kZk6QuVQikmMgfMtUNgvBheSktGRXSEtnqpGkDZ3CGXhQkwJ1d6zMQqx1Wiu55C8P2XHL1iE4Asqb",
+          "owner": "spybxdGTrtts6zWniR8uKjtPeiEezsJjXUt6xsu1gg3",
+          "raw": "14850000",
+          "listed": true
+        },
+        {
+          "signature": "54JdKe3ENNabU6sjARzMB6VDYTMw7ifeC1ZUG5qDSzz3nUzyXHmkX6GVeZbhM3g5mqh5XxGiNBtsAA4Df4Cp6ZrN",
+          "owner": "BhvrAuQDDZ7kjrRD5pyU6TFdxFEqiZntMnc8Uumye15L",
+          "raw": "718236",
+          "listed": true
+        },
+        {
+          "signature": "3dA6QEVW78Gap8DEsM18TJGR4qyzqdGPqGUnmRCwgVYRqpgoEDe7ST8k6zZCSaETCHsMr5mfteFwv3KghqA7AN41",
+          "owner": "8Q5F3vpLWEUWMSRAPRn3VQrViNb9XbtWFh3cBY5CkhUe",
+          "raw": "406",
+          "listed": true
+        },
+        {
+          "signature": "3dA6QEVW78Gap8DEsM18TJGR4qyzqdGPqGUnmRCwgVYRqpgoEDe7ST8k6zZCSaETCHsMr5mfteFwv3KghqA7AN41",
+          "owner": "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+          "raw": "1364200",
+          "listed": true
+        },
+        {
+          "signature": "64WYn4QQdhtuFQArNcWR3qRuTXXSWCxdKQFL4SvVQyFEwZ7AFjgXaPnLdaAfwvhJyHRsjf5JSyWhraA7qSMJUJf5",
+          "owner": "EfE4Se5GEwsbKVgED6mWjPqMcuKMm2VReSrxdcCYScM3",
+          "raw": "42685973",
+          "listed": true
+        },
+        {
+          "signature": "64WYn4QQdhtuFQArNcWR3qRuTXXSWCxdKQFL4SvVQyFEwZ7AFjgXaPnLdaAfwvhJyHRsjf5JSyWhraA7qSMJUJf5",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45440",
+          "listed": true
+        },
+        {
+          "signature": "64WYn4QQdhtuFQArNcWR3qRuTXXSWCxdKQFL4SvVQyFEwZ7AFjgXaPnLdaAfwvhJyHRsjf5JSyWhraA7qSMJUJf5",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "192551",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797059100000,
+        "usd": "0.9998593939568337"
+      }
+    },
+    {
+      "slot": 480520000,
+      "blockhash": "AyCssjbmE34UmtZaD8usEYRxjnFPu6NApHTWeMBMdFzm",
+      "time": 1797060230,
+      "transactions": 264,
+      "success": 232,
+      "with_usdc": 16,
+      "credits": [
+        {
+          "signature": "FRummiUHpFDmpgj9BQxrFBaC8mqPKXYsjG5UXPTDTFbcJhbno9kxPfvcTvCtermkVMuMjL7t67MYuhD9pF6iE9n",
+          "owner": "4P1NV8W44Yhh1z1XCkG7umATttxSpMYuAkuwXSBntPRD",
+          "raw": "9800000",
+          "listed": false
+        },
+        {
+          "signature": "hCYQB6doK3oLWcrqnP41Y5v75jA4LJuYLrujTtNwxuunLVHN7gPsetVvhYj7dHXZzB4RBt33t5E3RE7QBPctqQm",
+          "owner": "9R79Vd1z3V5GbpFvCETAR9nDZhYdybFyZckNoELsLDmV",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "2aUA2ELNeC6okPF46C4GHEE7gQ2zRdXWYvzEpbXLyWM74SQRZCWSNskNffovydBwGjxp4vGxjjP4tDEzDdoKF7Es",
+          "owner": "9TbzxvWnw7uwePuFMmNj8nWmCe6vT3xVJTA5hwLMBzJK",
+          "raw": "2500",
+          "listed": true
+        },
+        {
+          "signature": "2aUA2ELNeC6okPF46C4GHEE7gQ2zRdXWYvzEpbXLyWM74SQRZCWSNskNffovydBwGjxp4vGxjjP4tDEzDdoKF7Es",
+          "owner": "DFJi8zLoVHE8VgZviE9mXMZmsLfbixujTfqqDqsPDPaF",
+          "raw": "2500",
+          "listed": true
+        },
+        {
+          "signature": "43igk3FT69JzZbjrMMvEYcrr5gAd6BVKKRxdeHsKTuYZUSZLs497D6pB9b2KQxyYf6oMw12heP9fkpe831cEQF4U",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "10",
+          "listed": false
+        },
+        {
+          "signature": "43igk3FT69JzZbjrMMvEYcrr5gAd6BVKKRxdeHsKTuYZUSZLs497D6pB9b2KQxyYf6oMw12heP9fkpe831cEQF4U",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "raw": "1248",
+          "listed": true
+        },
+        {
+          "signature": "2NjMmdMss5edzR11mFB9b3AJF9yfKsYgakjNZfn5BePE5WwqaXxw6qSSY6frbX4EdNn6WZMwuU86fbcfqKfP1pHt",
+          "owner": "6go8roSk7rPDtFRiVUJ6jqbL6VN1CLRCEdWXW1AkWq2A",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "24Gw9CokFysgyBH4VdMeDSiLE9Gt6iuXbqMK3JHoBpfmg4apyhswGGmQanci7KGxTydunBijnS2vciZfhju71Z1e",
+          "owner": "AZb5PUiMJmWfDyssvuo7K1fz2pvoxURGY3soLgxrE9se",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "WRMD4MZfYFrNUT94htNWAfq92iHSY5DdypjcS3LxxD61q5Uha8ezeoDVjx4UhERsB5ygfb6FG8bMprbFYzg9BxQ",
+          "owner": "EQdVmPLScJfzUDAR2sHcc9K9uqpUvVP1jnPHjvgppDnP",
+          "raw": "20000",
+          "listed": true
+        },
+        {
+          "signature": "WRMD4MZfYFrNUT94htNWAfq92iHSY5DdypjcS3LxxD61q5Uha8ezeoDVjx4UhERsB5ygfb6FG8bMprbFYzg9BxQ",
+          "owner": "FDhsverd8PgaavZpBJpHpXa2hUmYX7kD1ffovDfJAFFL",
+          "raw": "20000",
+          "listed": true
+        },
+        {
+          "signature": "4UXMTXyEwbfUrncXcRh58LgAes7SJKtU11mABa1XPgrKKJYjeDng5yVewHbPB1xQh8MdG7LNTUcAgWAzbtZ26erW",
+          "owner": "GmgbqY2AKRa2oEdtSxvDn48uz1ozmbM6EjhYs1MGz8PH",
+          "raw": "10000",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797060000000,
+        "usd": "0.9998633932396866"
+      }
+    },
+    {
+      "slot": 480525000,
+      "blockhash": "8EUeY2xB9GTxqPntXVJJqn2bFKt46vKehVhyxz66uBAz",
+      "time": 1797061297,
+      "transactions": 381,
+      "success": 273,
+      "with_usdc": 31,
+      "credits": [
+        {
+          "signature": "5g1zm4Aq2DgjTCeDRLCzG5EPKJc7btmJr9rTUgoy77o1341wEaon3sDoQiq3YDPauGf7oTn2t5CWrQqiJKJXNh8E",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "10000",
+          "listed": true
+        },
+        {
+          "signature": "gSUTEwq6nGdpkF9XVbyMCEs9EJCuXByFU7pET2o5QpECQxEqJgKZR6ZiAu45eUG8Gwc3cgxxeBUZWC7Je6s71Jy",
+          "owner": "6F4rVnmVc1A2QDqpHn5cpQZfXugapFbGZTXEyaakpvVQ",
+          "raw": "99997993",
+          "listed": true
+        },
+        {
+          "signature": "gSUTEwq6nGdpkF9XVbyMCEs9EJCuXByFU7pET2o5QpECQxEqJgKZR6ZiAu45eUG8Gwc3cgxxeBUZWC7Je6s71Jy",
+          "owner": "FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL",
+          "raw": "5184",
+          "listed": true
+        },
+        {
+          "signature": "vRcoCW8yWQ24DekJkraW2miN1NukTp6d2mCo3YSNGetnzgVsrc9KYuYsPhguVQu4vxq2ewhMcHJYYf1NNPFrihf",
+          "owner": "5azLWnTEGdETPwjiXb55x6MUuqpK9QQAazNqihCxtcgq",
+          "raw": "29340435",
+          "listed": true
+        },
+        {
+          "signature": "vRcoCW8yWQ24DekJkraW2miN1NukTp6d2mCo3YSNGetnzgVsrc9KYuYsPhguVQu4vxq2ewhMcHJYYf1NNPFrihf",
+          "owner": "FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL",
+          "raw": "967",
+          "listed": true
+        },
+        {
+          "signature": "4yVtYuSZtQ2tnjqbJ9yabbCBEjjwHb4WTArrFuYSxQCJYFP4AfvYkT9YCHmquZYCXEbkYvjubSsorm9bYJgPXTd3",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "12496088",
+          "listed": true
+        },
+        {
+          "signature": "4yVtYuSZtQ2tnjqbJ9yabbCBEjjwHb4WTArrFuYSxQCJYFP4AfvYkT9YCHmquZYCXEbkYvjubSsorm9bYJgPXTd3",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "4635922",
+          "listed": true
+        },
+        {
+          "signature": "4yVtYuSZtQ2tnjqbJ9yabbCBEjjwHb4WTArrFuYSxQCJYFP4AfvYkT9YCHmquZYCXEbkYvjubSsorm9bYJgPXTd3",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "44957",
+          "listed": true
+        },
+        {
+          "signature": "4yVtYuSZtQ2tnjqbJ9yabbCBEjjwHb4WTArrFuYSxQCJYFP4AfvYkT9YCHmquZYCXEbkYvjubSsorm9bYJgPXTd3",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "77442",
+          "listed": false
+        },
+        {
+          "signature": "4SzpfP5heXa8wYXhixzefwsQyhZZANEFN626mDXC6MWAxz6KnnFmTp1P6b4UZiANoC4iVqexyVYyAtBUEw6aquTh",
+          "owner": "5hCDEXRCn5YsyP1ydgbnaXT3QN6AAkfshfRkXRQypzr6",
+          "raw": "27745",
+          "listed": true
+        },
+        {
+          "signature": "4SzpfP5heXa8wYXhixzefwsQyhZZANEFN626mDXC6MWAxz6KnnFmTp1P6b4UZiANoC4iVqexyVYyAtBUEw6aquTh",
+          "owner": "CYbD9RaToYMtWKA7QZyoLahnHdWq553Vm62Lh6qWtuxq",
+          "raw": "1244650",
+          "listed": true
+        },
+        {
+          "signature": "4SzpfP5heXa8wYXhixzefwsQyhZZANEFN626mDXC6MWAxz6KnnFmTp1P6b4UZiANoC4iVqexyVYyAtBUEw6aquTh",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "277605",
+          "listed": true
+        },
+        {
+          "signature": "A5KmEuE4bmZLSHBLC9BbkLTLoUDW6HFMnzivc9FidjbTi79x3tWzoRzGVniZBPb7X6yRbC9Fxq61AmsZius8NPa",
+          "owner": "2ohMWAqNw5JEpVA7Um7tGqUio9N1L2StiLhBomNbfdxo",
+          "raw": "17752074",
+          "listed": true
+        },
+        {
+          "signature": "2EQbAw8bSvk29bfp9UyhoLbz9CDt3jvAkj44PtQfoXMN29utWLXxLrPkgFiHKoRo8qyqw3x1HE7St51t87D7J22X",
+          "owner": "83v8iPyZihDEjDdY8RdZddyZNyUtXngz69Lgo9Kt5d6d",
+          "raw": "868532",
+          "listed": true
+        },
+        {
+          "signature": "2EQbAw8bSvk29bfp9UyhoLbz9CDt3jvAkj44PtQfoXMN29utWLXxLrPkgFiHKoRo8qyqw3x1HE7St51t87D7J22X",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "1405313",
+          "listed": true
+        },
+        {
+          "signature": "2EQbAw8bSvk29bfp9UyhoLbz9CDt3jvAkj44PtQfoXMN29utWLXxLrPkgFiHKoRo8qyqw3x1HE7St51t87D7J22X",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "6525863",
+          "listed": true
+        },
+        {
+          "signature": "5ytayYwiLncMASsSo8N32Xy7SYWkxpCVy55QooPjwpN5MVmSevfp1RiqAib9CxGnpQfR8yYVBw92f6VKydE9pWE7",
+          "owner": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+          "raw": "8860068",
+          "listed": true
+        },
+        {
+          "signature": "3K1GZ9Y2RsL4F5tJBg3c3fLNVJKji8j6ttvMhe6XNvEGEP84W6ZGefYnprYsMGyZ6VmntuP7Bg3yz6yM2KozRVze",
+          "owner": "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+          "raw": "2240000",
+          "listed": true
+        },
+        {
+          "signature": "3VZV8HonwRL6LzZSDKJTmHg3HPSEP64fa2ccrdiGpM5aZQmZ92oR96YaH4o38k77q8qAVW4BR1qsb7ndA6z1d1ER",
+          "owner": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+          "raw": "5781016",
+          "listed": true
+        },
+        {
+          "signature": "5qi4yMXozai2HCB9TvF2WHHGME1SLTEsjmY96tRsskUQr5R3W8bXFMZJnBC8MAWe65YcKm3zxpFYbxXppCFWmWdX",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "178194500",
+          "listed": true
+        },
+        {
+          "signature": "5qi4yMXozai2HCB9TvF2WHHGME1SLTEsjmY96tRsskUQr5R3W8bXFMZJnBC8MAWe65YcKm3zxpFYbxXppCFWmWdX",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45493",
+          "listed": true
+        },
+        {
+          "signature": "5qi4yMXozai2HCB9TvF2WHHGME1SLTEsjmY96tRsskUQr5R3W8bXFMZJnBC8MAWe65YcKm3zxpFYbxXppCFWmWdX",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "805500",
+          "listed": false
+        },
+        {
+          "signature": "5cjvCm2FNLvFtAU3mQ7isEYJtRGdE8z6Kr8WFCaih8a8e6tWAuFniPCHkmZbxNFfzPxAthDWdcpxtSj814oGCT4",
+          "owner": "8tjDqRuhYN1PZcZkwLy9sRTUb1hbJNyijJeAESxG5zxv",
+          "raw": "2300",
+          "listed": true
+        },
+        {
+          "signature": "2aeRu1ACMyTUT7nimLJA1HoKrM7EaNnqd4wBwvsycjsZ9vVazc5aJNJx2WmkLXwFRSHw2gJjz8svzxzPTYdgn1ZL",
+          "owner": "7sugUJhKRuk79bjhswZTfLCRge5N7k41YbaS5GKmwAdD",
+          "raw": "5166577",
+          "listed": true
+        },
+        {
+          "signature": "2aeRu1ACMyTUT7nimLJA1HoKrM7EaNnqd4wBwvsycjsZ9vVazc5aJNJx2WmkLXwFRSHw2gJjz8svzxzPTYdgn1ZL",
+          "owner": "DpY1SCk1WH2DVXJMRwtQXRC3FhTYMS2g6dACYofusnbL",
+          "raw": "7126",
+          "listed": true
+        },
+        {
+          "signature": "2aeRu1ACMyTUT7nimLJA1HoKrM7EaNnqd4wBwvsycjsZ9vVazc5aJNJx2WmkLXwFRSHw2gJjz8svzxzPTYdgn1ZL",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "100000",
+          "listed": false
+        },
+        {
+          "signature": "Xbg2UvoRQMtvfEoG9kpwmtrmMK7SG3xU3zdJUiNdyrLs5LUaWcUCkJ4WuXibA99dWrdP54cYvBdudDx8bGuGKM1",
+          "owner": "8tjDqRuhYN1PZcZkwLy9sRTUb1hbJNyijJeAESxG5zxv",
+          "raw": "2300",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797061200000,
+        "usd": "0.999846305754294"
+      }
+    },
+    {
+      "slot": 480530000,
+      "blockhash": "9XntwDyKJjomvEeaZ92RyHUm8MPPfGBfTb8zxdTHSRbP",
+      "time": 1797062360,
+      "transactions": 275,
+      "success": 221,
+      "with_usdc": 17,
+      "credits": [
+        {
+          "signature": "pXDq9j8QMzzjG1drD3vMW4GtnwHV4MEZRgserHT5zUkDqmiL2wExwZ9JcbCBgdmeC2cGM6efs8HRPDa7bd3c87W",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "25194832",
+          "listed": true
+        },
+        {
+          "signature": "pXDq9j8QMzzjG1drD3vMW4GtnwHV4MEZRgserHT5zUkDqmiL2wExwZ9JcbCBgdmeC2cGM6efs8HRPDa7bd3c87W",
+          "owner": "GZoyDEaKQZyY59K9pztoddiz7CnhH1f952bsfU1mJsbB",
+          "raw": "128545",
+          "listed": true
+        },
+        {
+          "signature": "pXDq9j8QMzzjG1drD3vMW4GtnwHV4MEZRgserHT5zUkDqmiL2wExwZ9JcbCBgdmeC2cGM6efs8HRPDa7bd3c87W",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "385635",
+          "listed": false
+        },
+        {
+          "signature": "yUcH5oPAELEAkLADUXNSgAb1AAdQRLA5z6Ghf5d2Lgd462dBUYpZfLkNXyJRvSAmMxBYtm8xAUy8Rrkh2pUndRo",
+          "owner": "5nAuJ2ZAWTzjX5XhhXfCfHESNeyoru1JAUuQqA9RhZU1",
+          "raw": "8000",
+          "listed": false
+        },
+        {
+          "signature": "yUcH5oPAELEAkLADUXNSgAb1AAdQRLA5z6Ghf5d2Lgd462dBUYpZfLkNXyJRvSAmMxBYtm8xAUy8Rrkh2pUndRo",
+          "owner": "EkZks7iipn6stcpxy5PbuDSsr5ghS6GpXi3bvttiMwUA",
+          "raw": "3984000",
+          "listed": true
+        },
+        {
+          "signature": "yUcH5oPAELEAkLADUXNSgAb1AAdQRLA5z6Ghf5d2Lgd462dBUYpZfLkNXyJRvSAmMxBYtm8xAUy8Rrkh2pUndRo",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "8000",
+          "listed": false
+        },
+        {
+          "signature": "2TP9TBDTYptWer4GtU5sNabqFFSQmyBogkPzdzLhPwTTMr6KTzxUtBu7Q8GXJmhNQDiz4hqEh6QJkFTmWMvAvipX",
+          "owner": "F48fnHzTgjpABFQJn7VJS7TFZ2KkgChnccgYB62KM2cU",
+          "raw": "70883228",
+          "listed": true
+        },
+        {
+          "signature": "2TP9TBDTYptWer4GtU5sNabqFFSQmyBogkPzdzLhPwTTMr6KTzxUtBu7Q8GXJmhNQDiz4hqEh6QJkFTmWMvAvipX",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45388",
+          "listed": true
+        },
+        {
+          "signature": "2TP9TBDTYptWer4GtU5sNabqFFSQmyBogkPzdzLhPwTTMr6KTzxUtBu7Q8GXJmhNQDiz4hqEh6QJkFTmWMvAvipX",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "320654",
+          "listed": false
+        },
+        {
+          "signature": "2T5PEgX9BBow7TRczcGe3wLF85V3t3oGimWcvPtkaPAAUu7E9mr4F32HoWFZ9MPT4JqkYHXjHTTp9qKqcDEiustg",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "25000000",
+          "listed": true
+        },
+        {
+          "signature": "48u4C1izcTiVHDHyjYyKEHAwiZc9bYmyBFkwP5JXQ4ot7yB5BCojEpS6yPAdQdXkmweMQbGmx1VQyYpxMeQjZRwt",
+          "owner": "FevX9jr7HQ43anpFpUA88M8eA1Xk22fLVqPG6YEERr4h",
+          "raw": "700",
+          "listed": false
+        },
+        {
+          "signature": "48u4C1izcTiVHDHyjYyKEHAwiZc9bYmyBFkwP5JXQ4ot7yB5BCojEpS6yPAdQdXkmweMQbGmx1VQyYpxMeQjZRwt",
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "raw": "2468717",
+          "listed": true
+        },
+        {
+          "signature": "2Y8cv7d8eMikEQuKCeVqnyLkmabPLuh32zRZQ9PMYzAThRtmyCMUytdoXKaanvztHtA53Qvug4P8bXxF9eY3xGCV",
+          "owner": "5tGLudhm9pHtqbtfymvdarbD59AyMyYimXXwbFfzETV9",
+          "raw": "99050000",
+          "listed": true
+        },
+        {
+          "signature": "2Y8cv7d8eMikEQuKCeVqnyLkmabPLuh32zRZQ9PMYzAThRtmyCMUytdoXKaanvztHtA53Qvug4P8bXxF9eY3xGCV",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "950000",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797062100000,
+        "usd": "0.9998833415586538"
+      }
+    },
+    {
+      "slot": 480535000,
+      "blockhash": "Cmsm57i2XcpZSs9765sA5ReojJBQAhFexzMYJjZHoaDa",
+      "time": 1797063429,
+      "transactions": 287,
+      "success": 216,
+      "with_usdc": 27,
+      "credits": [
+        {
+          "signature": "io8vims6B1m91LWv2bVT9RWaeYi1Uzc322p7ZcSNSGnCEGrj5GzNxE2MEjsar1YjD2oZYB8E24UzEhF87rASviu",
+          "owner": "7Lai2X845sCZRMtMnqYKuETuHyELwX3fZLzMLeg6vHrt",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "4VAzqDbXdWJ3tP3gTGhBDtcBi3x4iUAtUMyHUrEdPMLU56PP5pR4dvixbCNa8cA7T3kuvCuBUaoi1jKyjuipQyXv",
+          "owner": "BSvznPhwhsZEeA8M6n1s3rA9Hud16YSgHK1yvhvGQhhD",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "4EqmThW2Fb4dkbZrVqxbgHR3S9YufqvyANPfaj8pPUeQPma8feqwRs7Htd91r13pCvsh7wpLMKWJzPZUQbG7TGmi",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "5208",
+          "listed": true
+        },
+        {
+          "signature": "3LMVJRW1Wd56kciNQKYihHz7WnGHmm2dvxFAFbwwUR4fh6EE1mJcnRbk4SikkW4TJPnMdNTrBgqCYa8n8MKKwmaN",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "6588",
+          "listed": true
+        },
+        {
+          "signature": "3rF195WnEueHmYhk68Pc7b9kVLAMKthmR5zGKpXMoQS93s2etseZy9TTmgqjhVy93qAeHtJutxkf7QfvzWG6SyND",
+          "owner": "D5trkFE3C7QeyFATEWjEHyKXXXSGpggbP7V9SMWwVBkz",
+          "raw": "9800000",
+          "listed": true
+        },
+        {
+          "signature": "3rF195WnEueHmYhk68Pc7b9kVLAMKthmR5zGKpXMoQS93s2etseZy9TTmgqjhVy93qAeHtJutxkf7QfvzWG6SyND",
+          "owner": "HYf6iy2XBRyExGFtT7CsCK3anHmzUEuEegSryVeVYPf7",
+          "raw": "50000",
+          "listed": true
+        },
+        {
+          "signature": "3rF195WnEueHmYhk68Pc7b9kVLAMKthmR5zGKpXMoQS93s2etseZy9TTmgqjhVy93qAeHtJutxkf7QfvzWG6SyND",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "150000",
+          "listed": false
+        },
+        {
+          "signature": "R3EiCh9SfRehZ3TM2NdcyoZ2DuhjVWPngbb2PdByktiZDTaFxMM4w9y7RX6JYbAzkYuEi2qivpTjN53TavZJpiU",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "4681",
+          "listed": false
+        },
+        {
+          "signature": "R3EiCh9SfRehZ3TM2NdcyoZ2DuhjVWPngbb2PdByktiZDTaFxMM4w9y7RX6JYbAzkYuEi2qivpTjN53TavZJpiU",
+          "owner": "9fHrcs8PuyBDhnEooVFCJzao3SJmysGJcc2jT4sbmoo",
+          "raw": "573313",
+          "listed": true
+        },
+        {
+          "signature": "5Mjd27ZjF8aBBnGtHMEchmEeHC7uTMhh8tgqKtQLetaMmooqMxmZTLJgomoqYTg4M6A9jnyq8WQdgDwwhYZWwiUn",
+          "owner": "6MzsmmS5xEBBdSCGuoVmHwBQUY7K2Kwkfkgumbx2J5y6",
+          "raw": "16784118",
+          "listed": true
+        },
+        {
+          "signature": "5Mjd27ZjF8aBBnGtHMEchmEeHC7uTMhh8tgqKtQLetaMmooqMxmZTLJgomoqYTg4M6A9jnyq8WQdgDwwhYZWwiUn",
+          "owner": "FkS256m3qxmDE92URhMEcgCrUJBrorqM8CGKFtDvPNRb",
+          "raw": "87062",
+          "listed": true
+        },
+        {
+          "signature": "5Mjd27ZjF8aBBnGtHMEchmEeHC7uTMhh8tgqKtQLetaMmooqMxmZTLJgomoqYTg4M6A9jnyq8WQdgDwwhYZWwiUn",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "261187",
+          "listed": false
+        },
+        {
+          "signature": "2wxQbF2ijys8yF3tUwhhMMZ7rcnDYBQ9ZyC4ErYKFZMXGF9qqjrg9PsFTHkMBmjz3Jpg62Kwu1nwLmDZkE4oZytN",
+          "owner": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "raw": "9800000",
+          "listed": true
+        },
+        {
+          "signature": "2wxQbF2ijys8yF3tUwhhMMZ7rcnDYBQ9ZyC4ErYKFZMXGF9qqjrg9PsFTHkMBmjz3Jpg62Kwu1nwLmDZkE4oZytN",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "200000",
+          "listed": false
+        },
+        {
+          "signature": "3qgbnXu6vCdQDuQfhRrTMo3unSDAr6txzjgS9ivoi33hFhkVnm2yuFdnFQqHfjqYtB4vifAtvzo9L6VK2h2wk9tg",
+          "owner": "5HKxbeVKj8KE1pPjavECM4bfaVoXR1EWuDREeYqrtSQy",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "22cZdX4DgLnLQHMV4PNq2cGt7dwLLMfaBRPyumUCfg6XPN5aT5TK34T3yHHgqJmTRT6HUh9eu8gFUSEeJ9kkJePe",
+          "owner": "H6YX5P59GWGcuwi65YB97ENHZfuTN6DKXJomX1Cm9uBE",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "3QcfaoH8789czZEuyF8zXetfu4KmjuaEz8oa64Cakz5J9gANY44MQYuEmSbW9JCLH7hK5U8eYcSPzdpyHHHJtRot",
+          "owner": "7cA1DheD6kgLFz7H8njm2bGYHRZXeCiTkRiZpxBrBsFs",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "5JRa35RSnLF4xwb3NmjVfrZpXeZ9hEisS9fxQQUCRWqny9yyMCiZe7qVgqrSPmapEyzVSadvyjtDUab2Y2h434ZY",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "99988",
+          "listed": true
+        },
+        {
+          "signature": "h9bAD1R2XSD1rSk3FLZb4CoVBNrvb8bo8KHvJq8g19FArrTZfn5JrvZosq8dcx3GewzGdkd72ABaEi2XvhgX13p",
+          "owner": "78ReVNMLGRWmjtf2HmBoHUe2pRcsctXTTbxJnbhchyze",
+          "raw": "113664",
+          "listed": true
+        },
+        {
+          "signature": "bocik58rkW3Tr6HXgpLaReXdb5ZPwJjU6BNuJJxgEeeYP73QX5GRet79XxUAzaiQvomeejDs8nLKaFG1dMfMZxP",
+          "owner": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "raw": "25782698",
+          "listed": true
+        },
+        {
+          "signature": "3KfhpNdywxHGTR7VeknZKb6ZFhHwQ5Eq7pv29JF5xKgamtm8iAstAgTKGawmkpXStfJZDZZMKDV2JQHEkD5pFBC1",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "5269",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797063300000,
+        "usd": "0.9998728340706163"
+      }
+    },
+    {
+      "slot": 480540000,
+      "blockhash": "EyL9BWm68GxAkRyAq9TE5tWjnHyxP8uNTD9UWT5nP8uw",
+      "time": 1797064499,
+      "transactions": 161,
+      "success": 125,
+      "with_usdc": 10,
+      "credits": [
+        {
+          "signature": "551mv6gBts1kYyuCJ9p1jjag4WYH9bxfmxYAZnTDyJRzWNX7gdC3DgrrXrsGqCz8NzKg1SjXrD4756aDdkXQ4HBa",
+          "owner": "CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED",
+          "raw": "11411574",
+          "listed": true
+        },
+        {
+          "signature": "4MPjnx25grUpuY2gmds1No73zfHUqFq5reqiLLK5WG1C5iFqebaUqGQ47z4iRVPKv8ynicQag1XxRsX5Rvs7k9Um",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "21002",
+          "listed": true
+        },
+        {
+          "signature": "62WJuRWjjDbVwaQUMnyrTREbNNQbWRDpyTqjrb6tdXWx7LycYTejXF1gKCcs3jz6WibRSjDu1k2UJZhtRoRUCNdB",
+          "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+          "raw": "74770727",
+          "listed": true
+        },
+        {
+          "signature": "66KiSvEvCLpm2GYyC1aGcesh14XFfr3tnKifYExPBFq7DKheqvgv1xpRsevPPexb83umNZgpkqNWYi22fjuwKfeW",
+          "owner": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+          "raw": "2836688",
+          "listed": true
+        },
+        {
+          "signature": "53QmxMRG39ZPf2nER3GKSf3eqNhJjrztqKvfLSnKjTuyTCtJF54t55ECYQd215MhMU62KGkPyXkdSfsqc1PWA59i",
+          "owner": "4iKt1vXCt53cuex6LMHrKLrAeSvZUnEYVZzo7UqiPCMx",
+          "raw": "11346753",
+          "listed": true
+        },
+        {
+          "signature": "3sy5EyUZpvTLJXuxfnLkCHNMqhxBRQACQYJi3vB6R89gtyi8tRkd8eZTRx9rCYqocyvfGC3sR9jBN2EFaYdL6Zw",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "96841106",
+          "listed": true
+        },
+        {
+          "signature": "5iFcEC9fB8mQAvABgU7CD7aaWbwi5Zo7qBvcBJKjew1gwgoCDpkdhBsLBgHzJSerNL7GjrtZu1t8w5aZNocvHijC",
+          "owner": "CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED",
+          "raw": "23107145",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797064200000,
+        "usd": "0.9998630767074848"
+      }
+    },
+    {
+      "slot": 480545000,
+      "blockhash": "4n2aqefSNpgPaxScLvBoTyWCo1Qqs2VKiwzG6aQ28237",
+      "time": 1797065567,
+      "transactions": 200,
+      "success": 153,
+      "with_usdc": 20,
+      "credits": [
+        {
+          "signature": "2TQNinBFHPEZNKTyMTzKMP3ezAvDZDUPgXYfWzjoZUV9eEqc29z2AcF5U2G3G31csxKWE78FGuj57SjfJTBmS2Xj",
+          "owner": "B3LpXcQjuMXiiCnGdTKvyknxQ4QzSzJJk9PFDr7xB1CU",
+          "raw": "350000000",
+          "listed": true
+        },
+        {
+          "signature": "2WsuahvtFgeZKqij8QN4i6D2vYuVYgDN7UFEmscpu949FQhRwD1Voji1dMZ9hJEFPQtug9x2JWiC685ugHpMhZzw",
+          "owner": "DqXkzRGvSvUL81qKRKesNygCS6yjfaZvsQUu4brjR17r",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "popxPGBPQ1rkJwvgooNoznMGpUsT3fEU7xqaPB3bAVjFirkdmyzbSAWUbbqUCpvLLfYbLFxBQiHujRNVW2rmjZN",
+          "owner": "3P4KrDMiyFjx5YduWEthiwcviEKKSXUUu6st1ReZEaFn",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "4uEYeVPsMyuyTDKHCfuWV6xxSagqX6JwLAk3JWQV6n8gACHhWhF3NUmc5iVFht2FEBAj5NpTFikUuYyYfhwcDQXt",
+          "owner": "CW5Nq2YWf1qc2MhKfKxQcWQC16NpCteDrKD4yFdaxYRq",
+          "raw": "100",
+          "listed": true
+        },
+        {
+          "signature": "2jPRjWhdfjPZNuvqgyznZ8axkSPXZtFPUdumUEmPLB57xHQPriKW6ffDUi3Xk8BrSFa4BYerxUJWQMxuDJwwgakt",
+          "owner": "6EcioYG5g5svhRS3dL28JKp7VytCf86WPe9dNWVY95oJ",
+          "raw": "19176274",
+          "listed": true
+        },
+        {
+          "signature": "2zVLzb9ZS63dfFg9CVj9uCQdAUgo884NJDuLA9wbYgdVEfxJawwtauyNpyuGWTXKRYfvzV79eJsG1HShrPebcwSJ",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "5807",
+          "listed": true
+        },
+        {
+          "signature": "61uXdX4ceecBbp23KmwHyzzK2Cr49QRSZ69W25xvNsxwpQHtyZAyM3RYsaV8uj7Zr1Xoj6C97qKDnsFmZoMUSC4w",
+          "owner": "3N33cafnDHpquBQcPcNby7YKTy7sh46nXDscyD934R7C",
+          "raw": "57645",
+          "listed": false
+        },
+        {
+          "signature": "61uXdX4ceecBbp23KmwHyzzK2Cr49QRSZ69W25xvNsxwpQHtyZAyM3RYsaV8uj7Zr1Xoj6C97qKDnsFmZoMUSC4w",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "44695",
+          "listed": true
+        },
+        {
+          "signature": "61uXdX4ceecBbp23KmwHyzzK2Cr49QRSZ69W25xvNsxwpQHtyZAyM3RYsaV8uj7Zr1Xoj6C97qKDnsFmZoMUSC4w",
+          "owner": "G2oZrd1kAUrWE1E4YPZoMi9euBeGgvtKVj5CHSdwazx",
+          "raw": "36980646",
+          "listed": true
+        },
+        {
+          "signature": "61uXdX4ceecBbp23KmwHyzzK2Cr49QRSZ69W25xvNsxwpQHtyZAyM3RYsaV8uj7Zr1Xoj6C97qKDnsFmZoMUSC4w",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "96075",
+          "listed": false
+        },
+        {
+          "signature": "2DACAgzuiKkxcf94E6wqZQEe3hyZ2JeKeYwhrm2VZM7HqEG74BVX2LAGSUH6qASTiF81YCE24DkB1jhKy12mw7Zf",
+          "owner": "4QU2NpRaqmKMvPSwVKQDeW4V6JFEKJdkzbzdauumD9qN",
+          "raw": "736542",
+          "listed": true
+        },
+        {
+          "signature": "2DACAgzuiKkxcf94E6wqZQEe3hyZ2JeKeYwhrm2VZM7HqEG74BVX2LAGSUH6qASTiF81YCE24DkB1jhKy12mw7Zf",
+          "owner": "CAbjGG6YZX6r2kqBMxPghdqAk9ik4ZHnBD21xRcyvWUz",
+          "raw": "1500",
+          "listed": false
+        },
+        {
+          "signature": "2DACAgzuiKkxcf94E6wqZQEe3hyZ2JeKeYwhrm2VZM7HqEG74BVX2LAGSUH6qASTiF81YCE24DkB1jhKy12mw7Zf",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "259458",
+          "listed": true
+        },
+        {
+          "signature": "2DACAgzuiKkxcf94E6wqZQEe3hyZ2JeKeYwhrm2VZM7HqEG74BVX2LAGSUH6qASTiF81YCE24DkB1jhKy12mw7Zf",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "89494",
+          "listed": true
+        },
+        {
+          "signature": "2DACAgzuiKkxcf94E6wqZQEe3hyZ2JeKeYwhrm2VZM7HqEG74BVX2LAGSUH6qASTiF81YCE24DkB1jhKy12mw7Zf",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "2500",
+          "listed": false
+        },
+        {
+          "signature": "4oKE5Ru1Zu3DjLUB58zV7usT9MfPEbAztvpjVSAkF2kVwhncA3W88Y2eHyw3JH2JkJq4C7garP8XPC8s6gCe85uh",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "292",
+          "listed": true
+        },
+        {
+          "signature": "3KqacRa8iUPmJTAZMkHatonUZgnB2q4MCs8cSnrhxTfZaamV9m8Zt8LXkXtkc9KGYwBKjnJaraSZN4JQKdTsZSYR",
+          "owner": "9SXRPmukgss8xFERmxLF1Ya2t8whexx8nTQQrYpE6rfb",
+          "raw": "22998764",
+          "listed": false
+        },
+        {
+          "signature": "5BY3H9u4uVYwW14D5NUsnX2To8BhYy9eyGBscoZ8Gzr9g7ZFizq1aGYcMpNK3CzaenekMVSHSe5D7fj2WNDvm7HT",
+          "owner": "5mZXmh7mffojMkiNy65r7T5Jde49o3GU9QUXLTd4KKZr",
+          "raw": "1111",
+          "listed": true
+        },
+        {
+          "signature": "4RxYnzq1ac6wr8uXD8wrpEhHcAt8jzbS5nJBVnoDQSCUVuVnYyJkCruntjULZjGbGw8t4wi2xtCCXectUbKm1JtW",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "3297",
+          "listed": true
+        },
+        {
+          "signature": "qvrzqqqvMxgyhsg2Pp74Q11ZCZf9NRUPJDQt49frxAZ7Y74yQGW2Wc9Q5atgkbENkTzDTC7eaFkDdkX2oLjuX1i",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4975",
+          "listed": true
+        },
+        {
+          "signature": "VEM7ia9fMCqZmpi2FExanvKn63dapCXzGBYD2N2E5YEr3KXobwnoo4WAv3axbNhyDAf8nwwGReudpaMBSYgJD3i",
+          "owner": "2QdhepnKRTLjjSqPL1PtKNwqrUkoLee5Gqs8bvZhRdMv",
+          "raw": "2373583",
+          "listed": true
+        },
+        {
+          "signature": "VEM7ia9fMCqZmpi2FExanvKn63dapCXzGBYD2N2E5YEr3KXobwnoo4WAv3axbNhyDAf8nwwGReudpaMBSYgJD3i",
+          "owner": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "raw": "7915028",
+          "listed": true
+        },
+        {
+          "signature": "VEM7ia9fMCqZmpi2FExanvKn63dapCXzGBYD2N2E5YEr3KXobwnoo4WAv3axbNhyDAf8nwwGReudpaMBSYgJD3i",
+          "owner": "DSgDj5PUh7r6JWvyNv6GjKHc4gy7n7exqE1ARva9ARCM",
+          "raw": "15514",
+          "listed": false
+        },
+        {
+          "signature": "VEM7ia9fMCqZmpi2FExanvKn63dapCXzGBYD2N2E5YEr3KXobwnoo4WAv3axbNhyDAf8nwwGReudpaMBSYgJD3i",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "25857",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797065400000,
+        "usd": "0.9998847998302638"
+      }
+    },
+    {
+      "slot": 480550000,
+      "blockhash": "2Z7ciQpKM4kfngXqV9PKzmDyNJBQtqh7KpMhgLsqk9RU",
+      "time": 1797066642,
+      "transactions": 176,
+      "success": 120,
+      "with_usdc": 18,
+      "credits": [
+        {
+          "signature": "3pCyP9rUz25Quxa5pfsWyz1ZQqVnWsEcdjNhDAHA87vQKaRSpw6FCxdx3bNkDSn2Nr6qpCipBg8Vrhx2waEt79ZZ",
+          "owner": "AQeju8b5vUyrvpPXHChMngQ6aa2217tinCzuNpaznHaZ",
+          "raw": "5694",
+          "listed": false
+        },
+        {
+          "signature": "3pCyP9rUz25Quxa5pfsWyz1ZQqVnWsEcdjNhDAHA87vQKaRSpw6FCxdx3bNkDSn2Nr6qpCipBg8Vrhx2waEt79ZZ",
+          "owner": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "raw": "3569892",
+          "listed": true
+        },
+        {
+          "signature": "3pCyP9rUz25Quxa5pfsWyz1ZQqVnWsEcdjNhDAHA87vQKaRSpw6FCxdx3bNkDSn2Nr6qpCipBg8Vrhx2waEt79ZZ",
+          "owner": "EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni",
+          "raw": "210973",
+          "listed": true
+        },
+        {
+          "signature": "3pCyP9rUz25Quxa5pfsWyz1ZQqVnWsEcdjNhDAHA87vQKaRSpw6FCxdx3bNkDSn2Nr6qpCipBg8Vrhx2waEt79ZZ",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "89783",
+          "listed": true
+        },
+        {
+          "signature": "3pCyP9rUz25Quxa5pfsWyz1ZQqVnWsEcdjNhDAHA87vQKaRSpw6FCxdx3bNkDSn2Nr6qpCipBg8Vrhx2waEt79ZZ",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "9490",
+          "listed": false
+        },
+        {
+          "signature": "4fKKsd3EmPXo5aAHTJchYbBQ6DWatgXw9HwPaCABQM4zLE9hC12RWBnieexsCRKQo9A6eQTyR1UpjQr2xiQUH1fT",
+          "owner": "5SEpbdjFK5FxwTvfsGMXVQTD2v4M2c5tyRTxhdsPkgDw",
+          "raw": "5648191",
+          "listed": true
+        },
+        {
+          "signature": "5v1Qed8yqv2jixQD6k6Vv7FrxYcbgsm2xC8Exyqr5TeWHEaR7t2cK5mCqdCpQmN7mcudLEsaCYFGhxF3j5QaaA6F",
+          "owner": "BG1thsDqnJiNZbqjQ2SZ28wSGz3t9g96KpUZ8wSojdpN",
+          "raw": "222434000",
+          "listed": false
+        },
+        {
+          "signature": "2zwCH3h9M8JzQL61j1uwCXAHv25j6LJWXijgR74Jv6nNSJAdvWzqFEM31omrCA5utFvrLrurnwUckPcTYG821ceC",
+          "owner": "HU23r7UoZbqTUuh3vA7emAGztFtqwTeVips789vqxxBw",
+          "raw": "150000",
+          "listed": false
+        },
+        {
+          "signature": "2zwCH3h9M8JzQL61j1uwCXAHv25j6LJWXijgR74Jv6nNSJAdvWzqFEM31omrCA5utFvrLrurnwUckPcTYG821ceC",
+          "owner": "HUmqrwX6XPHpo6UGDaSFhpKMrUBiPghZNxXR2o4LE5fi",
+          "raw": "149850000",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797066600000,
+        "usd": "0.9998637056541614"
+      }
+    },
+    {
+      "slot": 480555000,
+      "blockhash": "BFiq7rCjSqwW8fy9kE4YQyvQeNBdoe6Wz6QvGXvozNgB",
+      "time": 1797067713,
+      "transactions": 173,
+      "success": 149,
+      "with_usdc": 13,
+      "credits": [
+        {
+          "signature": "N5FuidUpMzgDSyDecUEuX1ZwP9hpcFCDj4wtXyfp42uiaEzHUuTyhaEdy9HfvSPL27vLX2xBxFQSFDSZtwwvy5M",
+          "owner": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+          "raw": "1879",
+          "listed": true
+        },
+        {
+          "signature": "3zVPCK8HDXjCbnRRN6apMKo1x91iQkwb2W7FLuHCd8YBMSEqf683LeKxj8WmWcng5mNXEyTSAX5t8SeLua7wovzV",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "270",
+          "listed": true
+        },
+        {
+          "signature": "2Fs5DgpAnAkDEdRGh176i3G4Y29WLZBT7LQ6xTGj8sXLr5bM6ZXpyxUbjkbFsYs7DiZtfEFYnuGwqkJY2vzLc8v1",
+          "owner": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+          "raw": "5670567",
+          "listed": true
+        },
+        {
+          "signature": "2Fs5DgpAnAkDEdRGh176i3G4Y29WLZBT7LQ6xTGj8sXLr5bM6ZXpyxUbjkbFsYs7DiZtfEFYnuGwqkJY2vzLc8v1",
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "raw": "1414",
+          "listed": false
+        },
+        {
+          "signature": "3rB3SYyB7vVNhFY754oYnLukVPUcY38Qna16MtptbmQDp9W4VnbqYBWZUEuDc1dGppeaMX25rJnUrXUWVqiEhJzG",
+          "owner": "HyA4ct7i4XvZsVrLyb5VJhcTP1EZVDZoF9fFGym16zcj",
+          "raw": "235092",
+          "listed": true
+        },
+        {
+          "signature": "345UrC9oLLXfNGUPGuTopcyzUwZRraHm2gLGLb6MNy5cs854ez4WAwjop2kpoQQLiV8J3k2vfACJ6E2NRcXtbE6Q",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "594",
+          "listed": true
+        },
+        {
+          "signature": "5P67Fj6cwpkRpXmeVfGiFHe3AGCbL92BvfNen9Duswub5KYLPPndVtTLj8qeSonXHiNpMoMra2YtH6VKatSxzLPg",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4733",
+          "listed": true
+        },
+        {
+          "signature": "4oKuQiof1rYZAnLU4fCVZshNPFrcEwXKApNV8uiueA2mJjo56HFTRQoM96C3UTVemHi3ZZhyE3oA9v5EMnC1Z4RF",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "5437",
+          "listed": true
+        },
+        {
+          "signature": "4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w",
+          "owner": "F5P27pTq194oErVAVFAtnNhZyE9k46FBFp4yVYvvpew8",
+          "raw": "500010000",
+          "listed": false
+        },
+        {
+          "signature": "3gnTPT1wK27oKGcigvp2YGFT5hdVvp6cMBiP6iDX3hxdMmWY9hNUfFaaR1TCG7QjENxgnxeoyV81upWGLuaH6ZRj",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "3261",
+          "listed": true
+        },
+        {
+          "signature": "5K2PnvwC9oLpNhriDGWMMaJCmeerz1sHAQ895BKFfxadNCmHmm3T1RCukxmS4YVKFQ4tvF53pBXXJvfmYuERYMUd",
+          "owner": "3gwmYuJQACaWKBVDuJfC1CtGHGLzX59EWF3U9WHBo775",
+          "raw": "825327481",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797067500000,
+        "usd": "0.999853871124506"
+      }
+    },
+    {
+      "slot": 480560000,
+      "blockhash": "8w5Z7cLYR8HV29Gyhb1WABUevKwqMtVPeyCYZjr5G6MK",
+      "time": 1797068781,
+      "transactions": 157,
+      "success": 107,
+      "with_usdc": 14,
+      "credits": [
+        {
+          "signature": "66FeW7Vqd22f1kTqNiqNgztKxUKGzM4CZPs9LjdkxSPXjDpTDT5oHt47Tw5MN47EpcZBwEkCfwFvVVWTsbg5FktZ",
+          "owner": "BoJrg5fasHt2665aFgVSiKFocWFHsdygfgGhJkGDvXXG",
+          "raw": "24000000",
+          "listed": false
+        },
+        {
+          "signature": "5enFowRAjokL4m9H3xwhwspdDLibG5AExEgcVgoFecQ9wwfngeKhJNxHsJRWPt25cvmHJ9Ut6MbRuBCxadTwbkM5",
+          "owner": "Fc6NsEMazYGWWQCR6UQSSx8AXV85Qcoa5taJmRbHgZvy",
+          "raw": "136613",
+          "listed": true
+        },
+        {
+          "signature": "4JSCkpeNAC8AoPuk45zEDUv8oMr87DCERz3hJzcLNr5dBE7z1NjpEDPFZSzFwHH3BQzuQ6eZ8dDzHvB9cKNbqXqh",
+          "owner": "9fha6uQZ651Vdvh6z1qKMdQhtHE5yWdChVPkALwy5xjP",
+          "raw": "37550425",
+          "listed": true
+        },
+        {
+          "signature": "4JSCkpeNAC8AoPuk45zEDUv8oMr87DCERz3hJzcLNr5dBE7z1NjpEDPFZSzFwHH3BQzuQ6eZ8dDzHvB9cKNbqXqh",
+          "owner": "D6q3gbhZEoL3GM6p4ReHWgfKMgMAyrDXNbLMbayYouUc",
+          "raw": "382804",
+          "listed": false
+        },
+        {
+          "signature": "4JSCkpeNAC8AoPuk45zEDUv8oMr87DCERz3hJzcLNr5dBE7z1NjpEDPFZSzFwHH3BQzuQ6eZ8dDzHvB9cKNbqXqh",
+          "owner": "GL1NNcZNNyvoDfUdtBpwGfAU4oAMCK1voNmDJe3jEGhi",
+          "raw": "347183",
+          "listed": true
+        },
+        {
+          "signature": "49Lfj9PFxLJuJ58WurYkGSuqqKssmq34a9mydrCvAx7RqoTBARykBajmmHUi9WKpgmnT9rfN4THVT3yYeVDgKFyW",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4087",
+          "listed": true
+        },
+        {
+          "signature": "3SJ8SexFMeZJMTz8HKTLNAdwosHy83pc32qc9VoDV3EGn1B4ETUSoRHd8DFspFrY4dZu3b2bDrSX8uQ1v4oWjeG7",
+          "owner": "FUNDduJTA7XcckKHKfAoEnnhuSud2JUCUZv6opWEjrBU",
+          "raw": "3434",
+          "listed": true
+        },
+        {
+          "signature": "5N6fv2o713StBdAFvd65oha9RqePytarxyuvn9KRUuTWRnSdEowTykQboL9E5iqr8zNNwyWrQzgMybM1drPzTiWK",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2766",
+          "listed": true
+        },
+        {
+          "signature": "DeaE7Uu1S2fXaXq1vgP8ZEJ5hCRFoYqYm3nCSVscKYdiZm5HvnSA2ML2aoHEBmhN1kFtaC6pmfYw19xGjkfAt6H",
+          "owner": "5C1k9yV7y4CjMnKv8eGYDgWND8P89Pdfj79Trk2qmfGo",
+          "raw": "309756",
+          "listed": true
+        },
+        {
+          "signature": "DeaE7Uu1S2fXaXq1vgP8ZEJ5hCRFoYqYm3nCSVscKYdiZm5HvnSA2ML2aoHEBmhN1kFtaC6pmfYw19xGjkfAt6H",
+          "owner": "7pTbzK4gn2EAibiGB5nndmc8ygpodXkpEhQ6QbHyEjXo",
+          "raw": "1500",
+          "listed": false
+        },
+        {
+          "signature": "DeaE7Uu1S2fXaXq1vgP8ZEJ5hCRFoYqYm3nCSVscKYdiZm5HvnSA2ML2aoHEBmhN1kFtaC6pmfYw19xGjkfAt6H",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "89428",
+          "listed": true
+        },
+        {
+          "signature": "DeaE7Uu1S2fXaXq1vgP8ZEJ5hCRFoYqYm3nCSVscKYdiZm5HvnSA2ML2aoHEBmhN1kFtaC6pmfYw19xGjkfAt6H",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "686244",
+          "listed": true
+        },
+        {
+          "signature": "DeaE7Uu1S2fXaXq1vgP8ZEJ5hCRFoYqYm3nCSVscKYdiZm5HvnSA2ML2aoHEBmhN1kFtaC6pmfYw19xGjkfAt6H",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "2500",
+          "listed": false
+        },
+        {
+          "signature": "4KhWqaWNTJGcP5bzggc7vCFeGomCaJH9tb61DNECTGxQbGRSeaZFkH69mYDTVrNKukW6nKkGvhKfTXoMjDDRXqes",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "247",
+          "listed": true
+        },
+        {
+          "signature": "uPX9JzfnxKQ4dhQMRwaNn8iFg81bz83GsPrtsCMXr7R4wP3WJ4Yu5MxB27K2e9YM78fhb14wgPkMdiZQWRzrEvu",
+          "owner": "8R5qdXKMn2KcfHBy9rEpi43KScHewqvRAcpFyqoL3wap",
+          "raw": "92078736",
+          "listed": true
+        },
+        {
+          "signature": "uPX9JzfnxKQ4dhQMRwaNn8iFg81bz83GsPrtsCMXr7R4wP3WJ4Yu5MxB27K2e9YM78fhb14wgPkMdiZQWRzrEvu",
+          "owner": "GomoX6n6cxPnA94GrVFTxJ4PtgFFxTJqzjEnVbcoUzgB",
+          "raw": "4347",
+          "listed": true
+        },
+        {
+          "signature": "bjf3B2YSKSkq94YzFnxK6vsZDztDjbAkL5BpjPqXJ2g6j6nnK85gb4mKYPiwyRwYAtynDswYvzXE4CKh667B8D1",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4660",
+          "listed": true
+        },
+        {
+          "signature": "2XM3ciMbNJmP5sfRnhDxjCi1juojw6e74o8K9q1jgSvn3tvGbFwwWZ51DRqc88riYg8izkzWzAGrPgmqbsxixoRQ",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2741",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797068700000,
+        "usd": "0.9998539609964225"
+      }
+    },
+    {
+      "slot": 480565000,
+      "blockhash": "2qzrxnx1tFJ99qQwDELPnvN8T7UJC9uCgU3vJk7CgpJE",
+      "time": 1797069855,
+      "transactions": 240,
+      "success": 222,
+      "with_usdc": 17,
+      "credits": [
+        {
+          "signature": "37RwjvpaMTacBV9TN1Zf9EWwzwaSL74FukHngRbx53Q35vRwfBy74HxCw6ffUGcpCZMkQDwYWPPynFn1hTJBtFFi",
+          "owner": "39aDuA7Dnm2fKnmsr7PD7hvTAGEaN1yxkiHDuqSneJsR",
+          "raw": "131972",
+          "listed": true
+        },
+        {
+          "signature": "4AD1tqh5p3zXzP6XtnPs9RWvG5JJccN1ziLWs3WxDE173LigSGJ4zWTiutfyicRgyBkkH2WXsyuKxAS2dUHbPT5c",
+          "owner": "G2pMLn22ALrne33ywgEpTx8vSpokAzaKGzzaixfBoZkd",
+          "raw": "8000000",
+          "listed": false
+        },
+        {
+          "signature": "uQ2Pjunh89APUxaEpMvJTw1zU5YcWB5JwHXsHmNgsHaCziRmKQmPnu2nzuUabjxMGVyVC8QkkAatGmHZniHebWA",
+          "owner": "2rbMgYvzAb3xDk6vXrzKkY3VwsmyDZsJTkvB3JJYsRzA",
+          "raw": "810",
+          "listed": false
+        },
+        {
+          "signature": "uQ2Pjunh89APUxaEpMvJTw1zU5YcWB5JwHXsHmNgsHaCziRmKQmPnu2nzuUabjxMGVyVC8QkkAatGmHZniHebWA",
+          "owner": "AkxuRa1soguFpVRjnDrRsXAcfTkZjRv1XyNXySzVivmC",
+          "raw": "99190",
+          "listed": true
+        },
+        {
+          "signature": "4jA4j4B1b1CoTimHHJQUt4mAdNFGUARAZk44PGg56hiwGNMY7eBjCA7CMmenNwbGuQnnyEn3a9FfbT3mKt1or3wz",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4801",
+          "listed": true
+        },
+        {
+          "signature": "2XC5KBiHcd7QqXMUyhpnxC1bkVwNGizfkWygeg8bGTGQdFKKX71KkXPZ3ortoh3hVrEupK7Jk1JtPEf7iSiBcwXs",
+          "owner": "F734M5CxeanAB8bAkSKxYfPdXcGfXVcLRSGgGDvZ3Pmi",
+          "raw": "9216393",
+          "listed": true
+        },
+        {
+          "signature": "2XC5KBiHcd7QqXMUyhpnxC1bkVwNGizfkWygeg8bGTGQdFKKX71KkXPZ3ortoh3hVrEupK7Jk1JtPEf7iSiBcwXs",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45353",
+          "listed": true
+        },
+        {
+          "signature": "2XC5KBiHcd7QqXMUyhpnxC1bkVwNGizfkWygeg8bGTGQdFKKX71KkXPZ3ortoh3hVrEupK7Jk1JtPEf7iSiBcwXs",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "42056",
+          "listed": false
+        },
+        {
+          "signature": "yLKWYDuiBVG69bz6z3B5epCXAM9xCC5n2yTyhTFXgXDVDBWcHZVN276UyCVmx8KQ37YQNjbseceXThzoGoiUTqx",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "251",
+          "listed": true
+        },
+        {
+          "signature": "5qRiBFChYeLUfYeh8M52otz21jNU1vRqGCKKHQ3MrfefZKMW11KBpU2oNXQHQSP2xReUv7dGPZVSj4sMJ3Lq3rks",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4856",
+          "listed": true
+        },
+        {
+          "signature": "bhjByEJh67bZ53nc1wFa3Ufz8xHKaLe75HLWAXrPtFP75oBCXgmvVdNhWzkhGPFnDEr9jNjEuMngbef1GA2UJ5T",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2906",
+          "listed": true
+        },
+        {
+          "signature": "5F4FdQLKmzdTcWquictUbsqdJbzHcA7rxxwA8chtYejt2iqkhQtpqbqiQqfza6NbbjQb4zc9r7oCrmp4349uy2r6",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2743",
+          "listed": true
+        },
+        {
+          "signature": "DQWsxSNz9uCfmNGF7XGwEyTA9BzquDDLAkMyQLZEJb74gbwXU6qpMn4chS4i7T6JSqSTG3fbuseARWDPqmyLrrP",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2940",
+          "listed": true
+        },
+        {
+          "signature": "5nTQEMyUsBV8mavhzsq4KXYpMqCwhLYzMPavALYmBBYmrCwrNZGFEjPx2LxqUnmvV8DPQy633K6GHnrTPmHvuuKy",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2774",
+          "listed": true
+        },
+        {
+          "signature": "3ZhkUCcJPawHftGFV516sB11UCcfpNPNDWEUcTte5pAM2Sv2D1rRkeUa1NFumZwrtNmh7Spfz3hcjDVJzmBin7DZ",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4297",
+          "listed": true
+        },
+        {
+          "signature": "4CE3zwe8qroHk3szRURgGvdYcLy1qE8L4FJmFpyoNBSLCLcg1DRfCNwNM9J4DxcbnZBYHkRVUsDnaM4saGNTE2bm",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "230755164",
+          "listed": true
+        },
+        {
+          "signature": "4CE3zwe8qroHk3szRURgGvdYcLy1qE8L4FJmFpyoNBSLCLcg1DRfCNwNM9J4DxcbnZBYHkRVUsDnaM4saGNTE2bm",
+          "owner": "A8A9GoxfmcjY2QAQ8tYS98SqDBF6hUFDmxAKBsLw29sL",
+          "raw": "3975",
+          "listed": true
+        },
+        {
+          "signature": "3C2NpN1vFnivzJ7VYeyNe1gc3wBUbDDtdmzuyP6wh3oJ5i9t6m8oeUPptqsDAdQEKvAKQrBC1JsZn3B29EysEfnW",
+          "owner": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+          "raw": "797851",
+          "listed": true
+        },
+        {
+          "signature": "gZ5d6CcjJ2QGorHkXuzvj87tZSBTBTU4G57USmqCiGgfdcpPnFR5t9cE9jW1P3YHdnFiEyJvoZykTLpGBfcMmHo",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4352",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797069600000,
+        "usd": "0.999869351122684"
+      }
+    },
+    {
+      "slot": 480570000,
+      "blockhash": "3TUju22ZpCXHHoZvt756LRK1MeHAg4UG3n2U7GsfPxTu",
+      "time": 1797070925,
+      "transactions": 164,
+      "success": 131,
+      "with_usdc": 16,
+      "credits": [
+        {
+          "signature": "2Woe4i3bvoUbmKkdYtMHFxqphYRwQZEXraZiXEFZWgT981MMHq6QFnAR8t3XDgGbwTF9aRopGrGZfzE5jZ5YFYA6",
+          "owner": "ARmPY6PrBd2baXDQPeykfm2KSFUxxfuYikMdj5FMuhW2",
+          "raw": "29644000",
+          "listed": true
+        },
+        {
+          "signature": "64mdEs4oRiYN4Pg9XLqES99MxcAiwTzd2n13WwhYzrjicHSNKgmTTZ2DqWy9P9DS3JsEpo5Zhpd2gKro6KuSyt1B",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4644",
+          "listed": true
+        },
+        {
+          "signature": "2H8j9TiN9mTYejqa6fKGX2UfZvGjiBRnwXpKLrZLqaEWoAamcrdkEtBjtrPRY82RChvGakpNzUj9nwQGm6NZY5UT",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4123",
+          "listed": true
+        },
+        {
+          "signature": "4pyg82XZQunTinDCiqDeJJSfUJu7DEBeenzKkHmBaQMjAmcfSANdWw1pqhMQUaAHTZXmw6NPJQJG2BmZ1FX8U53N",
+          "owner": "67Z4J3UtS3hqdAmXrN9xSPey384ix5ScSHQwGsGH2eFE",
+          "raw": "9999",
+          "listed": true
+        },
+        {
+          "signature": "9bHskjp4M5kntHmmNBvCpJqh5cmqrmrLjXL7BjcoAhU4ZeEnXZtKsE68GTuhfF8nF4jARA8m4pGPYcinhqDRWuj",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2761",
+          "listed": true
+        },
+        {
+          "signature": "63oxsvSQzLtMWWSz7ULWF3ReGmivwyuL2bsR6TgtiP1vGG5T4ZpaQRk5jHZgekGMubeq176jF4r8U3W1NSRQih8u",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2599",
+          "listed": true
+        },
+        {
+          "signature": "5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv",
+          "owner": "4W1AFUkKSUMtuq657REkdNUwMR4tnJL5jnR4n1sXyZq1",
+          "raw": "237500",
+          "listed": true
+        },
+        {
+          "signature": "5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv",
+          "owner": "8X7y86xCN6mWsuvdt2Avsjke1cMA5aoi4yqz4GLbqWZw",
+          "raw": "522500",
+          "listed": true
+        },
+        {
+          "signature": "5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv",
+          "owner": "9k7eF9j3QNfVETEtEf7E3u3WoSj2Ai1H5NM3LCrXApr7",
+          "raw": "49572829",
+          "listed": true
+        },
+        {
+          "signature": "5fpMeTyaUpB2zCiY2DEajHf4tddmZEU3u2gcFKuXwokTfkbgEd1PzRXpQAvpTnBNqvNRnmcfhn33Z4Fno3Wsm8wv",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "190000",
+          "listed": false
+        },
+        {
+          "signature": "3EdQ7uM2ovsXgf7uAdngsLut8PUqp3Cnntxts5NsiRsA5CvTGwzngSpZWjiYybQVyxBZUARGDWVvaHqVj5Kh2cmv",
+          "owner": "6X39FT6hx6zGV58L8gKicidZkx2TYJLDNhx4RHFt7i48",
+          "raw": "2795113",
+          "listed": true
+        },
+        {
+          "signature": "3EdQ7uM2ovsXgf7uAdngsLut8PUqp3Cnntxts5NsiRsA5CvTGwzngSpZWjiYybQVyxBZUARGDWVvaHqVj5Kh2cmv",
+          "owner": "CJyNAFLwfT9NptiNaF3SnDEa7QJ6Vzw94CVHGbWzXpg6",
+          "raw": "5260",
+          "listed": false
+        },
+        {
+          "signature": "3EdQ7uM2ovsXgf7uAdngsLut8PUqp3Cnntxts5NsiRsA5CvTGwzngSpZWjiYybQVyxBZUARGDWVvaHqVj5Kh2cmv",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45527",
+          "listed": true
+        },
+        {
+          "signature": "3EdQ7uM2ovsXgf7uAdngsLut8PUqp3Cnntxts5NsiRsA5CvTGwzngSpZWjiYybQVyxBZUARGDWVvaHqVj5Kh2cmv",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "8765",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797070800000,
+        "usd": "0.9998733283775745"
+      }
+    },
+    {
+      "slot": 480575000,
+      "blockhash": "EfJrr1D9JFJiS6ftQFy7Qq3wrUsaR3yh9oDWMTt8m5pK",
+      "time": 1797072004,
+      "transactions": 277,
+      "success": 230,
+      "with_usdc": 13,
+      "credits": [
+        {
+          "signature": "4axzbc31Wf3GA57ZdDH5TfwBoTH6u965KX3pnhpZGXCJ753rcXYGJDKWE9ao2dkpBo2Nm8WAoEmXEWNa8uAdVu5F",
+          "owner": "DDvh4TPf9AU6AgwrfivGP8VqbcTgvL3y7W1Wy4CSgREs",
+          "raw": "205036",
+          "listed": true
+        },
+        {
+          "signature": "4axzbc31Wf3GA57ZdDH5TfwBoTH6u965KX3pnhpZGXCJ753rcXYGJDKWE9ao2dkpBo2Nm8WAoEmXEWNa8uAdVu5F",
+          "owner": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+          "raw": "20506476",
+          "listed": true
+        },
+        {
+          "signature": "4pMJef7D8uZGsiDcib4Tb8q3WjiTmpzUDLcXMZrwb9YfL9ZLecwgZHpKRbNnN7waQHe14cx3VJQ2FLhB2S6pf1rh",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "21990678",
+          "listed": true
+        },
+        {
+          "signature": "3FqwcHZtQyNbZXjooRsWamGmm7WzgNEfVDYX1MVJDXWixHdU3JrXxQVRhrJGmNYAug6dpbGhcNUKZxsXoAWN1FiU",
+          "owner": "8WehpKrAU5CfvzR3qLkewicZkpTWaY3KMXfByYtgq5H9",
+          "raw": "20780036",
+          "listed": false
+        },
+        {
+          "signature": "4LZeq1BtovWtRHfUXmRwUSgigVQBE7ZawhNCjpsTWEwXWjVs26AxZawJcAXZbAXnBKtGVyqhaADUSF1N7vD1KxyA",
+          "owner": "4XhCWxdmoRrUX4Kde4RQ2bmWWgNLur5DQJn9Jzt8pN3e",
+          "raw": "975827",
+          "listed": true
+        },
+        {
+          "signature": "4LZeq1BtovWtRHfUXmRwUSgigVQBE7ZawhNCjpsTWEwXWjVs26AxZawJcAXZbAXnBKtGVyqhaADUSF1N7vD1KxyA",
+          "owner": "AQeju8b5vUyrvpPXHChMngQ6aa2217tinCzuNpaznHaZ",
+          "raw": "1470",
+          "listed": false
+        },
+        {
+          "signature": "4LZeq1BtovWtRHfUXmRwUSgigVQBE7ZawhNCjpsTWEwXWjVs26AxZawJcAXZbAXnBKtGVyqhaADUSF1N7vD1KxyA",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "46261",
+          "listed": true
+        },
+        {
+          "signature": "4LZeq1BtovWtRHfUXmRwUSgigVQBE7ZawhNCjpsTWEwXWjVs26AxZawJcAXZbAXnBKtGVyqhaADUSF1N7vD1KxyA",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "2448",
+          "listed": false
+        },
+        {
+          "signature": "YEFhLgtPAZoZ5nADJ2vUmAQBoyx7xjPBF19QJWArWxyLKcsygVV4gua3novW3LnqGAx9hLNWeXSVreKiA6yAKfP",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "3792",
+          "listed": true
+        },
+        {
+          "signature": "4yXjwcdArzSRSUnDWuhEHFMSNgsJdtV4N3rJpAmSq9tD28RHRk2gV8tUjsBy16anB8wgDqwmoMVSXfAFEi7PwgYp",
+          "owner": "CsVdJ8WH8Q9eHSTRpwtwN3TYApm24QnLKYUMNxJ3DaED",
+          "raw": "395285",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797072000000,
+        "usd": "0.9998894142149896"
+      }
+    },
+    {
+      "slot": 480580000,
+      "blockhash": "5v45SFmdyLHz71XoQkzfVCvBZQPUmTkQ2z7vvQc19DBQ",
+      "time": 1797073074,
+      "transactions": 179,
+      "success": 135,
+      "with_usdc": 8,
+      "credits": [
+        {
+          "signature": "2o7DpodZ7qiJMDVYunq8U6Z4FWxoHoVPDV82DhyVsJ48so2cgDmygCSdALNb5xnjN6TdpoThX12Ybwb3M4RwYxV2",
+          "owner": "CBRSiXuPjFTx55VDTTfBK5pp7HjHFMkzgixANzAccGWp",
+          "raw": "599451741",
+          "listed": true
+        },
+        {
+          "signature": "4x1t4TLRLWkaN9v5gMcEBN9ErVhwhXPA86eUfqdHh3EZZFnTk2d52xoZzarWMEsuHmFBMXdjb6r8pu7cdq8fj5rC",
+          "owner": "23VQAbohJn9WgBwMG4xrMfDRCDpB1Q2bqnqZvBUhiueM",
+          "raw": "7142",
+          "listed": false
+        },
+        {
+          "signature": "4x1t4TLRLWkaN9v5gMcEBN9ErVhwhXPA86eUfqdHh3EZZFnTk2d52xoZzarWMEsuHmFBMXdjb6r8pu7cdq8fj5rC",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "1414287",
+          "listed": true
+        },
+        {
+          "signature": "4x1t4TLRLWkaN9v5gMcEBN9ErVhwhXPA86eUfqdHh3EZZFnTk2d52xoZzarWMEsuHmFBMXdjb6r8pu7cdq8fj5rC",
+          "owner": "GUBohhrjLrjfcZW4WNamUtbdnDqfZdw8gzkxSRnMqdCB",
+          "raw": "7142",
+          "listed": true
+        },
+        {
+          "signature": "53JitBWvfBranWKJcAtpCatnFnS8a9TFN2gz7khesCvp3qGWJFU1EoEGHWLgeGyomrobLbqZ2VsAWckyVW2skCk1",
+          "owner": "DFgGjZYCucXhhNfhDR7TPgMiKS2BMRSdokcUhoNwn58z",
+          "raw": "20417100",
+          "listed": true
+        },
+        {
+          "signature": "4h57uYKdXGPVm59GDdLdhMuiBndMJ6RL29FmF6NgMYGFYar3V3SWJuf1TgCgXmnP1Kf5R9ARKQS2im14av2f5eRB",
+          "owner": "HzCmHT79ZDdtcEVPmS7KSiAnw1nHscTKuNb9SvVTDmaz",
+          "raw": "100000000",
+          "listed": true
+        },
+        {
+          "signature": "22W4dv6cKKMamsYDoQunaVR4WgpYcyGAPC3ipKQ66kwxY2n65h2QT4t53x4unmyGKRk1MBC6oP7g54EbRjfi7ynp",
+          "owner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "raw": "7721",
+          "listed": true
+        },
+        {
+          "signature": "22W4dv6cKKMamsYDoQunaVR4WgpYcyGAPC3ipKQ66kwxY2n65h2QT4t53x4unmyGKRk1MBC6oP7g54EbRjfi7ynp",
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "raw": "7720",
+          "listed": true
+        },
+        {
+          "signature": "22W4dv6cKKMamsYDoQunaVR4WgpYcyGAPC3ipKQ66kwxY2n65h2QT4t53x4unmyGKRk1MBC6oP7g54EbRjfi7ynp",
+          "owner": "E5zfBssZVXTD5V5tSrrgd3fD1QJjZCVxNJa4ShcRK5YZ",
+          "raw": "77201",
+          "listed": true
+        },
+        {
+          "signature": "22W4dv6cKKMamsYDoQunaVR4WgpYcyGAPC3ipKQ66kwxY2n65h2QT4t53x4unmyGKRk1MBC6oP7g54EbRjfi7ynp",
+          "owner": "HqCnDRXvXbEdkbbTe3YWVSrnswEkfXUAS8npjzKhwzSj",
+          "raw": "30725858",
+          "listed": true
+        },
+        {
+          "signature": "4RkaeZmgWW62k5aUZdhCMwVpYAp229j4KpkPnmb7iY1ojivEG94GCsD3jtdivmXrUrE1m36Ry6k2KAcJFBSgckTA",
+          "owner": "82voUds8HKAjD8CZa4k3HBYbm3a3XQyAmcQqMj9DMkwx",
+          "raw": "42300193",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797072900000,
+        "usd": "0.9998886232223807"
+      }
+    },
+    {
+      "slot": 480585000,
+      "blockhash": "Ewu4qKHmcpyZCvXCvBnDzp7Y526j5TTked7Swtz4YEZ9",
+      "time": 1797074147,
+      "transactions": 242,
+      "success": 202,
+      "with_usdc": 18,
+      "credits": [
+        {
+          "signature": "XgHs5heqsrmJGJ2Di8nsY9dYv8tg1wuydnYaoBoszVeU9dPYH4tQkuKXnxvHcpFwLZhVw2hcKTPQ3zVXANnU5qq",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "6922",
+          "listed": false
+        },
+        {
+          "signature": "3J7qDaedRPqGkyMfiHRixoU6mqfoRf66koEFZzsDJqHgWSss7rwLMEFQi16326YjnqDHHo2coFK6Nu1DjJWBkQqo",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "15594",
+          "listed": false
+        },
+        {
+          "signature": "3hsJ2M5Z69GtWjg3SvWPAGvPS4QrmRbcUG6dLUh96yoHLLq65hwusfYN4unT8ZuYmmwFHoa2xy8vM33BigXNF4va",
+          "owner": "4iKt1vXCt53cuex6LMHrKLrAeSvZUnEYVZzo7UqiPCMx",
+          "raw": "146022705",
+          "listed": true
+        },
+        {
+          "signature": "2zLQREjCQzfsqxpujrT5BNUXD5oYByP7esA2sTgUruScXhs79nsAoPf67Yc5ZEWKZsKEXgrE65ZeSUDjTzZTxjjd",
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "raw": "599445661",
+          "listed": false
+        },
+        {
+          "signature": "4M94GBxvDGTSMi9bbmWHqqsNY862y3d3KAYPDKxQfnKTSSw7Q1ftrgV5zPLFhjbmvZUSyk8gheMdmZN5MtQsFcCi",
+          "owner": "4iKt1vXCt53cuex6LMHrKLrAeSvZUnEYVZzo7UqiPCMx",
+          "raw": "139554944",
+          "listed": true
+        },
+        {
+          "signature": "61GoGFkVsZepVQ4mgzegH1tCv1WNyV2cLsvTzmwSBvD6eRrpZN8B3UXCmhiWte2x3bA6nopf2pBwnabJd4ELK7i6",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2451",
+          "listed": true
+        },
+        {
+          "signature": "3TXhRZikZkSD5KfxP1hK1JWiEqK68a5pZyBBXVPxPkwETny3ihQLZtcpnz9bVktiqs8ahqMv3xayZAqZSxPWbUPb",
+          "owner": "6EcioYG5g5svhRS3dL28JKp7VytCf86WPe9dNWVY95oJ",
+          "raw": "15002391",
+          "listed": true
+        },
+        {
+          "signature": "fVi8rx4w9z9MBzwnGoCsLoJH7jmn1NLm8z7UBFzTC6FqV76maFwe6UhaJ1yDHaxPB4hjJ2edPhBP9KLeF8iU9N2",
+          "owner": "HyVp1qXmaPzC8cYtoZRrEixSE6DbQT4ZKiMB4baFaSiv",
+          "raw": "14023448",
+          "listed": true
+        },
+        {
+          "signature": "bcKh4aJC5zia1e8JtYdfEvVVKpET5ktckmPSYj9SPkL8JeGWxaPQ11UGGSrC5qCuVERtCAdms6n2hEmzWnWgFZ2",
+          "owner": "4YZtXQCGN46fJJwKeUgbYf5xY4ZDFPTNQ5KhYTPyj4fa",
+          "raw": "522500",
+          "listed": true
+        },
+        {
+          "signature": "bcKh4aJC5zia1e8JtYdfEvVVKpET5ktckmPSYj9SPkL8JeGWxaPQ11UGGSrC5qCuVERtCAdms6n2hEmzWnWgFZ2",
+          "owner": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "raw": "32967000",
+          "listed": true
+        },
+        {
+          "signature": "bcKh4aJC5zia1e8JtYdfEvVVKpET5ktckmPSYj9SPkL8JeGWxaPQ11UGGSrC5qCuVERtCAdms6n2hEmzWnWgFZ2",
+          "owner": "8gbaibtk7mmxrwYiZkrsQA2yJ3E25nxdR1uz7zbY4b7F",
+          "raw": "237500",
+          "listed": true
+        },
+        {
+          "signature": "bcKh4aJC5zia1e8JtYdfEvVVKpET5ktckmPSYj9SPkL8JeGWxaPQ11UGGSrC5qCuVERtCAdms6n2hEmzWnWgFZ2",
+          "owner": "L3AdPoykQqUP7FCKq4kqbgp5G1xyuDLkDfnsVMRwYZE",
+          "raw": "28083000",
+          "listed": true
+        },
+        {
+          "signature": "bcKh4aJC5zia1e8JtYdfEvVVKpET5ktckmPSYj9SPkL8JeGWxaPQ11UGGSrC5qCuVERtCAdms6n2hEmzWnWgFZ2",
+          "owner": "R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX",
+          "raw": "190000",
+          "listed": false
+        },
+        {
+          "signature": "25fA8Ybn7ZdqVHpVzx32E3ywAbdv3PQVyHwEezHtTWU4jiGy2xFnuVZvGPGJUfJS2HaaogVU51VXRAxhFYdNDGoK",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4053",
+          "listed": true
+        },
+        {
+          "signature": "3YVXqZvaSrAVWF3mftfkDGJcCecaYWXtAMkFtYzdVhieEHWc8mrHypELXK6FcT1r32g8dusR5r9rA1es3vLMxchE",
+          "owner": "4QU2NpRaqmKMvPSwVKQDeW4V6JFEKJdkzbzdauumD9qN",
+          "raw": "939951",
+          "listed": true
+        },
+        {
+          "signature": "3YVXqZvaSrAVWF3mftfkDGJcCecaYWXtAMkFtYzdVhieEHWc8mrHypELXK6FcT1r32g8dusR5r9rA1es3vLMxchE",
+          "owner": "9GTj99g9tbz9U6UYDsX6YeRTgUnkYG6GTnHv3qLa5aXq",
+          "raw": "760562",
+          "listed": true
+        },
+        {
+          "signature": "3YVXqZvaSrAVWF3mftfkDGJcCecaYWXtAMkFtYzdVhieEHWc8mrHypELXK6FcT1r32g8dusR5r9rA1es3vLMxchE",
+          "owner": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+          "raw": "45659",
+          "listed": true
+        },
+        {
+          "signature": "3YVXqZvaSrAVWF3mftfkDGJcCecaYWXtAMkFtYzdVhieEHWc8mrHypELXK6FcT1r32g8dusR5r9rA1es3vLMxchE",
+          "owner": "FcohiKsCsyABaBzMrWBbLXHYmpkMr9Cj5TUvQBHHbpYe",
+          "raw": "290470",
+          "listed": true
+        },
+        {
+          "signature": "3YVXqZvaSrAVWF3mftfkDGJcCecaYWXtAMkFtYzdVhieEHWc8mrHypELXK6FcT1r32g8dusR5r9rA1es3vLMxchE",
+          "owner": "KfHbT5Jrr5SV3CDkQVCLiSNWyVv5DmuVaCzbAHrzMFQ",
+          "raw": "9000",
+          "listed": false
+        },
+        {
+          "signature": "5ky3eNVbYBCyARzWkSegjxaHM6hfyfAXBzK17Dj2CwQE2tMgA3j68Uzv9xz1P9ue5mZDQDV8TBLVrJYQU2reimfi",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2376",
+          "listed": true
+        },
+        {
+          "signature": "4SGS4upbAcjRC41ovkAYYPT3RLd49PFAU7TNNN5kJbnr9N3tLZSC9eePCFgMFK9oWN8H2bKBi58u6bbTBhh1gnRi",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "1918",
+          "listed": false
+        },
+        {
+          "signature": "b3FyUDkGTyrmKt2QQ5q5w5nuzaudfENb1yU8EGaeMoRzFrcAMsxGSvCWCPqjDGv5gcJRQxpAusgNr8MMrFRphjA",
+          "owner": "36Q2NicqLeS2a6vPc3G2g9nS7inrTQQL8azsY3suQwJ8",
+          "raw": "11197",
+          "listed": false
+        }
+      ],
+      "reference": {
+        "at_ms": 1797074100000,
+        "usd": "0.999904020110852"
+      }
+    },
+    {
+      "slot": 480590000,
+      "blockhash": "Dicj9fjpKKjgrRRDBt4LBPFXm5aKwinRC3S6jJ1yRLWN",
+      "time": 1797075220,
+      "transactions": 152,
+      "success": 119,
+      "with_usdc": 4,
+      "credits": [
+        {
+          "signature": "547h7LQeesLVyJUVbRhqypXWD7mWPHj1jo7YQpH3AUAReoCRNVvrAM1shJzbeFfMRzTnQTpKkrT1Q4HcmqJ6zVvy",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2787",
+          "listed": true
+        },
+        {
+          "signature": "UNXyGFCmw8ihyz66E5qBHzg1z9NCeZyQkCJdyek2rengKFE8VHdz8AazVPDDyz8eY3eR6ERg62RcV8ZcEBC1DRx",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4684",
+          "listed": true
+        },
+        {
+          "signature": "MYAziFwYK3eEhCiup6kSNxxX3yBYwbk9vE3vcBr7TRUvGBBSyr485i2Q6WBbS5GsHRGKjhBgzkKSh9tZNXfKkWy",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "2678",
+          "listed": true
+        },
+        {
+          "signature": "5PqWtpeW2jLW82RhmTmgnryqQvq3pQLXbN5sHR6p1EXFG4UMvvcFSX8FyXvvqWuBfDjg6RyZBNGDyJwG8RLNmFiy",
+          "owner": "74RiT8Jv1xuS7QRnnCm6rr5vNN2Bpz2n4X85kjjEu5v3",
+          "raw": "4309",
+          "listed": true
+        }
+      ],
+      "reference": {
+        "at_ms": 1797075000000,
+        "usd": "0.999899928040281"
+      }
+    }
+  ],
+  "compiled": "2026-12-12T12:07:16+00:00"
+}

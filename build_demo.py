@@ -118,6 +118,8 @@ def main():
         for (_, label), href in zip(SAMPLES, names):
             current = ' aria-current="page"' if href == filename else ""
             links.append(f'<a{current} href="{href}">{label}</a>')
+        if opts.output.resolve() == (ROOT / "demo").resolve():
+            links.append('<a href="study.html"><b>24-block study →</b></a>')
         src = ROOT / "examples" / (slug + ".json")
         evidence_name = slug + ".json"
         (opts.output / evidence_name).write_bytes(src.read_bytes())
