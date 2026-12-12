@@ -34,9 +34,6 @@ def block_chart(blocks, rows):
     for i, d in enumerate(data):
         label = f"Block {i+1}, slot {d['slot']:,}. Missed {d['lost']} of {d['n']} credits."
         attrs = f'data-time="{d["time"]}" data-slot="{d["slot"]:,}" data-n="{d["n"]}" data-missed="{d["lost"]}"'
-        if d["example"]:
-            _, amount, _, (sig, _), _ = d["example"]
-            attrs += f' data-tx="{escape(sig)}" data-amount="{amount:,f}"'
         bars.append(f"""<button type="button" aria-label="{label}" title="{label}" {attrs}>
         <span class="stack"><i style="height:{100*(d['n']-d['lost'])/worst:.2f}%"></i>
         <i style="height:{100*d['lost']/worst:.2f}%"></i></span>{i+1}</button>""")
@@ -45,7 +42,24 @@ def block_chart(blocks, rows):
     <details><summary>Inspect all {len(data)} blocks</summary>
     <p class="legend">Credits per block · 0 to {worst} <b>Owner listed</b> <em>Owner absent</em></p>
     <div class="columns">{''.join(bars)}</div>
-    <div class="readout" aria-live="polite">Choose a block for its exact count.</div></details></div>"""
+    <p class="hint">Select a bar to inspect the credits. Share the address bar link to reopen this block and filter. Dollar amounts below $0.000001 keep extra digits. Filters use the original values.</p>\n    <div class="readout" aria-live="polite">Choose a block to see its credits.</div></details></div>"""
+
+
+def evidence(blocks, rows, views):
+    """Each credit appears once, with membership decided before display rounding."""
+    included = {name: {row[3] for row in subset} for name, subset in views.items()}
+    by_slot = {}
+    for block in blocks:
+        ref = block["reference"]
+        by_slot[str(block["slot"])] = dict(price=ref["usd"], time=utc(ref["at_ms"] / 1000)[11:19],
+                                           credits=[])
+    for value, amount, listed, key, block in rows:
+        sig, owner = key
+        by_slot[str(block["slot"])]["credits"].append(dict(
+            signature=sig, owner=owner, listed=listed, usdc=f"{amount:,.6f}",
+            usd=f"{value:,.6f}" if value >= Decimal("0.000001") else format(value, "f"),
+            views=[name for name, keys in included.items() if key in keys]))
+    return by_slot
 
 
 def render(sample):
@@ -58,6 +72,7 @@ def render(sample):
     groups["par"], par_rows = at_par(sample)
     views = selections(rows)
     views["par"] = selections(par_rows)["hundred"]
+    records = json.dumps(evidence(blocks, rows, views), separators=(",", ":")).replace("<", r"\u003c")
     missing = next(x for x in rows if not x[2])
     border = next(x for x in rows if x[1] >= 100 > x[0])
     nsmall = groups["all"]["missing"] - groups["dollar"]["missing"]
@@ -101,7 +116,7 @@ def render(sample):
 <h1>What a wallet lookup misses</h1>
 <p>Searching only the account keys in {len(blocks)} sampled blocks misses {groups['all']['missing']} of {len(rows)} USDC credits ({groups['all']['count_pct']}). For credits worth at least $1 it misses {groups['dollar']['missing']} of {groups['dollar']['n']} ({groups['dollar']['count_pct']}). These rates describe this sample only.</p></div>
 <section><h2>How much slips past an owner filter?</h2>
-<p>Compare counts with dollar values. Each filter has its own link in the address bar.</p>
+<p>Compare counts with dollar values. <a href="#view-hundred-slot-{border[-1]['slot']}">See why 100 USDC missed the $100 cutoff</a>.</p>
 <fieldset><legend>Choose a sample</legend>{radios}</fieldset>
 <div aria-live="polite">{''.join(panels)}</div>
 <p class="source">Observed prices from <a href="{escape(sample['sources']['chart'])}">CoinGecko</a> · Horizontal bars show percentages from 0 to 100% · Orange marks omissions. The at-par filter uses $1 per USDC</p>
@@ -119,38 +134,100 @@ def render(sample):
 </details></section>
 <footer><a href="sample.json">Download evidence JSON</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#what-a-wallet-lookup-misses">Reproduce the study</a>
 <p>Market data provided by <a href="{escape(sample['sources']['mapping'])}">CoinGecko</a>. Balance data from Solana mainnet.</p></footer></article></main>
+<script type="application/json" id="records">{records}</script>
 <script>
 const choices = Array.from(document.querySelectorAll('fieldset input'));
+const records = JSON.parse(document.getElementById('records').textContent);
+function element(tag, message, css) {{
+  const node = document.createElement(tag);
+  node.textContent = message;
+  if (css) node.className = css;
+  return node;
+}}
+
 function showBlock(button) {{
   const area = button.closest('.spread');
-  for (const item of area.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
-  const {{slot,time,missed,n,tx,amount}} = button.dataset;
+  const view = area.closest('.panel').id;
+  for (const item of area.querySelectorAll('.columns button')) item.setAttribute('aria-pressed', String(item === button));
+  const {{slot,time,missed,n}} = button.dataset;
+  const number = slot.replaceAll(',', '');
+  const block = records[number];
   const out = area.querySelector('.readout');
-  const result = n === '0' ? 'No qualifying credits.' : missed + ' of ' + n + ' credits missed.';
-  out.textContent = 'Slot ' + slot + ' · ' + time + ' UTC · ' + result;
-  if (tx) {{
-    const link = document.createElement('a');
-    link.href = 'https://explorer.solana.com/tx/' + tx;
-    link.textContent = 'View the largest missed credit in this block (+' + amount + ' USDC) ↗';
-    out.append(link);
+  const result = n === '0' ? 'No qualifying credits.' : n + (n === '1' ? ' credit qualifies' : ' credits qualify') + ' · ' + missed + ' missed';
+  const top = element('div', '', 'ledger-top');
+  top.append(element('b', 'Slot ' + slot + ' · ' + time + ' UTC'));
+  const link = element('a', 'Link to this block');
+  link.href = '#view-' + view + '-slot-' + number;
+  top.append(link);
+  const basis = view === 'par' ? 'At par · $1 per USDC (hypothetical)' :
+    'CoinGecko · $' + block.price + ' per USDC at ' + block.time + ' UTC';
+  const label = choices.find(r => r.value === view).nextElementSibling.textContent;
+  out.replaceChildren(top, element('p', label + ' · ' + result), element('p', basis, 'basis'));
+  const other = view === 'hundred' ? 'par' : 'hundred';
+  if (view === 'par' || view === 'hundred') {{
+    const compare = element('a', view === 'par' ? 'Compare with observed prices' : 'Compare at $1 per USDC');
+    compare.href = '#view-' + other + '-slot-' + number;
+    out.append(compare);
   }}
+  const list = element('ul', '', 'ledger');
+  for (const credit of block.credits) {{
+    const kept = credit.views.includes(view);
+    const changed = (view === 'par' || view === 'hundred') && kept !== credit.views.includes(other);
+    if (!kept && !changed) continue;
+    const line = element('li', '', changed ? 'cutoff' : '');
+    const classification = !kept ? 'Excluded' : credit.listed ? 'Owner listed' : 'Missed';
+    const flag = element('b', classification, !kept ? 'outside' : credit.listed ? 'listed' : 'missed');
+    const token = element('span', credit.usdc + ' USDC');
+    const cash = element('span', '$' + (view === 'par' ? credit.usdc : credit.usd));
+    const detail = element('details', '');
+    const summary = element('summary', 'Evidence');
+    const tx = element('a', 'Open transaction ↗');
+    tx.href = 'https://explorer.solana.com/tx/' + credit.signature;
+    detail.append(summary, element('code', 'Owner ' + credit.owner), tx);
+    line.append(flag, token, cash, detail);
+    if (changed) line.append(element('small', 'Observed $' + credit.usd + ' · At par $' + credit.usdc +
+       (kept ? ' · Counted here' : ' · Excluded from totals')));
+    list.append(line);
+  }}
+  if (list.childElementCount) out.append(list);
 }}
-for (const area of document.querySelectorAll('.spread')) {{
-  for (const button of area.querySelectorAll('button')) button.addEventListener('click', () => showBlock(button));
-  showBlock(area.querySelector('button[data-tx]') || area.querySelector('button'));
-}}
+
 function refresh() {{
-  const target = choices.find(radio => '#view-' + radio.value === location.hash) || choices[0];
-  const previous = document.querySelector('.panel:not([hidden]) .spread details');
+  const parts = location.hash.split('-slot-');
+  const radio = choices.find(r => '#view-' + r.value === parts[0]);
+  const target = radio || choices[0];
   target.checked = true;
-  document.querySelectorAll('.panel').forEach(panel => {{ panel.hidden = panel.id !== target.value }});
-  if (previous) document.getElementById(target.value).querySelector('.spread details').open = previous.open;
+  for (const panel of document.querySelectorAll('.panel')) panel.hidden = panel.id !== target.value;
+  const panel = document.getElementById(target.value);
+  const buttons = Array.from(panel.querySelectorAll('.columns button'));
+  const selected = radio && parts.length === 2 && buttons.find(b => b.dataset.slot.replaceAll(',', '') === parts[1]);
+  const details = panel.querySelector('.spread details');
+  details.open = Boolean(selected);
+  showBlock(selected || buttons.find(b => Number(b.dataset.missed)) || buttons[0]);
+}}
+for (const button of document.querySelectorAll('.columns button')) {{
+  button.addEventListener('click', () => {{
+    const view = button.closest('.panel').id;
+    location.hash = 'view-' + view + '-slot-' + button.dataset.slot.replaceAll(',', '');
+    showBlock(button);
+  }});
 }}
 for (const radio of choices) radio.addEventListener('change', () => {{
-  location.hash = 'view-' + radio.value;
+  const panel = document.querySelector('.panel:not([hidden])');
+  const selected = panel.querySelector('.columns [aria-pressed=true]');
+  const slot = panel.querySelector('.spread details').open && selected ? '-slot-' + selected.dataset.slot.replaceAll(',', '') : '';
+  location.hash = 'view-' + radio.value + slot;
   refresh();
 }});
-window.addEventListener('hashchange', refresh);
+function focusEvidence() {{
+  const target = document.querySelector('.panel:not([hidden]) .readout .ledger-top a');
+  if (target && target.hash === location.hash) target.closest('.readout').scrollIntoView({{block:'center'}});
+}}
+window.addEventListener('hashchange', event => {{
+  refresh();
+  if (!new URL(event.oldURL).hash.includes('-slot-') || !document.activeElement?.closest('.columns, fieldset')) focusEvidence();
+}});
+window.addEventListener('load', focusEvidence);
 window.addEventListener('pageshow', refresh);
 refresh();
 </script></body></html>"""

@@ -47,3 +47,25 @@ code { display:block; margin-top:10px; }
 .readout a { display:block; margin-top:4px; }
 @media(max-width:780px) { .columns { grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: 6px; } .stack { height: 70px; } }
 @media(max-width:410px) { .columns { grid-template-columns: repeat(8,minmax(0,1fr)); } .stack { height: 48px; } }
+
+.hint { color:#445555;font-size:14px }
+.ledger-top { display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap }
+.ledger-top a { font-size:14px }
+.basis { font-size:14px;color:#405751;overflow-wrap:anywhere }
+.ledger { list-style:none;padding:0;margin:12px 0 0;max-height:21rem;overflow:auto;scrollbar-gutter:stable }
+.ledger li { display:grid;grid-template-columns:1.12fr 1.6fr 1.45fr 6em;align-items:baseline;gap:4px 12px;padding:11px;border-top:1px solid #c4d4c8;background:#fffdf7 }
+.ledger span { text-align:right;overflow-wrap:anywhere }
+.ledger .missed { color:#973609 }
+.ledger .listed { color:#1c5c52 }
+.ledger .cutoff { background:#e0ebfa;box-shadow:inset 3px 0 #425986 }
+.ledger small { grid-column:1/-1;color:#243f6d;font-weight:600;font-size:14px }
+.ledger details { margin:0;justify-self:end }
+.ledger details[open] { grid-column:1/-1;width:100% }
+.ledger code { overflow-wrap:anywhere;white-space:normal }
+@media(max-width:800px) {
+ .ledger li { grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:14px;gap:4px }
+ .ledger span { text-align:left;grid-column:1/-1 }
+ .ledger details { grid-row:1;grid-column:2 }
+ .ledger details[open] { grid-row:4 }
+ .ledger small { grid-row:5 }
+}

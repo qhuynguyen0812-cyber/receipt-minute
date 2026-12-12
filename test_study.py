@@ -131,6 +131,41 @@ class PublishedSample(unittest.TestCase):
             self.assertIn(f"{groups[k]['missing']} of {groups[k]['n']}", home)
         self.assertIn('href="study.html"', home)
 
+    def records(self):
+        groups, rows = study.metrics(self.data)
+        groups["par"], par_rows = html.at_par(self.data)
+        views = study.selections(rows)
+        views["par"] = study.selections(par_rows)["hundred"]
+        return groups, rows, html.evidence(self.data["blocks"], rows, views)
+
+    def test_detail_ledger_preserves_every_credit_and_identifier(self):
+        groups, rows, records = self.records()
+        pairs = [(c["signature"], c["owner"]) for b in records.values() for c in b["credits"]]
+        self.assertCountEqual(pairs, [r[3] for r in rows])
+        for slot, block in records.items():
+            expected = [row for row in rows if str(row[-1]["slot"]) == slot]
+            self.assertEqual(len(expected), len(block["credits"]))
+            for row, entry in zip(expected, block["credits"]):
+                self.assertEqual(entry["usdc"], f"{row[1]:,.6f}")
+                self.assertEqual(entry["listed"], row[2])
+
+    def test_detail_counts_match_aggregates_without_double_counting(self):
+        groups, _, records = self.records()
+        for key, group in groups.items():
+            kept = [c for b in records.values() for c in b["credits"] if key in c["views"]]
+            self.assertEqual(len(kept), group["n"])
+            self.assertEqual(sum(not c["listed"] for c in kept), group["missing"])
+
+    def test_visible_cutoff_explains_exactly_one_difference(self):
+        _, _, records = self.records()
+        crossed = [(k, c) for k, b in records.items() for c in b["credits"]
+                   if ("par" in c["views"]) != ("hundred" in c["views"])]
+        self.assertEqual(len(crossed), 1)
+        slot, credit = crossed[0]
+        self.assertEqual((slot, credit["usdc"], credit["usd"]), ("480580000", "100.000000", "99.988862"))
+        self.assertNotIn("hundred", credit["views"])
+        self.assertIn("par", credit["views"])
+
     def test_html_matches_evidence(self):
         self.assertEqual(study.DATA.with_name("study.html").read_text(encoding="utf8"),
                          html.render(self.data) + "\n")

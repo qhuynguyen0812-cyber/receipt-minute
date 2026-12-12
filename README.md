@@ -6,6 +6,8 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 ## What a wallet lookup misses
 
+**Would you count a 100 USDC credit toward a $100 minimum?** [Open block 22 at the cutoff](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/study.html#view-hundred-slot-480580000). Expand **Inspect all 24 blocks** if needed. The blue row shows $99.988862 at the recorded CoinGecko price. Choose **Compare at $1 per USDC** and the same credit enters the total. Select **Evidence** for the owner and Solana transaction. Share **Link to this block** to reproduce a specific comparison.
+
 [Explore the 24-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/study.html) · [Download the evidence](demo/sample.json)
 
 In 24 sampled finalized Solana blocks, searching transaction account keys alone would miss **90 of 380 positive owner-level USDC changes**. The miss rate in this sample falls from **23.7% to 9.0% (12 of 134)** when we count only credits worth at least $1. Small credits explain 78 of the 90 omissions. Across all sizes, omitted credits represent 10.3% of the USD reference value. One 13,200 USDC credit accounts for over half of all sampled value. Excluding it raises the missing share of value to 22.2%. Try **≥ $100** and **≥ $100 at par** to see why a 100 USDC credit crossed only one of these thresholds.
