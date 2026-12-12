@@ -1,4 +1,4 @@
-"""Reproduce the 24-block USDC study. Reads public data only on --verify-chain."""
+"""Reproduce the two USDC samples. Only the explicit verification modes access the network."""
 import argparse
 from decimal import Decimal
 import json
@@ -9,6 +9,7 @@ import receipt_minute as rm
 
 ROOT = Path(__file__).resolve().parent
 SLOTS = range(480475000, 480590001, 5000)
+LATER_SLOTS = range(480640000, 480755001, 5000)
 GENESIS = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
 OPTIONS = {"transactionDetails": "accounts", "maxSupportedTransactionVersion": 1,
            "commitment": "finalized", "rewards": False, "encoding": "jsonParsed"}
@@ -78,8 +79,13 @@ def observation(prices, at):
     return {"at_ms": stamp, "usd": rm.fixed(price)}
 
 
-def metrics(sample):
-    if [b["slot"] for b in sample["blocks"]] != list(SLOTS) or sample["mint"] != rm.USDC:
+def metrics(sample, slots=SLOTS):
+    if ([b["slot"] for b in sample["blocks"]] != list(slots)
+            or sample["mint"] != rm.USDC or sample["network"] != "Solana mainnet-beta"
+            or sample["commitment"] != "finalized" or sample["coin"] != "usd-coin"):
+        raise ValueError("Unexpected sample")
+    times = [b["time"] for b in sample["blocks"]]
+    if times != sorted(set(times)):
         raise ValueError("Unexpected sample")
     rows = []
     seen = set()
@@ -110,32 +116,42 @@ def selections(rows):
             "hundred": [r for r in rows if r[0] >= 100], "trim": rows[1:]}
 
 
-def verify(sample):
+def verify(sample, *, blocks_only=False):
     with requests.Session() as s:
         if rm.rpc(s, "getGenesisHash", []) != GENESIS:
             raise ValueError("Different chain")
-        mint, _ = rm.read_url(s, rm.CG + "/coins/solana/contract/" + rm.USDC)
-        if mint["id"] != "usd-coin" or mint["platforms"]["solana"] != rm.USDC:
-            raise ValueError("Different asset")
         blocks = sample["blocks"]
-        prices, _ = rm.read_url(s, rm.CG + "/coins/usd-coin/market_chart/range",
-                                {"vs_currency": "usd", "from": blocks[0]["time"]-4500,
-                                 "to": blocks[-1]["time"]+1})
+        if not blocks_only:
+            mint, _ = rm.read_url(s, rm.CG + "/coins/solana/contract/" + rm.USDC)
+            if mint["id"] != "usd-coin" or mint["platforms"]["solana"] != rm.USDC:
+                raise ValueError("Different asset")
+            prices, _ = rm.read_url(s, rm.CG + "/coins/usd-coin/market_chart/range",
+                                    {"vs_currency": "usd", "from": blocks[0]["time"]-4500,
+                                     "to": blocks[-1]["time"]+1})
         for rec in blocks:
             slot = rec["slot"]
             result = summarize(slot, rm.rpc(s, "getBlock", [slot, OPTIONS]))
-            result["reference"] = observation(prices["prices"], result["time"])
-            if result != rec:
-                raise ValueError(f"Block data or historical price differs at slot {slot}")
-            print(slot, "matched", flush=True)
+            if result != {k: v for k, v in rec.items() if k != "reference"}:
+                raise ValueError(f"Solana block or balance data differs at slot {slot}")
+            if not blocks_only and observation(prices["prices"], result["time"]) != rec["reference"]:
+                raise ValueError(f"CoinGecko price or timestamp differs at slot {slot}. "
+                                 "Use --verify-blocks to check the ledger separately.")
+            print(slot, "block matched" if blocks_only else "block and price matched", flush=True)
             sleep(3)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify-chain", action="store_true", help="Re-query Solana and CoinGecko")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--verify-chain", action="store_true", help="Re-query Solana and CoinGecko")
+    modes.add_argument("--verify-blocks", action="store_true", help="Re-query only Solana. Prices stay unverified.")
+    parser.add_argument("--window", choices=["first", "second", "both"], default="first")
     args = parser.parse_args()
-    sample = json.loads(DATA.read_bytes())
-    print(json.dumps(metrics(sample)[0], indent=2))
-    if args.verify_chain:
-        verify(sample)
+    for name, path, slots in [("first", DATA, SLOTS), ("second", DATA.with_name("second.json"), LATER_SLOTS)]:
+        if args.window in (name, "both"):
+            sample = json.loads(path.read_bytes())
+            print(name, json.dumps(metrics(sample, slots)[0], indent=2))
+            if args.verify_blocks:
+                print("Checking Solana only. CoinGecko observations are from the saved file.")
+            if args.verify_chain or args.verify_blocks:
+                verify(sample, blocks_only=args.verify_blocks)

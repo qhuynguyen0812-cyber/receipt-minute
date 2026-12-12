@@ -116,6 +116,7 @@ def render(sample):
 <h1>What a wallet lookup misses</h1>
 <p>Searching only the account keys in {len(blocks)} sampled blocks misses {groups['all']['missing']} of {len(rows)} USDC credits ({groups['all']['count_pct']}). For credits worth at least $1 it misses {groups['dollar']['missing']} of {groups['dollar']['n']} ({groups['dollar']['count_pct']}). These rates describe this sample only.</p></div>
 <section><h2>How much slips past an owner filter?</h2>
+<p><a href="repeat.html">Does it happen again? Compare 24 later blocks →</a></p>
 <p>Compare counts with dollar values. <a href="#view-hundred-slot-{border[-1]['slot']}">See why 100 USDC missed the $100 cutoff</a>.</p>
 <fieldset><legend>Choose a sample</legend>{radios}</fieldset>
 <div aria-live="polite">{''.join(panels)}</div>

@@ -82,7 +82,7 @@ def page(receipt, nav="", json_path=None):
 .finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
 .finding b { font: bold 22px/1.2 Georgia,serif; }
 .finding p { max-width:66ch; margin:5px 0 0; }
-.finding a { font-weight:650; }
+.finding a { font-weight:650; display:block; padding:4px 0; }
 @media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
 """
     return f"""<!doctype html>
@@ -141,7 +141,8 @@ def main():
             <div><b>What a wallet lookup misses</b>
             <p>Checking only transaction account keys missed {all_rows['missing']} of {all_rows['n']} USDC credits in 24 sampled blocks.
             At $1 or more, it missed {dollar['missing']} of {dollar['n']}.</p></div>
-            <a href="study.html">Explore the 24-block study →</a></aside>"""
+            <div><a href="study.html">Explore the first 24 blocks →</a>
+            <a href="repeat.html">Compare 24 more blocks →</a></div></aside>"""
         html = page(json.loads(src.read_bytes()), nav, evidence_name)
         (opts.output / filename).write_text(html, encoding="utf-8", newline="\n")
 

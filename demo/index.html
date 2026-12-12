@@ -40,14 +40,15 @@ footer { background: #f5f4ec; font-size: 15px; }
 .finding { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:20px; background:#fffcf6; border-left:4px solid #bd4b23; padding:15px 22px; margin-bottom:16px; }
 .finding b { font: bold 22px/1.2 Georgia,serif; }
 .finding p { max-width:66ch; margin:5px 0 0; }
-.finding a { font-weight:650; }
+.finding a { font-weight:650; display:block; padding:4px 0; }
 @media(max-width:760px) { .finding { grid-template-columns:1fr; gap:9px; padding:14px; } }
 </style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav><aside class="finding">
             <div><b>What a wallet lookup misses</b>
             <p>Checking only transaction account keys missed 90 of 380 USDC credits in 24 sampled blocks.
             At $1 or more, it missed 12 of 134.</p></div>
-            <a href="study.html">Explore the 24-block study →</a></aside>
+            <div><a href="study.html">Explore the first 24 blocks →</a>
+            <a href="repeat.html">Compare 24 more blocks →</a></div></aside>
 <article><div class="hero"><div><h1>Owner balance change</h1>
 <div class="amount">+123.151705 <small>JUP</small></div>
 <p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot <br><b>479,633,057</b></div></div>
