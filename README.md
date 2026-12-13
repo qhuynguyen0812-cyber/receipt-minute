@@ -6,13 +6,38 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 ## When $10.00 falls below $10
 
-[Trace the two 10 USDC credits](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/cutoffs.html#missed-10-75) · [Require a quote no older than five minutes](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/cutoffs.html#missed-10-5)
+A payment reviewer sees two receipts for 10 USDC. Both display as $10.00. **Both fall below a $10 threshold** when the reviewer multiplies by the saved CoinGecko price and compares before rounding.
 
-In the 96 blocks sampled on 11–13 Dec, 423 of 1,941 owner credits were absent from an owner-key lookup. A reviewer using a $10 minimum would keep **42** of those 423 after rounding each estimate to cents, but **40** before rounding. Two transactions credited the same owner with exactly 10 USDC each. CoinGecko’s earlier observations put each just under $10. Both prices were over 50 minutes old.
+Across 96 sampled Solana blocks, 423 of 1,941 owner credits had no owner address in the transaction account keys. Of those 423, rounding first selected 42 credits. Comparing at full precision selected 40. The two extra credits went to **one owner**. Exclude all three credits to that owner and both methods select the same 39 of 420. These examples show how a decision can flip. They do not establish how often it happens across Solana.
 
-With a five-minute age limit, **91** credits need a fresher price. All three methods flag **30** of the remaining **332** for review. The difference between 40 and 30 comes from changing the set of eligible observations. A missing price says nothing about whether a credit arrived.
+| Finalized slot | Quote age | USD per USDC | USD for 10 USDC | Saved row |
+| --- | ---: | ---: | ---: | --- |
+| [480,175,000](https://explorer.solana.com/tx/5FHW16m269WKTfsjtcF57pBm2vEDAAQYfLsUEoJ3U6oiUTExPtrYgpbJz5XiTHsdiQer39Rp3UGZwPHqHJURhHXV) | 50m 34s | 0.9997484868574835 | 9.997484868574835 | [Credit](demo/prior.json#L3027-L3030) |
+| [480,125,000](https://explorer.solana.com/tx/2DgW92koTEoYDNSEbhnc5Zxvukoz6r9n6cXu5zQo2wbScFGY2B8XtimDWMNPexLEXmstTbg2wrAAQnPYFzEW4XPe) | 51m 57s | 0.9996739544925678 | 9.996739544925678 | [Credit](demo/prior.json#L1741-L1744) |
 
-Run `python cutoffs.py` after installing the requirements. Open `demo/cutoffs.html` offline to test six minimums, compare all owners with the missed subset and inspect every disagreement. The calculation uses the four existing block files, including the December 13 follow-up. The pooled comparison is exploratory and leaves the three original samples and the separate follow-up below intact.
+**What changes if we require a fresh price?** A five-minute limit defers 91 credits, including the two above. All 91 came from the [11 Dec sample](demo/prior.json), where only 8 of 99 still qualify for pricing. Every missed credit in the three later samples has a price within five minutes. The ten fewer full-precision matches reflect a different population. The underlying credits remain in the ledger.
+
+<details>
+<summary>Compare eight price-age limits and reproduce the counts offline</summary>
+
+| Max age in minutes | Eligible | Deferred | At least $10 after rounding | At least $10 before rounding |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 332 | 91 | 30 | 30 |
+| 15 | 347 | 76 | 32 | 32 |
+| 30 | 371 | 52 | 35 | 35 |
+| 45 | 391 | 32 | 40 | 40 |
+| 50 | 398 | 25 | 40 | 40 |
+| 51 | 408 | 15 | 41 | 40 |
+| 52 | 414 | 9 | 42 | 40 |
+| 75 | 423 | 0 | 42 | 40 |
+
+At 50 minutes the counts agree. At 51 minutes one extra credit enters the rounded column. At 52 minutes both do. These limits illustrate where the two saved observations enter the sample. They are exploratory choices, not a recommendation for pricing live receipts.
+
+Run `python freshness.py` in the repository root with Python 3.10 or later. The [independent audit](freshness.py) uses only the standard library and four saved samples. It compares exact fractions against 10 and 9.995 (the half-up boundary for $10.00), includes quotes exactly at the age limit and prints the transaction signatures. Prices are historical references and may differ from execution prices.
+
+</details>
+
+For the interactive comparison, open [the study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) or download [the self-contained HTML file](demo/cutoffs.html) and open it locally. To rebuild it, install the requirements and run `python cutoffs.py`. Compare six minimums for all owners or just the missed subset. This exploratory analysis keeps the original three windows and the separate follow-up below intact.
 
 ## Does the $1 rule hold on another day?
 
