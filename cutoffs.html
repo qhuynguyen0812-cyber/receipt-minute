@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When $10.00 falls below $10 · Receipt Minute</title>
+<style>
+:root{font:16px/1.45 "Segoe UI",sans-serif;background:#f3f1ea;color:#173838;--ink:#173e3d;--hair:#b8c7bc;--rust:#923f1e}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1040px;margin:auto;padding:20px clamp(14px,4vw,42px) 48px}
+header,.row,.tracehead,.mast{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:2px solid}
+header b{font:bold 26px Georgia,serif;letter-spacing:-1px}
+a{color:#075e63;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b74916;outline-offset:3px}
+h1{font:normal clamp(32px,5vw,53px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+p{margin:6px 0;max-width:78ch}
+.mark{margin:19px 0 6px;font-weight:bold;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#3f645d}
+.choices,.grid{display:grid;gap:12px;grid-template-columns:1.25fr 1fr 1fr}
+.choices{margin:21px 0 14px}
+label{font-weight:650;font-size:14px}
+select{display:block;font:16px "Segoe UI",sans-serif;width:100%;height:44px;margin:5px 0 0;border:1px solid #74958b;border-radius:5px;padding:6px 10px;background:#fffcf6;color:inherit}
+label, .grid>div{min-width:0}
+.box{background:var(--ink);color:#fffef5;padding:16px clamp(14px,3vw,25px);font-variant-numeric:tabular-nums}
+.grid{padding-bottom:13px;border-bottom:1px solid #63807b}
+.grid span{display:block;color:#d0e6d6;font-size:14px}
+.grid strong{font-size:38px;letter-spacing:-1px}
+.grid>div+div{border-left:1px solid #557470;padding-left:20px}
+.grid>div:last-child strong{color:#d8f5a8}
+#counts{margin-top:10px;font-size:15px}
+#summary{margin:4px 0 0;color:#d8f5a8;font-weight:600}
+h2{font:600 21px/1.25 "Segoe UI",sans-serif;margin:0}
+.tracehead{margin:21px 0 12px}
+article{background:#fffdf7;padding:15px 20px;border:1px solid var(--hair);margin-bottom:12px;overflow-wrap:anywhere}
+.row{padding:7px 0;border-bottom:1px solid #d7ded4;font-variant-numeric:tabular-nums;gap:5px}
+.row b{margin-right:auto;margin-left:6px}
+small,.quiet,footer{font-size:14px;color:#425f59}
+.flag{font-size:13px;border-radius:3px;padding:3px 7px;background:#e2f1db;color:#244f3f;font-weight:650}
+.no{background:#ffe9dc;color:var(--rust)}
+.mast{margin-bottom:6px}
+.age{font-size:14px;font-weight:600;color:var(--rust)}
+details{margin-top:11px}
+summary{cursor:pointer;color:#075e63;font-weight:600}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid #869e90;padding-top:12px;margin-top:20px}
+#trace a{font-weight:600}
+#share{font-size:15px}
+@media(max-width:700px){
+ .choices{grid-template-columns:1fr 1fr}
+ label:first-child{grid-column:1/-1}
+ .grid{grid-template-columns:1fr;gap:5px}
+ .grid>div,.grid>div+div{border:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .grid strong{font-size:26px}
+ article{padding:13px}
+ .row b{flex-basis:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt Minute</b><a href="index.html">← Back to study</a></header>
+<p class="mark">Solana USDC · 96 sampled blocks · 11–13 Dec 2026 UTC</p>
+<h1>When $10.00 falls below $10</h1>
+<p>Two credits of 10 USDC to the same owner rounded to $10.00 each. Both came in below $10 using the last recorded
+<a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price before each block.
+Both prices were over 50 minutes old. Try a five-minute limit to see what needs a fresher quote.</p>
+<div class="choices">
+<label>Credits to compare<select id="group">
+<option value="missed">Owner absent from keys</option><option value="all">All credits</option>
+</select></label>
+<label>Minimum USD<select id="cut">
+<option value="1">$1</option><option value="10" selected>$10</option><option value="20">$20</option><option value="100">$100</option><option value="500">$500</option><option value="1000">$1,000</option>
+</select></label>
+<label>Max price age<select id="age">
+<option value="75">75 minutes</option><option value="5">5 minutes</option>
+</select></label>
+</div>
+<noscript>Turn on JavaScript to compare thresholds offline. The source files are linked below.</noscript>
+<section class="box" aria-label="Credits at or above the minimum" aria-live="polite" aria-atomic="true" hidden>
+<div class="grid">
+<div><span>At $1 per USDC</span><strong id="par"></strong></div>
+<div><span>Rounded to cents first</span><strong id="rounded"></strong></div>
+<div><span>Before rounding</span><strong id="exact"></strong></div>
+</div>
+<p id="counts"></p><p id="summary"></p>
+</section>
+<div class="tracehead"><h2>Where the decisions differ</h2><a id="share" href="#missed-10-75">Permalink to this view</a></div>
+<div id="trace"></div>
+<template id="card">
+<article>
+<div class="mast"><a class="slot"></a><small class="stamp"></small></div>
+<div class="row">At par<b></b><span></span></div>
+<div class="row">Rounded first<b></b><span></span></div>
+<div class="row">Before rounding<b></b><span></span></div>
+<p class="quiet"><span class="age"></span> · <span class="source"></span></p>
+<details><summary>Check the calculation and owner</summary>
+<p><code class="math"></code></p><p class="quote"></p>
+<p>Owner · <code class="owner"></code></p><p><a class="sample">Open the sampled blocks and prices</a></p>
+</details>
+</article>
+</template>
+<footer>
+<b>What to compare</b>
+<p>Use token units for an obligation denominated in USDC. For a USD minimum based on a reference price, compare before rounding. Keep credits with older quotes in a separate review queue.</p>
+<p>This exploratory comparison pools the original 72 blocks and 24 follow-up blocks. Each credit is one positive net USDC change for an owner in a successful transaction. It may be an internal movement. An owner can be absent from the transaction keys even though its token balance increased.</p>
+<p>Each column counts credits meeting the minimum in the same set of blocks with eligible prices. We exclude older quotes from all three columns, including the $1 assumption, to keep the comparison fair. An ellipsis marks omitted digits. Expand a credit for the complete value. For rounded values, half a cent rounds up. Reference prices are estimates. They cannot establish the price of a trade.</p>
+<p>Data from <a href="https://www.coingecko.com/en/api">CoinGecko API</a> and finalized Solana blocks ·
+<a href="prior.json">11 Dec</a> · <a href="sample.json">12 Dec A</a> · <a href="second.json">12 Dec B</a> · <a href="holdout.json">13 Dec</a></p>
+</footer>
+</main>
+<script id="evidence" type="application/json">__CUTS__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const views = JSON.parse(byId('evidence').textContent);
+const controls = ['group','cut','age'].map(byId);
+const commas = n => n.toLocaleString('en-US');
+function time(iso) { return iso.slice(0,19).replace('T',' ')+' UTC'; }
+function card(record) {
+  const node = byId('card').content.cloneNode(true);
+  const el = sel => node.querySelector('.'+sel);
+  el('slot').textContent = 'Slot '+commas(record.slot)+' ↗';
+  el('slot').href = 'https://explorer.solana.com/tx/'+record.tx;
+  el('stamp').textContent = time(record.time);
+  // Show a short prefix without rounding a value across its threshold.
+  // Eligibility was computed in Python with full decimal precision.
+  const compact = value => value.includes('.') ? value.replace(/0+$/, '').replace(/[.]$/, '') : value;
+  const raw = compact(record.usd);
+  const short = raw.replace(/^([0-9]+[.][0-9]{6})[0-9]+$/, '$1…');
+  const values = [compact(record.usdc)+' USDC', '$'+record.cents, '$'+short];
+  node.querySelectorAll('.row').forEach((row,i) => {
+    row.querySelector('b').textContent = values[i];
+    const tag = row.querySelector('span');
+    tag.className = record.passes[i] ? 'flag' : 'flag no';
+    tag.textContent = record.passes[i] ? 'Meets minimum' : 'Below minimum';
+  });
+  const seconds = record.age_ms/1000;
+  el('age').textContent = 'Price age '+Math.floor(seconds/60)+'m '+(record.age_ms%60000)/1000+'s';
+  el('source').textContent = record.listed ? 'Owner in keys' : 'Owner absent from keys';
+  el('math').textContent = record.usdc+' USDC × $'+record.price+' per USDC = $'+record.usd;
+  el('quote').textContent = 'CoinGecko observation · '+time(record.at);
+  el('owner').textContent = record.owner;
+  el('sample').href = record.source+'.json';
+  return node;
+}
+function draw() {
+  const [group, cut, age] = controls.map(x=>x.value);
+  const {totals,count,deferred,trace} = views[group+'-'+age][cut];
+  ['par','rounded','exact'].forEach((id,i)=>byId(id).textContent=commas(totals[i]));
+  byId('counts').textContent = 'At least $'+commas(+cut)+' · '+commas(count)+' credits compared · '+commas(deferred)+' set aside for older prices.';
+  const changed = trace.filter(r=>r.passes[1]!==r.passes[2]).length;
+  byId('summary').textContent = changed ? 'Rounding first changes '+changed+(changed===1?' decision.':' decisions.') : 'Rounding first changes no decisions in this group.';
+  byId('trace').replaceChildren(...trace.map(card));
+  if (!trace.length) byId('trace').textContent = 'All three methods agree for every credit with an eligible price.';
+  byId('share').href = '#'+[group,cut,age].join('-');
+  document.querySelector('.box').hidden = false;
+}
+function restore() {
+  const parts = location.hash.slice(1).split('-');
+  const valid = parts.length === controls.length && controls.every((c,i)=>Array.from(c.options).some(o=>o.value===parts[i]));
+  controls.forEach((c,i)=>c.value = valid ? parts[i] : ['missed','10','75'][i]);
+  draw();
+}
+controls.forEach(c=>c.addEventListener('change',()=>{
+  draw();
+  location.hash = controls.map(c=>c.value).join('-');
+}));
+window.addEventListener('hashchange',restore);
+restore();
+</script>
+</body>
+</html>

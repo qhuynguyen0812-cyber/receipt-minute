@@ -4,6 +4,16 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 [See the 72-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open four individual reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#receipts) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
+## When $10.00 falls below $10
+
+[Trace the two 10 USDC credits](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/cutoffs.html#missed-10-75) · [Require a quote no older than five minutes](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/cutoffs.html#missed-10-5)
+
+In the 96 blocks sampled on 11–13 Dec, 423 of 1,941 owner credits were absent from an owner-key lookup. A reviewer using a $10 minimum would keep **42** of those 423 after rounding each estimate to cents, but **40** before rounding. Two transactions credited the same owner with exactly 10 USDC each. CoinGecko’s earlier observations put each just under $10. Both prices were over 50 minutes old.
+
+With a five-minute age limit, **91** credits need a fresher price. All three methods flag **30** of the remaining **332** for review. The difference between 40 and 30 comes from changing the set of eligible observations. A missing price says nothing about whether a credit arrived.
+
+Run `python cutoffs.py` after installing the requirements. Open `demo/cutoffs.html` offline to test six minimums, compare all owners with the missed subset and inspect every disagreement. The calculation uses the four existing block files, including the December 13 follow-up. The pooled comparison is exploratory and leaves the three original samples and the separate follow-up below intact.
+
 ## Does the $1 rule hold on another day?
 
 [Change the cutoff and remove the largest owners](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#concentration) · [Sampling plan](demo/holdout-plan.json) · [Data](demo/holdout.json)

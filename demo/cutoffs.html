@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When $10.00 falls below $10 · Receipt Minute</title>
+<style>
+:root{font:16px/1.45 "Segoe UI",sans-serif;background:#f3f1ea;color:#173838;--ink:#173e3d;--hair:#b8c7bc;--rust:#923f1e}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1040px;margin:auto;padding:20px clamp(14px,4vw,42px) 48px}
+header,.row,.tracehead,.mast{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:2px solid}
+header b{font:bold 26px Georgia,serif;letter-spacing:-1px}
+a{color:#075e63;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b74916;outline-offset:3px}
+h1{font:normal clamp(32px,5vw,53px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+p{margin:6px 0;max-width:78ch}
+.mark{margin:19px 0 6px;font-weight:bold;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#3f645d}
+.choices,.grid{display:grid;gap:12px;grid-template-columns:1.25fr 1fr 1fr}
+.choices{margin:21px 0 14px}
+label{font-weight:650;font-size:14px}
+select{display:block;font:16px "Segoe UI",sans-serif;width:100%;height:44px;margin:5px 0 0;border:1px solid #74958b;border-radius:5px;padding:6px 10px;background:#fffcf6;color:inherit}
+label, .grid>div{min-width:0}
+.box{background:var(--ink);color:#fffef5;padding:16px clamp(14px,3vw,25px);font-variant-numeric:tabular-nums}
+.grid{padding-bottom:13px;border-bottom:1px solid #63807b}
+.grid span{display:block;color:#d0e6d6;font-size:14px}
+.grid strong{font-size:38px;letter-spacing:-1px}
+.grid>div+div{border-left:1px solid #557470;padding-left:20px}
+.grid>div:last-child strong{color:#d8f5a8}
+#counts{margin-top:10px;font-size:15px}
+#summary{margin:4px 0 0;color:#d8f5a8;font-weight:600}
+h2{font:600 21px/1.25 "Segoe UI",sans-serif;margin:0}
+.tracehead{margin:21px 0 12px}
+article{background:#fffdf7;padding:15px 20px;border:1px solid var(--hair);margin-bottom:12px;overflow-wrap:anywhere}
+.row{padding:7px 0;border-bottom:1px solid #d7ded4;font-variant-numeric:tabular-nums;gap:5px}
+.row b{margin-right:auto;margin-left:6px}
+small,.quiet,footer{font-size:14px;color:#425f59}
+.flag{font-size:13px;border-radius:3px;padding:3px 7px;background:#e2f1db;color:#244f3f;font-weight:650}
+.no{background:#ffe9dc;color:var(--rust)}
+.mast{margin-bottom:6px}
+.age{font-size:14px;font-weight:600;color:var(--rust)}
+details{margin-top:11px}
+summary{cursor:pointer;color:#075e63;font-weight:600}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+footer{border-top:1px solid #869e90;padding-top:12px;margin-top:20px}
+#trace a{font-weight:600}
+#share{font-size:15px}
+@media(max-width:700px){
+ .choices{grid-template-columns:1fr 1fr}
+ label:first-child{grid-column:1/-1}
+ .grid{grid-template-columns:1fr;gap:5px}
+ .grid>div,.grid>div+div{border:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .grid strong{font-size:26px}
+ article{padding:13px}
+ .row b{flex-basis:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt Minute</b><a href="index.html">← Back to study</a></header>
+<p class="mark">Solana USDC · 96 sampled blocks · 11–13 Dec 2026 UTC</p>
+<h1>When $10.00 falls below $10</h1>
+<p>Two credits of 10 USDC to the same owner rounded to $10.00 each. Both came in below $10 using the last recorded
+<a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price before each block.
+Both prices were over 50 minutes old. Try a five-minute limit to see what needs a fresher quote.</p>
+<div class="choices">
+<label>Credits to compare<select id="group">
+<option value="missed">Owner absent from keys</option><option value="all">All credits</option>
+</select></label>
+<label>Minimum USD<select id="cut">
+<option value="1">$1</option><option value="10" selected>$10</option><option value="20">$20</option><option value="100">$100</option><option value="500">$500</option><option value="1000">$1,000</option>
+</select></label>
+<label>Max price age<select id="age">
+<option value="75">75 minutes</option><option value="5">5 minutes</option>
+</select></label>
+</div>
+<noscript>Turn on JavaScript to compare thresholds offline. The source files are linked below.</noscript>
+<section class="box" aria-label="Credits at or above the minimum" aria-live="polite" aria-atomic="true" hidden>
+<div class="grid">
+<div><span>At $1 per USDC</span><strong id="par"></strong></div>
+<div><span>Rounded to cents first</span><strong id="rounded"></strong></div>
+<div><span>Before rounding</span><strong id="exact"></strong></div>
+</div>
+<p id="counts"></p><p id="summary"></p>
+</section>
+<div class="tracehead"><h2>Where the decisions differ</h2><a id="share" href="#missed-10-75">Permalink to this view</a></div>
+<div id="trace"></div>
+<template id="card">
+<article>
+<div class="mast"><a class="slot"></a><small class="stamp"></small></div>
+<div class="row">At par<b></b><span></span></div>
+<div class="row">Rounded first<b></b><span></span></div>
+<div class="row">Before rounding<b></b><span></span></div>
+<p class="quiet"><span class="age"></span> · <span class="source"></span></p>
+<details><summary>Check the calculation and owner</summary>
+<p><code class="math"></code></p><p class="quote"></p>
+<p>Owner · <code class="owner"></code></p><p><a class="sample">Open the sampled blocks and prices</a></p>
+</details>
+</article>
+</template>
+<footer>
+<b>What to compare</b>
+<p>Use token units for an obligation denominated in USDC. For a USD minimum based on a reference price, compare before rounding. Keep credits with older quotes in a separate review queue.</p>
+<p>This exploratory comparison pools the original 72 blocks and 24 follow-up blocks. Each credit is one positive net USDC change for an owner in a successful transaction. It may be an internal movement. An owner can be absent from the transaction keys even though its token balance increased.</p>
+<p>Each column counts credits meeting the minimum in the same set of blocks with eligible prices. We exclude older quotes from all three columns, including the $1 assumption, to keep the comparison fair. An ellipsis marks omitted digits. Expand a credit for the complete value. For rounded values, half a cent rounds up. Reference prices are estimates. They cannot establish the price of a trade.</p>
+<p>Data from <a href="https://www.coingecko.com/en/api">CoinGecko API</a> and finalized Solana blocks ·
+<a href="prior.json">11 Dec</a> · <a href="sample.json">12 Dec A</a> · <a href="second.json">12 Dec B</a> · <a href="holdout.json">13 Dec</a></p>
+</footer>
+</main>
+<script id="evidence" type="application/json">{"missed-75":{"1":{"count":423,"deferred":0,"totals":[55,55,55],"trace":[]},"10":{"count":423,"deferred":0,"totals":[42,42,40],"trace":[{"usdc":"10.000000","cents":"10.00","usd":"9.9967395449256780000000","price":"0.9996739544925678","listed":false,"owner":"62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS","tx":"2DgW92koTEoYDNSEbhnc5Zxvukoz6r9n6cXu5zQo2wbScFGY2B8XtimDWMNPexLEXmstTbg2wrAAQnPYFzEW4XPe","source":"prior","slot":480125000,"time":"2026-12-11T07:51:57+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":3117000,"passes":[true,true,false]},{"usdc":"10.000000","cents":"10.00","usd":"9.9974848685748350000000","price":"0.9997484868574835","listed":false,"owner":"62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS","tx":"5FHW16m269WKTfsjtcF57pBm2vEDAAQYfLsUEoJ3U6oiUTExPtrYgpbJz5XiTHsdiQer39Rp3UGZwPHqHJURhHXV","source":"prior","slot":480175000,"time":"2026-12-11T10:50:34+00:00","at":"2026-12-11T10:00:00+00:00","age_ms":3034000,"passes":[true,true,false]}]},"20":{"count":423,"deferred":0,"totals":[38,37,36],"trace":[{"usdc":"20.000000","cents":"19.99","usd":"19.9942880981131540000000","price":"0.9997144049056577","listed":false,"owner":"3Z5Ed1kvbD2es1EWgpHPt4UkF2R7Q7Rw53s9vHg2E8dK","tx":"3e3jJwJey8g41GFhWRhb5DiRUuNbwy9LLz9nA2XCbHtDSPE6WhXGu1QyjycqgdDdAEVPYVX6Ugdx2dVN1r6YziPP","source":"prior","slot":480185000,"time":"2026-12-11T11:26:18+00:00","at":"2026-12-11T11:00:00+00:00","age_ms":1578000,"passes":[true,false,false]},{"usdc":"20.000000","cents":"20.00","usd":"19.997293250977820000000","price":"0.999864662548891","listed":false,"owner":"7dqrphBW2vUjUnYwssaajB57dbUNg591Vqg4j3hbXtsR","tx":"kvFH3ThkJDfp2cYLm6TqkC9pzUpdUmqwJUpZUceonBbJ3hScY6Pr9ykdFSYDn7burW8X7LBuG5F3seYQWkywSTF","source":"second","slot":480740000,"time":"2026-12-12T20:30:13+00:00","at":"2026-12-12T20:30:00+00:00","age_ms":13000,"passes":[true,true,false]}]},"100":{"count":423,"deferred":0,"totals":[21,21,21],"trace":[]},"500":{"count":423,"deferred":0,"totals":[9,8,8],"trace":[{"usdc":"500.010000","cents":"499.94","usd":"499.936934100964245060000","price":"0.999853871124506","listed":false,"owner":"F5P27pTq194oErVAVFAtnNhZyE9k46FBFp4yVYvvpew8","tx":"4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w","source":"sample","slot":480555000,"time":"2026-12-12T09:28:33+00:00","at":"2026-12-12T09:25:00+00:00","age_ms":213000,"passes":[true,false,false]}]},"1000":{"count":423,"deferred":0,"totals":[3,2,2],"trace":[{"usdc":"1000.000000","cents":"999.88","usd":"999.8789235440296000000000","price":"0.9998789235440296","listed":false,"owner":"6ne6B6sxCW3zZF1jZvomCwjRpYSGphVecBjARoLQ3JLv","tx":"5ysjAK514TKvpqyDn8fP752LJHuEBSxpNdQePQ7RUunN8qUpYEqaSD4RKHAkL63KAW4HfcPXm6mN41KfS9nDfABj","source":"second","slot":480750000,"time":"2026-12-12T21:05:58+00:00","at":"2026-12-12T21:05:00+00:00","age_ms":58000,"passes":[true,false,false]}]}},"missed-5":{"1":{"count":332,"deferred":91,"totals":[39,39,39],"trace":[]},"10":{"count":332,"deferred":91,"totals":[30,30,30],"trace":[]},"20":{"count":332,"deferred":91,"totals":[28,28,27],"trace":[{"usdc":"20.000000","cents":"20.00","usd":"19.997293250977820000000","price":"0.999864662548891","listed":false,"owner":"7dqrphBW2vUjUnYwssaajB57dbUNg591Vqg4j3hbXtsR","tx":"kvFH3ThkJDfp2cYLm6TqkC9pzUpdUmqwJUpZUceonBbJ3hScY6Pr9ykdFSYDn7burW8X7LBuG5F3seYQWkywSTF","source":"second","slot":480740000,"time":"2026-12-12T20:30:13+00:00","at":"2026-12-12T20:30:00+00:00","age_ms":13000,"passes":[true,true,false]}]},"100":{"count":332,"deferred":91,"totals":[17,17,17],"trace":[]},"500":{"count":332,"deferred":91,"totals":[8,7,7],"trace":[{"usdc":"500.010000","cents":"499.94","usd":"499.936934100964245060000","price":"0.999853871124506","listed":false,"owner":"F5P27pTq194oErVAVFAtnNhZyE9k46FBFp4yVYvvpew8","tx":"4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w","source":"sample","slot":480555000,"time":"2026-12-12T09:28:33+00:00","at":"2026-12-12T09:25:00+00:00","age_ms":213000,"passes":[true,false,false]}]},"1000":{"count":332,"deferred":91,"totals":[2,1,1],"trace":[{"usdc":"1000.000000","cents":"999.88","usd":"999.8789235440296000000000","price":"0.9998789235440296","listed":false,"owner":"6ne6B6sxCW3zZF1jZvomCwjRpYSGphVecBjARoLQ3JLv","tx":"5ysjAK514TKvpqyDn8fP752LJHuEBSxpNdQePQ7RUunN8qUpYEqaSD4RKHAkL63KAW4HfcPXm6mN41KfS9nDfABj","source":"second","slot":480750000,"time":"2026-12-12T21:05:58+00:00","at":"2026-12-12T21:05:00+00:00","age_ms":58000,"passes":[true,false,false]}]}},"all-75":{"1":{"count":1941,"deferred":0,"totals":[810,813,808],"trace":[{"usdc":"0.996000","cents":"1.00","usd":"0.9956740851368595924000","price":"0.9996727762418269","listed":true,"owner":"55BrDTCLWayM16GwrMEQU57o4PTm6ceF9wavSdNZcEiy","tx":"32PCkjxMC7h3xPUiTYy2VdSybHFD5jHMaZafinBjwVaVadsnAnCk9BKGTrD3qoZKLtuCUHmTWuycqN95zZ1PhzDf","source":"prior","slot":480100000,"time":"2026-12-11T06:22:32+00:00","at":"2026-12-11T06:00:00+00:00","age_ms":1352000,"passes":[false,true,false]},{"usdc":"1.000000","cents":"1.00","usd":"0.9996739544925678000000","price":"0.9996739544925678","listed":true,"owner":"8TDBxPXyGvxcaoHZoY5D4X2vePuhMYekKpTEhEhaQX5b","tx":"5vmuUT7n4RWDbPRvTcATNh7bQMxVup6xkGHQvBMEfnEboFTFjbW5YTAxvByCXYC8x8SUnNs2NigLcTiqPYC6Ee99","source":"prior","slot":480115000,"time":"2026-12-11T07:16:15+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":975000,"passes":[true,true,false]},{"usdc":"1.000000","cents":"1.00","usd":"0.999673736324438000000","price":"0.999673736324438","listed":true,"owner":"8L5eeCZRyx3EvFQqPYhDCZw3DTraFq88WP27q9FWeAv","tx":"3T9YPnmb3hKH7EBeSTduwZqVTa9Vb15VU6fyHCAuPYGRtF5aDxS7rgAXE8PzpjDdsd968PhVUbAGjocQDbEuVkpN","source":"prior","slot":480140000,"time":"2026-12-11T08:45:29+00:00","at":"2026-12-11T08:00:00+00:00","age_ms":2729000,"passes":[true,true,false]},{"usdc":"0.995500","cents":"1.00","usd":"0.9953865672831740137500","price":"0.9998860545285525","listed":true,"owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","tx":"uqXXPMJMVFQ3Yjbgr6VSe26zS4Qjyg5Hi2sW3tc1KLUe7cW3UKeSQuHAUSuw6sHH8ZF9YexgpzLsHCf4jZGkTb6","source":"second","slot":480660000,"time":"2026-12-12T15:43:56+00:00","at":"2026-12-12T15:40:00+00:00","age_ms":236000,"passes":[false,true,false]},{"usdc":"0.995500","cents":"1.00","usd":"0.9953714277716161573500","price":"0.9998708465812317","listed":true,"owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","tx":"5dUa1PgGo5wJYMCmYcVrb8H8g2JestrYRQngCGmgNCF4GrF3FMynAZE2yaddgoC7247GHSjqP9tdZNbSJbkXvMPw","source":"second","slot":480700000,"time":"2026-12-12T18:07:04+00:00","at":"2026-12-12T18:05:00+00:00","age_ms":124000,"passes":[false,true,false]}]},"10":{"count":1941,"deferred":0,"totals":[533,534,531],"trace":[{"usdc":"10.000000","cents":"10.00","usd":"9.9967395449256780000000","price":"0.9996739544925678","listed":false,"owner":"62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS","tx":"2DgW92koTEoYDNSEbhnc5Zxvukoz6r9n6cXu5zQo2wbScFGY2B8XtimDWMNPexLEXmstTbg2wrAAQnPYFzEW4XPe","source":"prior","slot":480125000,"time":"2026-12-11T07:51:57+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":3117000,"passes":[true,true,false]},{"usdc":"10.000000","cents":"10.00","usd":"9.9974848685748350000000","price":"0.9997484868574835","listed":false,"owner":"62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS","tx":"5FHW16m269WKTfsjtcF57pBm2vEDAAQYfLsUEoJ3U6oiUTExPtrYgpbJz5XiTHsdiQer39Rp3UGZwPHqHJURhHXV","source":"prior","slot":480175000,"time":"2026-12-11T10:50:34+00:00","at":"2026-12-11T10:00:00+00:00","age_ms":3034000,"passes":[true,true,false]},{"usdc":"9.996120","cents":"10.00","usd":"9.9951248378178455225400","price":"0.9999004451545045","listed":true,"owner":"8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj","tx":"4aTwqPeQPmzWEqoHdspdwMH9MdcEKCybxb89CeYp6VjuZJENXa4UMYNd3eKdbTiqUvJeryoyEKpQdwP4KqoDcmNd","source":"holdout","slot":480815000,"time":"2026-12-13T00:58:30+00:00","at":"2026-12-13T00:55:00+00:00","age_ms":210000,"passes":[false,true,false]}]},"20":{"count":1941,"deferred":0,"totals":[438,437,435],"trace":[{"usdc":"20.000000","cents":"19.99","usd":"19.9942880981131540000000","price":"0.9997144049056577","listed":false,"owner":"3Z5Ed1kvbD2es1EWgpHPt4UkF2R7Q7Rw53s9vHg2E8dK","tx":"3e3jJwJey8g41GFhWRhb5DiRUuNbwy9LLz9nA2XCbHtDSPE6WhXGu1QyjycqgdDdAEVPYVX6Ugdx2dVN1r6YziPP","source":"prior","slot":480185000,"time":"2026-12-11T11:26:18+00:00","at":"2026-12-11T11:00:00+00:00","age_ms":1578000,"passes":[true,false,false]},{"usdc":"20.000000","cents":"20.00","usd":"19.997293250977820000000","price":"0.999864662548891","listed":false,"owner":"7dqrphBW2vUjUnYwssaajB57dbUNg591Vqg4j3hbXtsR","tx":"kvFH3ThkJDfp2cYLm6TqkC9pzUpdUmqwJUpZUceonBbJ3hScY6Pr9ykdFSYDn7burW8X7LBuG5F3seYQWkywSTF","source":"second","slot":480740000,"time":"2026-12-12T20:30:13+00:00","at":"2026-12-12T20:30:00+00:00","age_ms":13000,"passes":[true,true,false]},{"usdc":"20.000000","cents":"20.00","usd":"19.9980089030900900000000","price":"0.9999004451545045","listed":true,"owner":"8sp7cDFJsQg1XjDc4NpAdReSh1kdkyPbZ31Frp86zj7W","tx":"2u9tZsNa2dSgezLhBPVd8QTp7mToN8mmiPJAMaTygx51PzReLiRQtbNNCi1AC3HXRscdgChCNXqspfhhav46Cbt5","source":"holdout","slot":480815000,"time":"2026-12-13T00:58:30+00:00","at":"2026-12-13T00:55:00+00:00","age_ms":210000,"passes":[true,true,false]}]},"100":{"count":1941,"deferred":0,"totals":[201,198,198],"trace":[{"usdc":"100.000000","cents":"99.97","usd":"99.9672776241826900000000","price":"0.9996727762418269","listed":true,"owner":"7sNz8PvUjDX5WPq8d1VBTR2AWLqDXDbuUFMrNm6iQu6y","tx":"5EHFVKdJNHAT82qwmsCkSZwGR8TNM3pUzekPdob2WSxwPnSYWw8L1UUinhd5awpqjojQPvX1uQ6dV2uEaePurN4","source":"prior","slot":480110000,"time":"2026-12-11T06:58:20+00:00","at":"2026-12-11T06:00:00+00:00","age_ms":3500000,"passes":[true,false,false]},{"usdc":"100.000000","cents":"99.97","usd":"99.967373632443800000000","price":"0.999673736324438","listed":true,"owner":"2LAYGGSiF3QfyQEG1Gb3UGAsuzvD21zjHEW88v2XZ7cW","tx":"59NhpE4WCy9FmvbTP4XNxAdZ425pz7N6Ya2SuQ9hx1R7nKjYKURFJf2uxLikFK2REE68wtqaSHACr2Up6XfGtvJQ","source":"prior","slot":480140000,"time":"2026-12-11T08:45:29+00:00","at":"2026-12-11T08:00:00+00:00","age_ms":2729000,"passes":[true,false,false]},{"usdc":"100.000000","cents":"99.99","usd":"99.9888623222380700000000","price":"0.9998886232223807","listed":true,"owner":"HzCmHT79ZDdtcEVPmS7KSiAnw1nHscTKuNb9SvVTDmaz","tx":"4h57uYKdXGPVm59GDdLdhMuiBndMJ6RL29FmF6NgMYGFYar3V3SWJuf1TgCgXmnP1Kf5R9ARKQS2im14av2f5eRB","source":"sample","slot":480580000,"time":"2026-12-12T10:57:54+00:00","at":"2026-12-12T10:55:00+00:00","age_ms":174000,"passes":[true,false,false]}]},"500":{"count":1941,"deferred":0,"totals":[74,72,72],"trace":[{"usdc":"500.010000","cents":"499.94","usd":"499.936934100964245060000","price":"0.999853871124506","listed":false,"owner":"F5P27pTq194oErVAVFAtnNhZyE9k46FBFp4yVYvvpew8","tx":"4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w","source":"sample","slot":480555000,"time":"2026-12-12T09:28:33+00:00","at":"2026-12-12T09:25:00+00:00","age_ms":213000,"passes":[true,false,false]},{"usdc":"500.000000","cents":"499.95","usd":"499.9492166125591000000000","price":"0.9998984332251182","listed":true,"owner":"GachaNgyXTU3zFogQ8Z5jR2BLXs8215X2AtEH18VxJq3","tx":"5KJJ1jUN2QtP8ChDKdjFbCMGSbKZbKhoKpjydWG2niP1M96DMy4shz8fRJsVY4FrasWNSxPzRYj6Zjk7oYdEFux7","source":"holdout","slot":480830000,"time":"2026-12-13T01:52:15+00:00","at":"2026-12-13T01:50:00+00:00","age_ms":135000,"passes":[true,false,false]}]},"1000":{"count":1941,"deferred":0,"totals":[39,33,33],"trace":[{"usdc":"1000.000000","cents":"999.67","usd":"999.6739544925678000000000","price":"0.9996739544925678","listed":true,"owner":"6kfEtnQxwoUohBbEuaLowSUTqxM5itoUhWFX9iLYa9qG","tx":"3XbZqZemXoeNimzayhwMBnYFwnhPBCJkGMCbvTh31wEAxoK2QKhBHeDxAjVe822DCtTvwocHDjYG9fj2xpLxswmK","source":"prior","slot":480120000,"time":"2026-12-11T07:34:07+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":2047000,"passes":[true,false,false]},{"usdc":"1000.307200","cents":"999.98","usd":"999.9810543313879168281600","price":"0.9996739544925678","listed":true,"owner":"33vYEEzaV9u4EofBKoq6pRkxdJssd4dKWbQvbyb29a3G","tx":"3Zzs2yE143GEByr4GzYSMNjPKExeJ3bcdgbDLnaomXsZz3iQFczvWCYHGA5C5Vo7KSnMdfPcdELEFkRy2PD4CeQz","source":"prior","slot":480120000,"time":"2026-12-11T07:34:07+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":2047000,"passes":[true,false,false]},{"usdc":"1000.000000","cents":"999.67","usd":"999.6739544925678000000000","price":"0.9996739544925678","listed":true,"owner":"33vYEEzaV9u4EofBKoq6pRkxdJssd4dKWbQvbyb29a3G","tx":"3h4TRajaKMTK8jvDNCZfg2T5o3aTtGpaqPqoKTDMZRsCDwB6yaMnTBXjoGYzRhHhxGHtXzZXqM2xwEGj1dAL1Pmp","source":"prior","slot":480120000,"time":"2026-12-11T07:34:07+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":2047000,"passes":[true,false,false]},{"usdc":"1000.307200","cents":"999.98","usd":"999.9810543313879168281600","price":"0.9996739544925678","listed":true,"owner":"ANTHq3ePnxNMLVibWCAtt6X6ZjhNZQm6nctkqgk37DGB","tx":"eBVmSMionCjDyJVomgrRX9QLfyZWKhmfsxCAxkWSVCekWE2De9SVZ3ehNrsyswgzEZeJxkfKCN6rEg31dG6fKJD","source":"prior","slot":480120000,"time":"2026-12-11T07:34:07+00:00","at":"2026-12-11T07:00:00+00:00","age_ms":2047000,"passes":[true,false,false]},{"usdc":"1000.000000","cents":"999.86","usd":"999.861305646659000000000","price":"0.999861305646659","listed":true,"owner":"2vPjbPRnz7V1SLGr56CmLLc7JspzfSfccWp3Th5KbrMJ","tx":"5UstoYHbmQ3r44XjwNkMpSTXYf2tE14EPrDcQ4rknBR2jmXa8QZTabbkY8CRCrJQwbwZ7Je2Fbh2GvKFDqdzZ7zs","source":"second","slot":480645000,"time":"2026-12-12T14:50:20+00:00","at":"2026-12-12T14:50:00+00:00","age_ms":20000,"passes":[true,false,false]},{"usdc":"1000.000000","cents":"999.88","usd":"999.8789235440296000000000","price":"0.9998789235440296","listed":false,"owner":"6ne6B6sxCW3zZF1jZvomCwjRpYSGphVecBjARoLQ3JLv","tx":"5ysjAK514TKvpqyDn8fP752LJHuEBSxpNdQePQ7RUunN8qUpYEqaSD4RKHAkL63KAW4HfcPXm6mN41KfS9nDfABj","source":"second","slot":480750000,"time":"2026-12-12T21:05:58+00:00","at":"2026-12-12T21:05:00+00:00","age_ms":58000,"passes":[true,false,false]}]}},"all-5":{"1":{"count":1492,"deferred":449,"totals":[580,582,580],"trace":[{"usdc":"0.995500","cents":"1.00","usd":"0.9953865672831740137500","price":"0.9998860545285525","listed":true,"owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","tx":"uqXXPMJMVFQ3Yjbgr6VSe26zS4Qjyg5Hi2sW3tc1KLUe7cW3UKeSQuHAUSuw6sHH8ZF9YexgpzLsHCf4jZGkTb6","source":"second","slot":480660000,"time":"2026-12-12T15:43:56+00:00","at":"2026-12-12T15:40:00+00:00","age_ms":236000,"passes":[false,true,false]},{"usdc":"0.995500","cents":"1.00","usd":"0.9953714277716161573500","price":"0.9998708465812317","listed":true,"owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","tx":"5dUa1PgGo5wJYMCmYcVrb8H8g2JestrYRQngCGmgNCF4GrF3FMynAZE2yaddgoC7247GHSjqP9tdZNbSJbkXvMPw","source":"second","slot":480700000,"time":"2026-12-12T18:07:04+00:00","at":"2026-12-12T18:05:00+00:00","age_ms":124000,"passes":[false,true,false]}]},"10":{"count":1492,"deferred":449,"totals":[385,386,385],"trace":[{"usdc":"9.996120","cents":"10.00","usd":"9.9951248378178455225400","price":"0.9999004451545045","listed":true,"owner":"8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj","tx":"4aTwqPeQPmzWEqoHdspdwMH9MdcEKCybxb89CeYp6VjuZJENXa4UMYNd3eKdbTiqUvJeryoyEKpQdwP4KqoDcmNd","source":"holdout","slot":480815000,"time":"2026-12-13T00:58:30+00:00","at":"2026-12-13T00:55:00+00:00","age_ms":210000,"passes":[false,true,false]}]},"20":{"count":1492,"deferred":449,"totals":[317,317,315],"trace":[{"usdc":"20.000000","cents":"20.00","usd":"19.997293250977820000000","price":"0.999864662548891","listed":false,"owner":"7dqrphBW2vUjUnYwssaajB57dbUNg591Vqg4j3hbXtsR","tx":"kvFH3ThkJDfp2cYLm6TqkC9pzUpdUmqwJUpZUceonBbJ3hScY6Pr9ykdFSYDn7burW8X7LBuG5F3seYQWkywSTF","source":"second","slot":480740000,"time":"2026-12-12T20:30:13+00:00","at":"2026-12-12T20:30:00+00:00","age_ms":13000,"passes":[true,true,false]},{"usdc":"20.000000","cents":"20.00","usd":"19.9980089030900900000000","price":"0.9999004451545045","listed":true,"owner":"8sp7cDFJsQg1XjDc4NpAdReSh1kdkyPbZ31Frp86zj7W","tx":"2u9tZsNa2dSgezLhBPVd8QTp7mToN8mmiPJAMaTygx51PzReLiRQtbNNCi1AC3HXRscdgChCNXqspfhhav46Cbt5","source":"holdout","slot":480815000,"time":"2026-12-13T00:58:30+00:00","at":"2026-12-13T00:55:00+00:00","age_ms":210000,"passes":[true,true,false]}]},"100":{"count":1492,"deferred":449,"totals":[133,132,132],"trace":[{"usdc":"100.000000","cents":"99.99","usd":"99.9888623222380700000000","price":"0.9998886232223807","listed":true,"owner":"HzCmHT79ZDdtcEVPmS7KSiAnw1nHscTKuNb9SvVTDmaz","tx":"4h57uYKdXGPVm59GDdLdhMuiBndMJ6RL29FmF6NgMYGFYar3V3SWJuf1TgCgXmnP1Kf5R9ARKQS2im14av2f5eRB","source":"sample","slot":480580000,"time":"2026-12-12T10:57:54+00:00","at":"2026-12-12T10:55:00+00:00","age_ms":174000,"passes":[true,false,false]}]},"500":{"count":1492,"deferred":449,"totals":[46,44,44],"trace":[{"usdc":"500.010000","cents":"499.94","usd":"499.936934100964245060000","price":"0.999853871124506","listed":false,"owner":"F5P27pTq194oErVAVFAtnNhZyE9k46FBFp4yVYvvpew8","tx":"4qnabxRYhPd9XGJH3DEA8rXs4AWgHvNyyjRRcKs5TF1hGSRs9fXQgf3sz7VFxUa1AgvXTiw2Fw6m2iVmRE7E153w","source":"sample","slot":480555000,"time":"2026-12-12T09:28:33+00:00","at":"2026-12-12T09:25:00+00:00","age_ms":213000,"passes":[true,false,false]},{"usdc":"500.000000","cents":"499.95","usd":"499.9492166125591000000000","price":"0.9998984332251182","listed":true,"owner":"GachaNgyXTU3zFogQ8Z5jR2BLXs8215X2AtEH18VxJq3","tx":"5KJJ1jUN2QtP8ChDKdjFbCMGSbKZbKhoKpjydWG2niP1M96DMy4shz8fRJsVY4FrasWNSxPzRYj6Zjk7oYdEFux7","source":"holdout","slot":480830000,"time":"2026-12-13T01:52:15+00:00","at":"2026-12-13T01:50:00+00:00","age_ms":135000,"passes":[true,false,false]}]},"1000":{"count":1492,"deferred":449,"totals":[19,17,17],"trace":[{"usdc":"1000.000000","cents":"999.86","usd":"999.861305646659000000000","price":"0.999861305646659","listed":true,"owner":"2vPjbPRnz7V1SLGr56CmLLc7JspzfSfccWp3Th5KbrMJ","tx":"5UstoYHbmQ3r44XjwNkMpSTXYf2tE14EPrDcQ4rknBR2jmXa8QZTabbkY8CRCrJQwbwZ7Je2Fbh2GvKFDqdzZ7zs","source":"second","slot":480645000,"time":"2026-12-12T14:50:20+00:00","at":"2026-12-12T14:50:00+00:00","age_ms":20000,"passes":[true,false,false]},{"usdc":"1000.000000","cents":"999.88","usd":"999.8789235440296000000000","price":"0.9998789235440296","listed":false,"owner":"6ne6B6sxCW3zZF1jZvomCwjRpYSGphVecBjARoLQ3JLv","tx":"5ysjAK514TKvpqyDn8fP752LJHuEBSxpNdQePQ7RUunN8qUpYEqaSD4RKHAkL63KAW4HfcPXm6mN41KfS9nDfABj","source":"second","slot":480750000,"time":"2026-12-12T21:05:58+00:00","at":"2026-12-12T21:05:00+00:00","age_ms":58000,"passes":[true,false,false]}]}}}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const views = JSON.parse(byId('evidence').textContent);
+const controls = ['group','cut','age'].map(byId);
+const commas = n => n.toLocaleString('en-US');
+function time(iso) { return iso.slice(0,19).replace('T',' ')+' UTC'; }
+function card(record) {
+  const node = byId('card').content.cloneNode(true);
+  const el = sel => node.querySelector('.'+sel);
+  el('slot').textContent = 'Slot '+commas(record.slot)+' ↗';
+  el('slot').href = 'https://explorer.solana.com/tx/'+record.tx;
+  el('stamp').textContent = time(record.time);
+  // Show a short prefix without rounding a value across its threshold.
+  // Eligibility was computed in Python with full decimal precision.
+  const compact = value => value.includes('.') ? value.replace(/0+$/, '').replace(/[.]$/, '') : value;
+  const raw = compact(record.usd);
+  const short = raw.replace(/^([0-9]+[.][0-9]{6})[0-9]+$/, '$1…');
+  const values = [compact(record.usdc)+' USDC', '$'+record.cents, '$'+short];
+  node.querySelectorAll('.row').forEach((row,i) => {
+    row.querySelector('b').textContent = values[i];
+    const tag = row.querySelector('span');
+    tag.className = record.passes[i] ? 'flag' : 'flag no';
+    tag.textContent = record.passes[i] ? 'Meets minimum' : 'Below minimum';
+  });
+  const seconds = record.age_ms/1000;
+  el('age').textContent = 'Price age '+Math.floor(seconds/60)+'m '+(record.age_ms%60000)/1000+'s';
+  el('source').textContent = record.listed ? 'Owner in keys' : 'Owner absent from keys';
+  el('math').textContent = record.usdc+' USDC × $'+record.price+' per USDC = $'+record.usd;
+  el('quote').textContent = 'CoinGecko observation · '+time(record.at);
+  el('owner').textContent = record.owner;
+  el('sample').href = record.source+'.json';
+  return node;
+}
+function draw() {
+  const [group, cut, age] = controls.map(x=>x.value);
+  const {totals,count,deferred,trace} = views[group+'-'+age][cut];
+  ['par','rounded','exact'].forEach((id,i)=>byId(id).textContent=commas(totals[i]));
+  byId('counts').textContent = 'At least $'+commas(+cut)+' · '+commas(count)+' credits compared · '+commas(deferred)+' set aside for older prices.';
+  const changed = trace.filter(r=>r.passes[1]!==r.passes[2]).length;
+  byId('summary').textContent = changed ? 'Rounding first changes '+changed+(changed===1?' decision.':' decisions.') : 'Rounding first changes no decisions in this group.';
+  byId('trace').replaceChildren(...trace.map(card));
+  if (!trace.length) byId('trace').textContent = 'All three methods agree for every credit with an eligible price.';
+  byId('share').href = '#'+[group,cut,age].join('-');
+  document.querySelector('.box').hidden = false;
+}
+function restore() {
+  const parts = location.hash.slice(1).split('-');
+  const valid = parts.length === controls.length && controls.every((c,i)=>Array.from(c.options).some(o=>o.value===parts[i]));
+  controls.forEach((c,i)=>c.value = valid ? parts[i] : ['missed','10','75'][i]);
+  draw();
+}
+controls.forEach(c=>c.addEventListener('change',()=>{
+  draw();
+  location.hash = controls.map(c=>c.value).join('-');
+}));
+window.addEventListener('hashchange',restore);
+restore();
+</script>
+</body>
+</html>

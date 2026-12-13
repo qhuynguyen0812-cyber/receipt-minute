@@ -191,6 +191,7 @@ def finding(windows):
     <div class="figures">{''.join(parts)}</div>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
+    <a href="cutoffs.html#missed-10-75">When $10.00 falls below $10 · 96 blocks →</a>
     <a href="#concentration">Test the $1 rule on 13 Dec →</a>
     {case_panel(windows)}
     {panel()}
