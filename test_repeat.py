@@ -142,6 +142,51 @@ class Repeat(unittest.TestCase):
         for w in windows:
             self.assertIn(w["stats"]["dollar"]["value_share"], home)
 
+    def test_case_is_the_largest_omission_removed_at_100(self):
+        windows = repeat.compare(*repeat.sample_windows())[1]
+        tx = json.loads(study.DATA.with_name("case.json").read_bytes())
+        row, win, account = repeat.case_file(windows, tx)
+        skipped = [r for w in windows for r in w["records"]
+                   if "dollar" in r["views"] and "hundred" not in r["views"]]
+        self.assertEqual(len(skipped), 30)
+        self.assertEqual(row, max(skipped, key=lambda r: Decimal(r["value"])))
+        self.assertEqual((win["date"], row["time"], row["priced"]), ("2026-12-12", "17:31:11", "17:30:00"))
+        self.assertEqual((account["index"], account["before_raw"], account["after_raw"]),
+                         (2, 24512755, 122552755))
+        self.assertEqual(Decimal(row["value"]), Decimal("98.04") * Decimal("0.9998553860617024"))
+        self.assertIn("$98.03", repeat.case_panel(windows))
+
+    def test_case_rejects_inconsistent_receipts(self):
+        windows = repeat.compare(*repeat.sample_windows())[1]
+        tx = json.loads(study.DATA.with_name("case.json").read_bytes())
+        for path, value in [
+            (("slot",), tx["slot"] + 1),
+            (("blockTime",), tx["blockTime"] + 1),
+            (("transaction", "signatures", 0), "unrelated"),
+            (("transaction", "message", "accountKeys", 0, "pubkey"), tx["meta"]["postTokenBalances"][1]["owner"]),
+            (("meta", "postTokenBalances", 1, "uiTokenAmount", "amount"), "122552756"),
+            (("meta", "preTokenBalances", 1, "uiTokenAmount", "decimals"), 5),
+            (("meta", "postTokenBalances", 1, "owner"), tx["meta"]["preTokenBalances"][0]["owner"]),
+            (("meta", "err"), "failed"),
+        ]:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                edited = deepcopy(tx)
+                cursor = edited
+                for key in path[:-1]:
+                    cursor = cursor[key]
+                cursor[path[-1]] = value
+                repeat.case_file(windows, edited)
+
+    def test_study_precedes_separate_receipt_navigation(self):
+        home = study.DATA.with_name("index.html").read_text(encoding="utf8")
+        self.assertLess(home.index('id="case"'), home.index('id="receipts"'))
+        self.assertLess(home.index('id="receipts"'), home.index('<nav'))
+        for name in ("jup-flat", "usdc-credit", "missing-reference"):
+            page = study.DATA.with_name(name + ".html").read_text(encoding="utf8")
+            self.assertIn('href="index.html#receipts"', page)
+            self.assertIn('href="index.html"', page)
+            self.assertNotIn('id="case"', page)
+
     def test_headline_cannot_silently_drift(self):
         a, b, prior = repeat.sample_windows()
         for block in prior["blocks"]:

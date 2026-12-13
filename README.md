@@ -2,7 +2,7 @@
 
 When someone sends a transaction signature as proof of payment, how much of the named asset actually reached the owner, and what was it worth at the time? Receipt Minute answers both questions from public records. A reviewer can follow each number back to an account balance or a timestamped market observation.
 
-[Open the four sample reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[See the 72-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open four individual reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#receipts) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
 ## Does the finding repeat?
 
@@ -19,6 +19,8 @@ When someone sends a transaction signature as proof of payment, how much of the 
 | 11 Dec 04:35–11:26 | 99 / 489 | 16 / 241 | $4,285.15 of $4,296.09 (99.75%) |
 
 **What would a shorter queue cost?** Select [at least $1](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#dollar), then [at least $100](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#hundred). The queue shrinks from 48 to 18 credits, but the value left outside rises from $34.27 to $774.81. These figures sum unrounded values across all three samples. The money still arrived. Use **Copy finding and link** to share the selected filter, coverage and source. Nothing is posted automatically.
+
+**Trace one example.** [Follow the largest credit lost from the queue at $100](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#case). At slot 480,690,000, token account #2 rose from 24.512755 to 122.552755 USDC. Its owner is missing from all six transaction keys. CoinGecko’s observation 71 seconds earlier puts the 98.04 USDC increase at about $98.03. The [transaction excerpt](demo/case.json) keeps the keys, signatures and token balances used by the offline check. It omits instructions and logs. Compare it with the [finalized transaction](https://explorer.solana.com/tx/4vyzFBVcw9LSztCS8JGrS5rmTMVtGEqyzMxcyhcGAApaxE8G24CHQKF4LGYRc9zyH4QXhuyFoqemYZQUJ3MX2qHV) for independent verification.
 
 **Try to disprove it.** Open the comparison and expand the checks below the charts.
 

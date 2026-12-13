@@ -81,7 +81,7 @@ def page(receipt, nav="", json_path=None):
         sheet += """
 .finding { background:#fffcf6; border-left:4px solid #ad4724; padding:18px 24px; margin-bottom:18px; }
 .finding .eyebrow { color:#745031; font-size:12px; letter-spacing:.065em; font-weight:650; text-transform:uppercase; }
-.finding h2 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
+.finding h1 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
 .finding p { max-width:79ch; }
 .figures { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 9px; }
 .figures div { border-block:1px solid #c7d1c4; padding:9px 0; }
@@ -89,7 +89,18 @@ def page(receipt, nav="", json_path=None):
 .figures b { font-size:28px; color:#164c47; }
 .figures span:last-child,.finding details { color:#465d56; font-size:14px; }
 .finding a { display:inline-block; font-weight:650; padding:7px 18px 7px 0; }
-.finding summary { padding:7px 0; }
+#receipts { margin:24px 0 0; scroll-margin-top:12px; }
+.finding summary { padding:8px 0; font-weight:600; }
+.finding .byline { color:#465d56; font-size:14px; }
+.byline a { padding:0; }
+.case { margin-top:14px; border-block:1px solid #ccd2c8; padding:10px 0; scroll-margin-top:12px; }
+.case h2 { margin:0; font-size:18px; }
+.case .steps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0; }
+.case .steps div { flex:1 1 140px; border-left:3px solid #abc1ba; padding-left:10px; }
+.case .steps div:last-child { border-color:#ad4724; }
+.case b { font-variant-numeric:tabular-nums; display:block; font-size:19px; color:#164c47; }
+.case .steps span { font-size:14px; }
+.case code { display:block; }
 @media(max-width:680px) {
 .finding { padding:13px; }
 .figures { display:block; }
@@ -99,11 +110,13 @@ def page(receipt, nav="", json_path=None):
 .finding a { padding-right:0; }
 }
 """
+    heading = "h2" if 'class="finding"' in nav else "h1"
+    title = "Which USDC credits go unseen?" if heading == "h2" else escape(symbol) + " balance change"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(symbol)} balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>{sheet}</style></head>
+<title>{title} · Receipt Minute</title><link rel="icon" href="data:,"><style>{sheet}</style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header>{nav}
-<article><div class="hero"><div><h1>Owner balance change</h1>
+<article><div class="hero"><div><{heading}>Owner balance change</{heading}>
 <div class="amount">{signed} <small>{escape(symbol)}</small></div>
 <p>{when}</p></div><div class="slot">Finalized slot <br><b>{receipt["slot"]:,}</b></div></div>
 <section>{pricing_block(receipt["pricing"], delta)}</section>
@@ -140,16 +153,16 @@ def main():
         for (_, label), href in zip(SAMPLES, names):
             current = ' aria-current="page"' if href == filename else ""
             links.append(f'<a{current} href="{href}">{label}</a>')
-        if opts.output.resolve() == (ROOT / "demo").resolve():
-            if filename != "index.html":
-                links.append('<a href="study.html"><b>24-block study →</b></a>')
+        if opts.output.resolve() == (ROOT / "demo").resolve() and filename != "index.html":
+            links[0] = links[0].replace('href="index.html"', 'href="index.html#receipts"')
+            links.append('<a href="index.html"><b>72-block study →</b></a>')
         src = ROOT / "examples" / (slug + ".json")
         evidence_name = slug + ".json"
         (opts.output / evidence_name).write_bytes(src.read_bytes())
         nav = '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>"
         if filename == "index.html" and opts.output.resolve() == (ROOT / "demo").resolve():
             from repeat import compare, finding, sample_windows
-            nav += finding(compare(*sample_windows())[1])
+            nav = finding(compare(*sample_windows())[1]) + '<h2 id="receipts">Individual receipts · 10 Dec 2026</h2>' + nav
         html = page(json.loads(src.read_bytes()), nav, evidence_name)
         (opts.output / filename).write_text(html, encoding="utf-8", newline="\n")
 

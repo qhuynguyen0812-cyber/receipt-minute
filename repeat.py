@@ -117,6 +117,58 @@ def sample_windows():
                  for name in ("sample", "second", "prior"))
 
 
+def case_file(windows, tx):
+    """Trace the largest credit a $100 filter would remove from the $1 queue."""
+    eligible = [(row, win) for win in windows for row in win["records"]
+                if Decimal(1) <= Decimal(row["value"]) < 100]
+    row, win = max(eligible, key=lambda pair: Decimal(pair[0]["value"]))
+    rm.address(row["sig"], 64)
+    rm.address(row["owner"], 32)
+    delta = rm.flow(tx, row["sig"], row["owner"], rm.USDC)
+    if (delta["owner_in_account_keys"] or delta["decimals"] != 6 or
+            tx["slot"] != row["slot"] or rm.utc(tx["blockTime"]) != win["date"] + "T" + row["time"] + "+00:00" or
+            Decimal(delta["delta"]) * Decimal(row["price"]) != Decimal(row["value"])):
+        raise ValueError("Receipt and study disagree")
+    accounts = delta["accounts"]
+    keys = tx["transaction"]["message"]["accountKeys"]
+    # This example follows one token account across both balance snapshots.
+    if len(accounts) != 1 or not 0 <= accounts[0]["index"] < len(keys):
+        raise ValueError("Expected one token account")
+    account = accounts[0]
+    for stage in ("preTokenBalances", "postTokenBalances"):
+        matches = [entry for entry in tx["meta"][stage] if entry["accountIndex"] == account["index"]]
+        if len(matches) != 1 or matches[0]["owner"] != row["owner"] or matches[0]["mint"] != rm.USDC:
+            raise ValueError("Expected the same owner and mint before and after")
+    return row, win, account
+
+
+def case_panel(windows):
+    tx = json.loads(study.DATA.with_name("case.json").read_bytes())
+    row, win, account = case_file(windows, tx)
+    before = Decimal(account["before_raw"]).scaleb(-6)
+    after = Decimal(account["after_raw"]).scaleb(-6)
+    value = Decimal(row["value"])
+    return f"""<div class="case" id="case">
+    <h2>What would a $100 cutoff hide?</h2>
+    <p>Raising the review threshold from $1 to $100 skips a <strong>${value:.2f}</strong> credit, the largest of those removed.
+    Its token account appears in the transaction. Its owner is absent from all {len(tx['transaction']['message']['accountKeys'])} keys.</p>
+    <div class="steps">
+    <div><span>Before · USDC</span><b>{before:f}</b></div>
+    <div><span>After · USDC</span><b>{after:f}</b></div>
+    <div><span>Net change · USDC</span><b>+{row['usdc']}</b></div></div>
+    <details><summary>Trace the balance and price</summary>
+    <p>Slot {row['slot']:,} · {win['date']} · {row['time']} UTC.
+    In both token balance lists, account index {account['index']} identifies the same token account and owner.</p>
+    <p>Token account<code>{escape(account['address'])}</code></p>
+    <p>Owner<code>{escape(row['owner'])}</code></p>
+    <p>CoinGecko quoted ${row['price']} per USDC at {row['priced']} UTC.
+    The filter compares the full product (${row['value'].rstrip('0').rstrip('.')}) before rounding.</p>
+    <a href="https://explorer.solana.com/tx/{row['sig']}">Open transaction ↗</a>
+    <a href="case.json">Transaction excerpt</a>
+    <a href="{escape(win['source'])}">CoinGecko source ↗</a>
+    <a href="repeat.html#hundred">Apply $100 cutoff →</a></details></div>"""
+
+
 def finding(windows):
     parts = []
     for win in windows:
@@ -130,12 +182,14 @@ def finding(windows):
     kept = sum(w["stats"]["dollar"]["count"] for w in windows)
     return f"""<aside class="finding" aria-label="Solana USDC study">
     <div class="eyebrow">Solana USDC · {len(windows) * 24} sampled blocks · December 2026</div>
-    <h2>Which credits would a wallet search miss?</h2>
-    <p>Checking transaction keys alone missed {size} of {total:,} owner balance increases. Review the {kept} worth at least $1 first.
-    Here’s how much of the missed value that covers in each sample.</p>
+    <h1>Which credits would a wallet search miss?</h1>
+    <p>Searching only by owner address in transaction keys missed {size} of {total:,} USDC balance increases.
+    The funds arrived. Reviewing the {kept} worth at least $1 covers this share of missed value in each sample.</p>
+    <p class="byline">USD estimates from <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observations before each block.</p>
     <div class="figures">{''.join(parts)}</div>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
+    {case_panel(windows)}
     <details><summary>What counts as a miss?</summary>
     <p>A credit is a net USDC increase for an owner in one successful transaction.
     We flag it when the owner is absent from the transaction keys. The funds still arrived.

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JUP balance change · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
+<title>Which USDC credits go unseen? · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(100% - 32px, 1080px); margin: 20px auto 36px; }
@@ -39,7 +39,7 @@ footer { background: #f5f4ec; font-size: 15px; }
 
 .finding { background:#fffcf6; border-left:4px solid #ad4724; padding:18px 24px; margin-bottom:18px; }
 .finding .eyebrow { color:#745031; font-size:12px; letter-spacing:.065em; font-weight:650; text-transform:uppercase; }
-.finding h2 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
+.finding h1 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
 .finding p { max-width:79ch; }
 .figures { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 9px; }
 .figures div { border-block:1px solid #c7d1c4; padding:9px 0; }
@@ -47,7 +47,18 @@ footer { background: #f5f4ec; font-size: 15px; }
 .figures b { font-size:28px; color:#164c47; }
 .figures span:last-child,.finding details { color:#465d56; font-size:14px; }
 .finding a { display:inline-block; font-weight:650; padding:7px 18px 7px 0; }
-.finding summary { padding:7px 0; }
+#receipts { margin:24px 0 0; scroll-margin-top:12px; }
+.finding summary { padding:8px 0; font-weight:600; }
+.finding .byline { color:#465d56; font-size:14px; }
+.byline a { padding:0; }
+.case { margin-top:14px; border-block:1px solid #ccd2c8; padding:10px 0; scroll-margin-top:12px; }
+.case h2 { margin:0; font-size:18px; }
+.case .steps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0; }
+.case .steps div { flex:1 1 140px; border-left:3px solid #abc1ba; padding-left:10px; }
+.case .steps div:last-child { border-color:#ad4724; }
+.case b { font-variant-numeric:tabular-nums; display:block; font-size:19px; color:#164c47; }
+.case .steps span { font-size:14px; }
+.case code { display:block; }
 @media(max-width:680px) {
 .finding { padding:13px; }
 .figures { display:block; }
@@ -57,11 +68,12 @@ footer { background: #f5f4ec; font-size: 15px; }
 .finding a { padding-right:0; }
 }
 </style></head>
-<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav><aside class="finding" aria-label="Solana USDC study">
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><aside class="finding" aria-label="Solana USDC study">
     <div class="eyebrow">Solana USDC · 72 sampled blocks · December 2026</div>
-    <h2>Which credits would a wallet search miss?</h2>
-    <p>Checking transaction keys alone missed 335 of 1,536 owner balance increases. Review the 48 worth at least $1 first.
-    Here’s how much of the missed value that covers in each sample.</p>
+    <h1>Which credits would a wallet search miss?</h1>
+    <p>Searching only by owner address in transaction keys missed 335 of 1,536 USDC balance increases.
+    The funds arrived. Reviewing the 48 worth at least $1 covers this share of missed value in each sample.</p>
+    <p class="byline">USD estimates from <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observations before each block.</p>
     <div class="figures"><div><b>99.62%</b>
         <span>12 of 90 misses</span>
         <span>12 Dec · 04:43 UTC</span></div><div><b>99.66%</b>
@@ -71,13 +83,32 @@ footer { background: #f5f4ec; font-size: 15px; }
         <span>11 Dec · 04:35 UTC</span></div></div>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
+    <div class="case" id="case">
+    <h2>What would a $100 cutoff hide?</h2>
+    <p>Raising the review threshold from $1 to $100 skips a <strong>$98.03</strong> credit, the largest of those removed.
+    Its token account appears in the transaction. Its owner is absent from all 6 keys.</p>
+    <div class="steps">
+    <div><span>Before · USDC</span><b>24.512755</b></div>
+    <div><span>After · USDC</span><b>122.552755</b></div>
+    <div><span>Net change · USDC</span><b>+98.040000</b></div></div>
+    <details><summary>Trace the balance and price</summary>
+    <p>Slot 480,690,000 · 2026-12-12 · 17:31:11 UTC.
+    In both token balance lists, account index 2 identifies the same token account and owner.</p>
+    <p>Token account<code>7XFZQnaUTjk6iabLkGC1dkVqvczFViyphjvvv9aDNGb7</code></p>
+    <p>Owner<code>3LxoUavVQAQ3pFvKfM2dqEyWZYtakT6veRSL7Y3cNET1</code></p>
+    <p>CoinGecko quoted $0.9998553860617024 per USDC at 17:30:00 UTC.
+    The filter compares the full product ($98.025822049489303296) before rounding.</p>
+    <a href="https://explorer.solana.com/tx/4vyzFBVcw9LSztCS8JGrS5rmTMVtGEqyzMxcyhcGAApaxE8G24CHQKF4LGYRc9zyH4QXhuyFoqemYZQUJ3MX2qHV">Open transaction ↗</a>
+    <a href="case.json">Transaction excerpt</a>
+    <a href="https://api.coingecko.com/api/v3/coins/usd-coin/market_chart/range?vs_currency=usd&amp;from=1797081446&amp;to=1797110635">CoinGecko source ↗</a>
+    <a href="repeat.html#hundred">Apply $100 cutoff →</a></details></div>
     <details><summary>What counts as a miss?</summary>
     <p>A credit is a net USDC increase for an owner in one successful transaction.
     We flag it when the owner is absent from the transaction keys. The funds still arrived.
     In the first sample, the lookup missed 90 of 380 increases overall
     and 12 of 134 worth at least $1.
-    Keep every entry for reconciliation. Dollar values use <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> prices.</p></details></aside>
-<article><div class="hero"><div><h1>Owner balance change</h1>
+    Keep every entry for reconciliation. Dollar values use <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> prices.</p></details></aside><h2 id="receipts">Individual receipts · 10 Dec 2026</h2><nav aria-label="Sample receipts"><a aria-current="page" href="index.html">JUP credit</a><a href="jup-flat.html">JUP zero change</a><a href="usdc-credit.html">USDC credit</a><a href="missing-reference.html">Missing reference price</a></nav>
+<article><div class="hero"><div><h2>Owner balance change</h2>
 <div class="amount">+123.151705 <small>JUP</small></div>
 <p>10 Dec 2026 · 02:33:52 UTC</p></div><div class="slot">Finalized slot <br><b>479,633,057</b></div></div>
 <section><div class="prices"><div><h2>Reference before receipt</h2><strong>$25.20</strong><p>Observed 232 seconds before the receipt. <a href="https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart/range?vs_currency=usd&amp;from=1796855632&amp;to=1796870033">CoinGecko observation</a></p></div><div><h2>Pool range in receipt minute</h2><strong>$25.26 – $25.55</strong><p>JUP / SOL · volume $21,362.46. <a href="https://api.geckoterminal.com/api/v2/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/minute?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&amp;currency=usd&amp;before_timestamp=1796870039&amp;limit=2">GeckoTerminal candle</a></p></div></div><p class="note">The range includes trades throughout the UTC minute, including trades after this receipt.</p></section>
