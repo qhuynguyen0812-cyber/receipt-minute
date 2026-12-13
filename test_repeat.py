@@ -195,6 +195,14 @@ class Repeat(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "headline"):
             repeat.render(a, b, prior)
 
+    def test_shared_views_match_pooled_results(self):
+        page = repeat.render(*repeat.sample_windows())
+        self.assertEqual(page.count('<input type="radio" name="view"'), len(repeat.VIEWS))
+        for key in repeat.VIEWS:
+            self.assertEqual(page.count(f'value="{key}"'), 1)
+            self.assertEqual(page.count(f'data-queue="{key}"'), 1)
+        self.assertIn("11–12 Dec 2026 · 72 blocks", page)
+
     def test_render_reproducible(self):
         expected = study.DATA.with_name("repeat.html").read_text(encoding="utf8")
         self.assertEqual(expected, repeat.render(*repeat.sample_windows()))

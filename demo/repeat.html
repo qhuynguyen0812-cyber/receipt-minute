@@ -157,10 +157,10 @@ main{max-width:1180px}
 <article><div class="intro"><div class="kicker">Follow-up &nbsp; / &nbsp; Solana USDC &nbsp; · &nbsp; 11–12 Dec 2026</div>
 <h1>Which missed credits matter most?</h1>
 <p>Some owners gained USDC without appearing in the transaction account keys. In each 24-block sample, fewer than one in six missed credits accounted for over 99% of the missed value. Explore what a $1 review threshold keeps.</p></div>
-<section class="switcher"><h2>What would a reviewer still see?</h2>
-<p>Choose a review queue. Compare its total coverage with the three samples below. Each bar uses the misses in that sample as its baseline.</p>
+<section class="switcher"><h2>Which USDC credits reach review?</h2>
+<p>These credits reached their owners but an owner-key search missed them. Pick a filter to compare the same 72 Solana blocks.</p>
 <fieldset><legend>Keep these credits</legend><label><input type="radio" name="view" value="dollar" checked><span>At least $1</span></label><label><input type="radio" name="view" value="all"><span>All credits</span></label><label><input type="radio" name="view" value="hundred"><span>At least $100</span></label><label><input type="radio" name="view" value="omit"><span>Without two repeat owners</span></label></fieldset>
-<div class="queue-top"><div class="stamp">All 72 sampled blocks</div>
+<div class="queue-top"><div class="stamp">11–12 Dec 2026 · 72 blocks</div>
 <button type="button" id="copy" hidden>Copy finding and link</button>
 <span role="status" id="copy-result"></span></div>
 <textarea id="manual" aria-label="Finding and link for manual copying" readonly hidden></textarea>
@@ -177,7 +177,7 @@ main{max-width:1180px}
         <div><strong>165 of 335</strong>misses kept</div>
         <div><strong>99.73%</strong>of missed value kept</div>
         <div><strong>$29.33</strong>outside this queue</div></div></div>
-<p id="scope">Totals combine all three samples at unrounded CoinGecko prices. A miss means the owner was absent from the transaction keys. The funds still arrived.</p>
+<p id="scope">Totals use unrounded CoinGecko prices. Each bar compares the filtered credits with all misses in that sample.</p>
 <p class="note" role="status" id="summary">At $1, each sample retains over 99% of the missed value. Raise the cutoff to $100 to see how much more falls outside the queue.</p>
 <noscript>These figures show the $1 cutoff. Enable JavaScript to switch views or inspect the missed credits.</noscript></section>
 <div class="combo"><section class="window"><div class="stamp">First sample · 12 Dec</div>
@@ -392,4 +392,8 @@ for (const input of radios) input.addEventListener('change',()=>{location.hash=i
 window.addEventListener('hashchange',show);
 window.addEventListener('pageshow',show);
 show();
+// Locate a shared result on first load. Keep focus in place on filter changes.
+if (radios.some(r => '#' + r.value === location.hash)) {
+  document.querySelector('.switcher').scrollIntoView({block:'start'});
+}
 </script></body></html>
