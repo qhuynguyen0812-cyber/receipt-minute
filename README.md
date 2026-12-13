@@ -18,6 +18,8 @@ When someone sends a transaction signature as proof of payment, how much of the 
 | 12 Dec 14:32–21:23 | 146 / 667 | 20 / 275 | $3,972.82 of $3,986.44 (99.66%) |
 | 11 Dec 04:35–11:26 | 99 / 489 | 16 / 241 | $4,285.15 of $4,296.09 (99.75%) |
 
+**What would a shorter queue cost?** Select [at least $1](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#dollar), then [at least $100](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html#hundred). The queue shrinks from 48 to 18 credits, but the value left outside rises from $34.27 to $774.81. These figures sum unrounded values across all three samples. The money still arrived. Use **Copy finding and link** to share the selected filter, coverage and source. Nothing is posted automatically.
+
 **Try to disprove it.** Open the comparison and expand the checks below the charts.
 
 - Remove the largest missed credit from each sample before calculating the shares. The remaining shares are 99.50%, 99.54% and 99.14%.

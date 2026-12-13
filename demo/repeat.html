@@ -133,15 +133,52 @@ main{max-width:1180px}
 .switcher fieldset{margin:14px 0}
 .switcher .note{margin:0}
 @media(max-width:940px){.combo{grid-template-columns:100%}.window+.window{border-left:0}.window h2{font-size:23px}}
+.totals:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.totals{font-size:15px;color:#405751;font-variant-numeric:tabular-nums}
+.totals strong{display:block;line-height:1.25}
+.totals div:last-child strong{color:#a53f1e}
+.queue-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:14px 0 9px}
+.queue-top .stamp{margin:0}
+#copy{font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;cursor:pointer;padding:9px 14px;border:1px solid #17494a;background:#fffcf6;color:#17494a;border-radius:5px}
+#copy:hover{background:#eef3e8}
+#copy:focus-visible,#manual:focus-visible{outline:3px solid #d65b28;outline-offset:3px}
+#copy-result{font-size:14px;color:#204b43}
+#manual{display:block;width:100%;font:inherit;min-height:9em;padding:10px;color:#172d30;background:#fff;border:1px solid #48605e}
+#manual[hidden]{display:none}
+#scope{margin:12px 0;font-size:14px;color:#405751}
+@media(max-width:650px){
+.totals:not([hidden]){grid-template-columns:1fr;gap:4px}
+.totals div{display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap}
+.totals strong{min-width:110px}
+.totals{font-size:14px}
+}
 </style></head>
 <body><main><header><b>Receipt Minute</b><a href="study.html">First study and block explorer ↗</a></header>
 <article><div class="intro"><div class="kicker">Follow-up &nbsp; / &nbsp; Solana USDC &nbsp; · &nbsp; 11–12 Dec 2026</div>
 <h1>Which missed credits matter most?</h1>
 <p>Some owners gained USDC without appearing in the transaction account keys. In each 24-block sample, fewer than one in six missed credits accounted for over 99% of the missed value. Explore what a $1 review threshold keeps.</p></div>
 <section class="switcher"><h2>What would a reviewer still see?</h2>
-<p>Each bar starts from all credits missed in its own window. Change the filter to see how much of that count and dollar value remains.</p>
+<p>Choose a review queue. Compare its total coverage with the three samples below. Each bar uses the misses in that sample as its baseline.</p>
 <fieldset><legend>Keep these credits</legend><label><input type="radio" name="view" value="dollar" checked><span>At least $1</span></label><label><input type="radio" name="view" value="all"><span>All credits</span></label><label><input type="radio" name="view" value="hundred"><span>At least $100</span></label><label><input type="radio" name="view" value="omit"><span>Without two repeat owners</span></label></fieldset>
-<p class="note" role="status" id="summary">The $1 filter keeps 13.33%, 13.70%, 16.16% of the missed entries, covering 99.62%, 99.66%, 99.75% of the missed value in sample order.</p>
+<div class="queue-top"><div class="stamp">All 72 sampled blocks</div>
+<button type="button" id="copy" hidden>Copy finding and link</button>
+<span role="status" id="copy-result"></span></div>
+<textarea id="manual" aria-label="Finding and link for manual copying" readonly hidden></textarea>
+<div id="pooled"><div class="totals" data-queue="dollar">
+        <div><strong>48 of 335</strong>misses kept</div>
+        <div><strong>99.68%</strong>of missed value kept</div>
+        <div><strong>$34.27</strong>outside this queue</div></div><div class="totals" data-queue="all" hidden>
+        <div><strong>335 of 335</strong>misses kept</div>
+        <div><strong>100.00%</strong>of missed value kept</div>
+        <div><strong>$0.00</strong>outside this queue</div></div><div class="totals" data-queue="hundred" hidden>
+        <div><strong>18 of 335</strong>misses kept</div>
+        <div><strong>92.85%</strong>of missed value kept</div>
+        <div><strong>$774.81</strong>outside this queue</div></div><div class="totals" data-queue="omit" hidden>
+        <div><strong>165 of 335</strong>misses kept</div>
+        <div><strong>99.73%</strong>of missed value kept</div>
+        <div><strong>$29.33</strong>outside this queue</div></div></div>
+<p id="scope">Totals combine all three samples at unrounded CoinGecko prices. A miss means the owner was absent from the transaction keys. The funds still arrived.</p>
+<p class="note" role="status" id="summary">At $1, each sample retains over 99% of the missed value. Raise the cutoff to $100 to see how much more falls outside the queue.</p>
 <noscript>These figures show the $1 cutoff. Enable JavaScript to switch views or inspect the missed credits.</noscript></section>
 <div class="combo"><section class="window"><div class="stamp">First sample · 12 Dec</div>
     <h2>04:43–11:33 UTC</h2>
@@ -286,7 +323,7 @@ const radios=Array.from(document.querySelectorAll('input[name="view"]'));
 const messages={
  dollar:document.querySelector('#summary').textContent,
  all:'These are all the misses. Both bars are full because nothing is filtered out. The line below shows how often the lookup missed a credit.',
- hundred:'The $100 cutoff uses the recorded market price before rounding. All three samples have missed credits this large.',
+ hundred:'Compared with $1, this cutoff removes 30 more entries worth $740.54 in total. Switch back to $1 to see the trade-off.',
  omit:'Exclude every credit for the two most frequently missed owners from the first window. Apply the same exclusion to every sample. The shares of missed value left are 99.71%, 99.70%, 99.77%, respectively.'
 };
 function make(tag,text) {
@@ -294,10 +331,45 @@ function make(tag,text) {
  el.textContent=text;
  return el;
 }
+const button=document.querySelector('#copy');
+const notice=document.querySelector('#copy-result');
+const manual=document.querySelector('#manual');
+const base='https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html';
+let revision=0;
+function resetCopy(){
+ revision++;
+ notice.textContent='';
+ manual.hidden=true;
+ manual.value='';
+}
+button.addEventListener('click',async()=>{
+ resetCopy();
+ const request=revision;
+ const view=radios.find(r=>r.checked);
+ const [kept,share,outside]=Array.from(document.querySelectorAll('.totals:not([hidden]) strong'),e=>e.textContent);
+ const label=view.labels[0].textContent;
+ const note='Receipt Minute · Solana USDC · 72 sampled blocks, 11–12 Dec 2026. '+
+   label+' — kept '+kept+' credits missed by owner-key lookup ('+share+' of missed value). '+
+   outside+' outside this queue. Funds still arrived. Prices via CoinGecko. '+base+'#'+view.value;
+ try{
+   await navigator.clipboard.writeText(note);
+   if(request===revision) notice.textContent='Finding and link copied.';
+ }catch{
+   if(request!==revision)return;
+   manual.value=note;
+   manual.hidden=false;
+   manual.focus();
+   manual.select();
+   notice.textContent='Copy the selected text manually.';
+ }
+});
+button.hidden=false;
 function show(){
+ resetCopy();
  const choice=radios.find(r=>'#'+r.value===location.hash)||radios[0];
  const view=choice.value;
  choice.checked=true;
+ document.querySelectorAll('[data-queue]').forEach(item=>{item.hidden=item.dataset.queue!==view;});
  document.querySelector('#summary').textContent=messages[view];
  document.querySelectorAll('.window').forEach((panel,i)=>{
    panel.querySelectorAll('[data-view]').forEach(item=>{item.hidden=item.dataset.view!==view;});

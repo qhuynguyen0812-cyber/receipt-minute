@@ -111,6 +111,28 @@ class Repeat(unittest.TestCase):
             values.remove(max(values))
             self.assertEqual(win["residual"], repeat.ratio(sum(v for v in values if v >= 1), sum(values)))
 
+    def test_pooled_queue_reconciles_to_raw_ledger(self):
+        samples = repeat.sample_windows()
+        pair, windows = repeat.compare(*samples)
+        totals = repeat.queue_totals(windows)
+        rows = [(c["owner"], Decimal(c["raw"]) * Decimal(b["reference"]["usd"]) / 10**6)
+                for sample in samples for b in sample["blocks"] for c in b["credits"] if not c["listed"]]
+        for key, stats in totals.items():
+            keep = [v for owner, v in rows if (owner not in pair if key == "omit" else
+                    v >= {"dollar": 1, "hundred": 100, "all": 0}[key])]
+            gross = sum(v for _, v in rows)
+            self.assertEqual(stats, dict(count=len(keep), size=len(rows),
+                             share=f"{100 * sum(keep) / gross:.2f}%", outside=f"${gross - sum(keep):,.2f}"))
+        self.assertIn("30 more entries worth $740.54", repeat.render(*samples))
+        self.assertEqual([t["outside"] for t in totals.values()], ["$34.27", "$0.00", "$774.81", "$29.33"])
+
+    def test_pool_uses_exact_values_before_rounding(self):
+        sample = {"records": [{"value": "0.0049", "views": ["all"]},
+                              {"value": "100", "views": ["all", "hundred", "dollar"]}]}
+        stats = repeat.queue_totals([sample] * 3)
+        self.assertEqual(stats["dollar"]["outside"], "$0.01")
+        self.assertEqual(stats["all"]["share"], "100.00%")
+
     def test_home_page_denominators(self):
         windows = repeat.compare(*repeat.sample_windows())[1]
         home = study.DATA.with_name("index.html").read_text(encoding="utf8")

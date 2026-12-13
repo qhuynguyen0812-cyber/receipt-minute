@@ -160,6 +160,31 @@ def cutoffs(windows):
     Inclusion in the transaction keys is a separate check.</p><ol>{''.join(entries)}</ol></details>"""
 
 
+def queue_totals(windows):
+    """Pool credits, never percentages or rounded dollars, across the sampled blocks."""
+    records = [row for win in windows for row in win["records"]]
+    total = sum((Decimal(row["value"]) for row in records), Decimal(0))
+    result = {}
+    for key in VIEWS:
+        kept = [Decimal(row["value"]) for row in records if key in row["views"]]
+        value = sum(kept, Decimal(0))
+        result[key] = {
+            "count": len(kept), "size": len(records), "share": ratio(value, total),
+            "outside": f"${total - value:,.2f}",
+        }
+    return result
+
+
+def queue_panel(windows):
+    tiles = []
+    for key, stats in queue_totals(windows).items():
+        tiles.append(f"""<div class="totals" data-queue="{key}"{'' if key == 'dollar' else ' hidden'}>
+        <div><strong>{stats['count']} of {stats['size']}</strong>misses kept</div>
+        <div><strong>{stats['share']}</strong>of missed value kept</div>
+        <div><strong>{stats['outside']}</strong>outside this queue</div></div>""")
+    return "".join(tiles)
+
+
 def render(first, second, prior):
     pair, windows = compare(first, second, prior)
     stats = [w["stats"] for w in windows]
@@ -173,13 +198,14 @@ def render(first, second, prior):
     if any(6 * w["dollar"]["count"] >= w["all"]["count"] or
            Decimal(w["dollar"]["value_share"].rstrip("%")) <= 99 for w in stats):
         raise ValueError("The sample no longer supports the headline")
+    middle = [Decimal(e["value"]) for win in windows for e in win["records"]
+              if "dollar" in e["views"] and "hundred" not in e["views"]]
     params = dict(style="\n".join((study.ROOT / f"{n}.css").read_text("utf8") for n in ("report", "study")),
                   boundary=cutoffs(windows), age=f"{prior_age:,}", residual=", ".join(w["residual"] for w in windows),
-                  controls=buttons, cards="".join(card(w, i) for i, w in enumerate(windows)),
+                  controls=buttons, queue=queue_panel(windows), cards="".join(card(w, i) for i, w in enumerate(windows)),
                   pair="".join(f"<code>{x}</code>" for x in pair), repeats=diff("omit"),
-                  shares=", ".join(w["dollar"]["value_share"] for w in stats),
+                  difference=f"${sum(middle):,.2f}", fewer=str(len(middle)),
                   remaining=", ".join(w["omit"]["value_share"] for w in stats),
-                  counts=", ".join(w["dollar"]["count_share"] for w in stats),
                   data=json.dumps([w["records"] for w in windows], separators=(",", ":")).replace("<", r"\u003c"))
     for key, value in params.items():
         template = template.replace("{{" + key + "}}", value)
