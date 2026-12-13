@@ -170,6 +170,8 @@ def case_panel(windows):
 
 
 def finding(windows):
+    from holdout import panel
+
     parts = []
     for win in windows:
         all_credits, dollar = win["stats"]["all"], win["stats"]["dollar"]
@@ -189,7 +191,9 @@ def finding(windows):
     <div class="figures">{''.join(parts)}</div>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
+    <a href="#concentration">Test the $1 rule on 13 Dec →</a>
     {case_panel(windows)}
+    {panel()}
     <details><summary>What counts as a miss?</summary>
     <p>A credit is a net USDC increase for an owner in one successful transaction.
     We flag it when the owner is absent from the transaction keys. The funds still arrived.

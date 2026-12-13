@@ -1,0 +1,31 @@
+{
+  "slots": [
+    480800000,
+    480803000,
+    480806000,
+    480809000,
+    480812000,
+    480815000,
+    480818000,
+    480821000,
+    480824000,
+    480827000,
+    480830000,
+    480833000,
+    480836000,
+    480839000,
+    480842000,
+    480845000,
+    480848000,
+    480851000,
+    480854000,
+    480857000,
+    480860000,
+    480863000,
+    480866000,
+    480869000
+  ],
+  "before": "2026-12-13T04:49:54+00:00",
+  "fallback": "No slot substitution. Stop if a required block is missing.",
+  "question": "On 24 fixed, previously uninspected blocks after the three samples, does a $1 floor still cover >99% of missed USDC value with fewer than 1/6 of exceptions? Report either result. Compare $100 threshold on the same blocks and drop top three owners by total missed value as sensitivity check."
+}

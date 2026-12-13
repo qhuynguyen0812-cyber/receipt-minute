@@ -51,6 +51,24 @@ footer { background: #f5f4ec; font-size: 15px; }
 .finding summary { padding:8px 0; font-weight:600; }
 .finding .byline { color:#465d56; font-size:14px; }
 .byline a { padding:0; }
+#concentration{border-bottom:1px solid #ccd2c8;padding:20px 0 12px;scroll-margin-top:12px}
+#concentration h2{margin:6px 0;font:700 clamp(22px,3vw,28px)/1.17 Georgia,serif}
+#concentration p a{padding:0}
+#concentration fieldset{min-inline-size:0;max-width:46rem;border:none;padding:0;margin:14px 0}
+#concentration legend{padding:0;font-weight:650;margin-bottom:8px;font-size:14px}
+#concentration input{position:absolute;width:1px;height:1px;opacity:0}
+#concentration label{display:inline-block;border:1px solid #376866;color:#124645;background:white;min-width:84px;padding:8px 14px;border-radius:4px;text-align:center;font-weight:600;cursor:pointer}
+#concentration input:checked+label{background:#154a46;color:white}
+#concentration input:focus-visible+label{outline:3px solid #b44925;outline-offset:2px}
+#min-1:checked~.floor-100,#min-100:checked~.floor-1{display:none}
+.measure{margin-top:15px;font-size:15px;font-variant-numeric:tabular-nums}
+.measure>div:first-child{display:flex;gap:3px 5px;flex-wrap:wrap;align-items:baseline}
+.measure strong{margin-left:auto;color:#17494a}
+.measure small{font-size:14px;color:#405852}
+.measure .line{height:10px;margin:6px 0 3px;background:#f0d3c2;clear:both}
+.measure i{display:block;background:#16605b;height:100%}
+.reading{border-left:3px solid #ad4724;background:#f5eee1;padding:10px 12px}
+@media(max-width:405px){.measure{font-size:14px}.measure small{font-size:13px}.measure strong{font-size:16px}}
 .case { margin-top:14px; border-block:1px solid #ccd2c8; padding:10px 0; scroll-margin-top:12px; }
 .case h2 { margin:0; font-size:18px; }
 .case .steps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0; }
@@ -83,6 +101,7 @@ footer { background: #f5f4ec; font-size: 15px; }
         <span>11 Dec · 04:35 UTC</span></div></div>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
+    <a href="#concentration">Test the $1 rule on 13 Dec →</a>
     <div class="case" id="case">
     <h2>What would a $100 cutoff hide?</h2>
     <p>Raising the review threshold from $1 to $100 skips a <strong>$98.03</strong> credit, the largest of those removed.
@@ -102,6 +121,43 @@ footer { background: #f5f4ec; font-size: 15px; }
     <a href="case.json">Transaction excerpt</a>
     <a href="https://api.coingecko.com/api/v3/coins/usd-coin/market_chart/range?vs_currency=usd&amp;from=1797081446&amp;to=1797110635">CoinGecko source ↗</a>
     <a href="repeat.html#hundred">Apply $100 cutoff →</a></details></div>
+    <div id="concentration">
+    <div class="eyebrow">New sample · 13 Dec 2026 · 00:04–04:11 UTC</div>
+    <h2>Do a few owners skew the result?</h2>
+    <p>In 24 more blocks, an owner-key search missed 88 of 405 USDC increases.
+    One missed credit was worth <a href="https://explorer.solana.com/tx/7ij2Xmb5rnh9a35mcu5wgEqCjbZijQddm5QLbXHov5R9GE3xRHr5cBueQdW7ATTtoiPtyxKDS3J9Gju1PQ6zGkH">$7,457.94 ↗</a>.
+    Compare the share of missed value kept for review with and without the largest owners.</p>
+    <fieldset><legend>Minimum value per credit</legend>
+    <input type="radio" name="minimum" id="min-1" checked><label for="min-1">$1</label>
+    <input type="radio" name="minimum" id="min-100"><label for="min-100">$100</label>
+    <div class="floor-1"><div class="measure"><div><span><b>All owners</b> · 7 of 88 credits</span>
+            <strong>99.89%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:99.88797%"></i></div>
+            <small>$8,098.32 of $8,107.40 in review · $9.08 outside</small></div><div class="measure"><div><span><b>Remove top 1</b> · 6 of 87 credits</span>
+            <strong>98.60%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:98.60155%"></i></div>
+            <small>$640.37 of $649.46 in review · $9.08 outside</small></div><div class="measure"><div><span><b>Remove top 3</b> · 4 of 85 credits</span>
+            <strong>88.05%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:88.05455%"></i></div>
+            <small>$66.95 of $76.03 in review · $9.08 outside</small></div><p class="reading">At $1, removing the top three owners takes coverage from 99.89% to 88.05%. The same $9.08 stays outside review.</p></div><div class="floor-100"><div class="measure"><div><span><b>All owners</b> · 3 of 88 credits</span>
+            <strong>99.06%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:99.06219%"></i></div>
+            <small>$8,031.37 of $8,107.40 in review · $76.03 outside</small></div><div class="measure"><div><span><b>Remove top 1</b> · 2 of 87 credits</span>
+            <strong>88.29%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:88.29300%"></i></div>
+            <small>$573.42 of $649.46 in review · $76.03 outside</small></div><div class="measure"><div><span><b>Remove top 3</b> · 0 of 85 credits</span>
+            <strong>0.00%</strong></div>
+            <div class="line" aria-hidden="true"><i style="width:0.00000%"></i></div>
+            <small>$0.00 of $76.03 in review · $76.03 outside</small></div><p class="reading">At $100, three credits account for 99.06% of missed value. Remove their owners and all $76.03 left in the sample falls below the cutoff.</p></div></fieldset>
+    <p>Report both the percentage and the dollars left out. Keep the full ledger for reconciliation.</p>
+    <details><summary>Check the sample and calculation</summary>
+    <p>We fixed the 24 slots before reading the blocks. The $1 rule had to capture over 99% of missed value
+    with fewer than one in six misses. It did in this sample. The original 72 blocks are separate.</p>
+    <p>Rank owners by total missed USD in these 24 blocks. Remove every missed credit belonging to the largest
+    one or three, then apply the selected minimum to what remains. Prices use the last available
+    <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observation at or before each block.
+    We round only for display. The largest missed credit appears in slot 480,848,000.</p>
+    <a href="holdout-plan.json">Sampling plan</a><a href="holdout.json">24 blocks and prices</a></details></div>
     <details><summary>What counts as a miss?</summary>
     <p>A credit is a net USDC increase for an owner in one successful transaction.
     We flag it when the owner is absent from the transaction keys. The funds still arrived.

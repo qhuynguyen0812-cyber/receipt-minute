@@ -4,6 +4,22 @@ When someone sends a transaction signature as proof of payment, how much of the 
 
 [See the 72-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open four individual reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#receipts) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
+## Does the $1 rule hold on another day?
+
+[Change the cutoff and remove the largest owners](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#concentration) · [Sampling plan](demo/holdout-plan.json) · [Data](demo/holdout.json)
+
+On 13 Dec we fixed 24 more slots before inspecting their contents. Would fewer than one sixth of the missed credits still cover over 99% of missed value at a $1 minimum? Across 6,832 transactions we found 405 owner increases. Of the 88 absent from an owner-key lookup, **7 covered 99.89%** of the missed value. Just one of those seven was worth $7,457.94.
+
+| Owners removed by total missed value | Credits at $1 or more | Share kept | Value outside review |
+| --- | ---: | ---: | ---: |
+| None | 7 of 88 | 99.89% | $9.08 |
+| Largest | 6 of 87 | 98.60% | $9.08 |
+| Largest three | 4 of 85 | 88.05% | $9.08 |
+
+The same $9.08 matters more in a smaller pool. Report the dollars outside review along with the percentage. At $100, removing the three largest owners leaves all $76.03 of the remaining value outside review. These fixed intervals describe this sample only. The original 72 blocks below stay separate.
+
+Run `python holdout.py` offline to reproduce both cutoffs. Use `python holdout.py --verify-blocks` to compare all 24 blocks with finalized Solana data, or `--verify-chain` to also compare CoinGecko's observations. Later market data may differ in granularity. A second public RPC (PublicNode) matched all 24 recorded block summaries when checked on 13 Dec.
+
 ## Does the finding repeat?
 
 [Compare the three samples](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/repeat.html) · [First sample](demo/sample.json) · [Later sample](demo/second.json) · [Prior day](demo/prior.json)

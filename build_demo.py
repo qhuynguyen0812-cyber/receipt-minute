@@ -93,6 +93,24 @@ def page(receipt, nav="", json_path=None):
 .finding summary { padding:8px 0; font-weight:600; }
 .finding .byline { color:#465d56; font-size:14px; }
 .byline a { padding:0; }
+#concentration{border-bottom:1px solid #ccd2c8;padding:20px 0 12px;scroll-margin-top:12px}
+#concentration h2{margin:6px 0;font:700 clamp(22px,3vw,28px)/1.17 Georgia,serif}
+#concentration p a{padding:0}
+#concentration fieldset{min-inline-size:0;max-width:46rem;border:none;padding:0;margin:14px 0}
+#concentration legend{padding:0;font-weight:650;margin-bottom:8px;font-size:14px}
+#concentration input{position:absolute;width:1px;height:1px;opacity:0}
+#concentration label{display:inline-block;border:1px solid #376866;color:#124645;background:white;min-width:84px;padding:8px 14px;border-radius:4px;text-align:center;font-weight:600;cursor:pointer}
+#concentration input:checked+label{background:#154a46;color:white}
+#concentration input:focus-visible+label{outline:3px solid #b44925;outline-offset:2px}
+#min-1:checked~.floor-100,#min-100:checked~.floor-1{display:none}
+.measure{margin-top:15px;font-size:15px;font-variant-numeric:tabular-nums}
+.measure>div:first-child{display:flex;gap:3px 5px;flex-wrap:wrap;align-items:baseline}
+.measure strong{margin-left:auto;color:#17494a}
+.measure small{font-size:14px;color:#405852}
+.measure .line{height:10px;margin:6px 0 3px;background:#f0d3c2;clear:both}
+.measure i{display:block;background:#16605b;height:100%}
+.reading{border-left:3px solid #ad4724;background:#f5eee1;padding:10px 12px}
+@media(max-width:405px){.measure{font-size:14px}.measure small{font-size:13px}.measure strong{font-size:16px}}
 .case { margin-top:14px; border-block:1px solid #ccd2c8; padding:10px 0; scroll-margin-top:12px; }
 .case h2 { margin:0; font-size:18px; }
 .case .steps { display:flex; flex-wrap:wrap; gap:10px 24px; margin:12px 0; }
