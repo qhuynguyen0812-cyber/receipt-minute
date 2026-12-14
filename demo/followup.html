@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does $10.00 clear $10? · Receipt Minute</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#193634;background:#f4f2eb;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 32px,980px);margin:20px auto 50px}
+header,nav,.top,.evidence{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid;margin-bottom:24px;padding-bottom:12px}
+header b{font:700 28px Georgia,serif;letter-spacing:-.04em}
+a{color:#065e63;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a84622;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(32px,5vw,50px)/1.09 Georgia,serif;letter-spacing:-.04em;margin:4px 0 10px}
+h2{font:700 24px Georgia,serif}
+.lede{max-width:80ch}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#814026}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:20px 0 12px}
+label,summary{font-size:14px;font-weight:650}
+select{font:400 16px "Segoe UI",system-ui,sans-serif;width:100%;display:block;margin-top:6px;padding:10px 6px;border:1px solid #809791;border-radius:5px;background:#fffcf6;color:#1c3838}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;background:#153f3d;color:#fff9ef;padding:18px 0}
+.stats div{padding:0 22px;display:grid;align-content:space-between}
+.stats div+div{border-left:1px solid #638481}
+.stats div:last-child{color:#ffce9d}
+.stats b{font:700 clamp(34px,5vw,48px)/1.16 Georgia,serif}
+.stats span{font-size:15px}
+#scope{background:#e0e9df;padding:12px 20px}
+nav{margin:12px 0 22px}
+small,nav,footer,.evidence,.meta{font-size:14px}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+article,details{background:#fffcf6;border:1px solid #bbc8bb;padding:17px}
+article{min-width:0;border-top:3px solid #b35127}
+article .top{font-size:14px;color:#754122;font-weight:650}
+article b{display:block;margin:4px 0;font-size:clamp(18px,2.4vw,24px);overflow-wrap:anywhere}
+article .meta{margin-top:9px;overflow-wrap:anywhere}
+.evidence{margin-top:12px;padding-top:10px;border-top:1px solid #d9ddd4}
+.owner{overflow-wrap:anywhere}
+summary{cursor:pointer;color:#075e63}
+details p{margin-top:10px;max-width:84ch}
+footer{margin-top:16px}
+#end{grid-column:1/-1;padding:16px;background:#fffcf6}
+@media(max-width:690px){
+main{width:calc(100% - 24px);margin-top:12px}
+.filters{grid-template-columns:1fr 1fr;gap:9px}
+.filters label:first-child{grid-column:1/-1}
+#cases{grid-template-columns:1fr}
+.stats div{padding:0 8px}
+.stats span{font-size:13px}
+.stats b{font-size:32px}
+#scope{padding:10px 12px}
+article,details{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt Minute</b><a href="index.html">← Original study</a></header>
+<p class="kicker">120 more Solana blocks · 13–14 Dec 2026 UTC</p>
+<h1>Does $10.00 clear $10?</h1>
+<p class="lede">Two owners each received 10 USDC. Both receipts displayed $10.00, yet each was worth slightly less at the last recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price. See how many decisions change when you round first.</p>
+<noscript>Of 683 credits missed by an owner search, 101 cleared $10 after rounding and 99 cleared it at full precision. <a href="replication.json">Inspect the data</a>. Enable JavaScript to compare filters.</noscript>
+<section hidden id="app" aria-label="Review credits">
+<div class="filters">
+<label>Credits to check
+<select id="group">
+<option value="missed">Missed by owner search</option>
+<option value="other">Missed, excluding original owner</option>
+<option value="all">All USDC credits</option>
+</select></label>
+<label>Minimum USD
+<select id="floor"><option value="1">$1</option><option value="10" selected>$10</option><option value="100">$100</option></select></label>
+<label>Max. price age
+<select id="minutes"><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5" selected>5 minutes</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="stats">
+<div><span>Pass after rounding</span><b id="rounded"></b></div>
+<div><span>Pass at full precision</span><b id="exact"></b></div>
+<div><span>Changed decisions</span><b id="diff"></b></div>
+</div>
+<p id="scope"></p>
+</div>
+<nav><a id="toggle" href="#other-10-5">Exclude the original owner</a><a id="share" href="#missed-10-5">Link to this view</a><a href="#missed-10-5">Reset</a></nav>
+<h2>Which credits changed?</h2>
+<div id="cases"></div>
+</section>
+<details><summary>Method, limitations and data</summary>
+<p>We sampled every 1,000th slot from 481,140,000 to 481,259,000. Across 29,191 successful transactions we found 2,608 positive USDC changes, one per owner per transaction. Of these, 683 had no owner address in the transaction keys. The credits still reached the token accounts.</p>
+<p>The original 96 blocks had two rounding differences at $10 among missed credits, both for one owner. Excluding that owner in this later sample tests whether the effect extends to someone else.</p>
+<p>We multiply the net token change by the latest recorded USD price at or before the block. Prices older than the selected limit defer the credit. The comparison uses exact fractions and rounds half up to cents for the display rule only. The five-minute test was the primary check. Three and four minutes are sensitivity checks.</p>
+<p>For a USD rule, compare first and round for display. For a USDC rule, compare token units directly. Transfers can be internal. This sample cannot establish income or a network-wide error rate.</p>
+<p><a href="replication-plan.json">Slot plan</a> · <a href="replication.json">Raw credits and quotes</a> · <a href="cutoffs.html#missed-10-75">Earlier 96 blocks</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute">Reproduce offline</a></p>
+</details>
+<footer>Price data provided by <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> · Finalized Solana mainnet blocks · Saved observations</footer>
+</main>
+<template id="receipt">
+<article>
+<div class="top"><span class="location"></span><span class="age"></span></div>
+<p class="meta math"></p>
+<b class="product"></b>
+<p class="verdict"></p>
+<p class="meta role"></p>
+<p class="meta owner"></p>
+<div class="evidence"><span class="listed"></span><a>View transaction ↗</a></div>
+</article>
+</template>
+<script>
+"use strict";
+const data={"views":{"missed-1-3":{"eligible":418,"deferred":265,"exact":88,"rounded":88,"distinct_owners_affected":0,"ids":[]},"missed-1-4":{"eligible":533,"deferred":150,"exact":102,"rounded":103,"distinct_owners_affected":1,"ids":[0]},"missed-1-5":{"eligible":683,"deferred":0,"exact":129,"rounded":131,"distinct_owners_affected":2,"ids":[0,1]},"missed-10-3":{"eligible":418,"deferred":265,"exact":68,"rounded":68,"distinct_owners_affected":0,"ids":[]},"missed-10-4":{"eligible":533,"deferred":150,"exact":78,"rounded":79,"distinct_owners_affected":1,"ids":[2]},"missed-10-5":{"eligible":683,"deferred":0,"exact":99,"rounded":101,"distinct_owners_affected":2,"ids":[3,2]},"missed-100-3":{"eligible":418,"deferred":265,"exact":33,"rounded":33,"distinct_owners_affected":0,"ids":[]},"missed-100-4":{"eligible":533,"deferred":150,"exact":39,"rounded":39,"distinct_owners_affected":0,"ids":[]},"missed-100-5":{"eligible":683,"deferred":0,"exact":50,"rounded":50,"distinct_owners_affected":0,"ids":[]},"other-1-3":{"eligible":416,"deferred":263,"exact":86,"rounded":86,"distinct_owners_affected":0,"ids":[]},"other-1-4":{"eligible":529,"deferred":150,"exact":98,"rounded":99,"distinct_owners_affected":1,"ids":[0]},"other-1-5":{"eligible":679,"deferred":0,"exact":125,"rounded":127,"distinct_owners_affected":2,"ids":[0,1]},"other-10-3":{"eligible":416,"deferred":263,"exact":66,"rounded":66,"distinct_owners_affected":0,"ids":[]},"other-10-4":{"eligible":529,"deferred":150,"exact":75,"rounded":75,"distinct_owners_affected":0,"ids":[]},"other-10-5":{"eligible":679,"deferred":0,"exact":96,"rounded":97,"distinct_owners_affected":1,"ids":[3]},"other-100-3":{"eligible":416,"deferred":263,"exact":33,"rounded":33,"distinct_owners_affected":0,"ids":[]},"other-100-4":{"eligible":529,"deferred":150,"exact":39,"rounded":39,"distinct_owners_affected":0,"ids":[]},"other-100-5":{"eligible":679,"deferred":0,"exact":50,"rounded":50,"distinct_owners_affected":0,"ids":[]},"all-1-3":{"eligible":1615,"deferred":993,"exact":778,"rounded":782,"distinct_owners_affected":4,"ids":[4,5,6,7]},"all-1-4":{"eligible":2051,"deferred":557,"exact":959,"rounded":967,"distinct_owners_affected":6,"ids":[4,8,0,5,6,7,9,10]},"all-1-5":{"eligible":2608,"deferred":0,"exact":1240,"rounded":1252,"distinct_owners_affected":9,"ids":[4,8,11,0,12,5,6,1,13,7,9,10]},"all-10-3":{"eligible":1615,"deferred":993,"exact":466,"rounded":469,"distinct_owners_affected":3,"ids":[14,15,16]},"all-10-4":{"eligible":2051,"deferred":557,"exact":575,"rounded":580,"distinct_owners_affected":5,"ids":[14,17,15,2,16]},"all-10-5":{"eligible":2608,"deferred":0,"exact":772,"rounded":780,"distinct_owners_affected":6,"ids":[14,17,18,15,19,3,2,16]},"all-100-3":{"eligible":1615,"deferred":993,"exact":165,"rounded":165,"distinct_owners_affected":0,"ids":[]},"all-100-4":{"eligible":2051,"deferred":557,"exact":200,"rounded":200,"distinct_owners_affected":0,"ids":[]},"all-100-5":{"eligible":2608,"deferred":0,"exact":261,"rounded":261,"distinct_owners_affected":0,"ids":[]}},"cases":[{"id":0,"slot":481160000,"sig":"2t73ADYjwKwEa9q1JsG1bC1oS42x7yXuUGJ9rsCsb54qDHv45GR2dR6MkNfnf3n6hqv8p5SSntFzuBBT41eF9dn8","owner":"98V89W2uGZAUqZFsyZdZHBDuDHBxhim7uE5UPezHFPoZ","price":"0.9996781798936758","usd":"0.9996781798936758","age":202000,"listed":false,"original":false,"tokens":"1"},{"id":1,"slot":481226000,"sig":"2iszEznQoMuh36tUFGdJ7JhgQJpxdg2nibEAPnip3Yin4qPLgvZ9rd9oLVw9mf47sTQHjrWeHwrUCtDXcF4exq3J","owner":"HgQgM4ujsYQGNQoaYyoNZNnU5PZEFsK4xMrdapCrJ7xs","price":"0.9996827230205678","usd":"0.9996827230205678","age":258000,"listed":false,"original":false,"tokens":"1"},{"id":2,"slot":481209000,"sig":"3mdUx8e8FiNNMBiQeqt7rUSXTr4Y7fiNjwtJtPBbX6vcghjStfoF3rbLwQ89nBdXhdAXfjdkF3p2mGEvzBhjxqEV","owner":"62Q9eeDY3eM8A5CnprBGYMPShdBjAzdpBdr71QHsS8dS","price":"0.9996957996727317","usd":"9.996957996727317","age":212000,"listed":false,"original":true,"tokens":"10"},{"id":3,"slot":481198000,"sig":"2HqddRuQif3PKpnXnxAE9ixQ21xdaHZZN525iWuNzAgA2Jn61gMZpLmoo1oqu1STUfLpAoP15bufK5zdW8xHedGf","owner":"oMcssxWxgooErb8bsRA4QN34VHhvfeEbdDjrwF6WH45","price":"0.9997096276368869","usd":"9.997096276368869","age":250000,"listed":false,"original":false,"tokens":"10"},{"id":4,"slot":481141000,"sig":"2EQTMsWfbN1Pp89t2nsdMhDWuXnj3JYhzs9pNmj96ju4RFP8qd8cPWEhQWej8PnYxmuiAQguYa7GwuAD6sfc7Zja","owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","price":"0.9996632231479047","usd":"0.9956645702553130812","age":23000,"listed":true,"original":false,"tokens":"0.996"},{"id":5,"slot":481207000,"sig":"37FzayE1NnoynGJb5FYGyVfbjwBVBU4JA3zraui76pCcdLvmQVv7hbV8osDGLP3E9zKMSiX2DexbbgDUGTqdGRYD","owner":"GfV7hutFMADeRtFnANcmcNkdLvtUPix3Zb8AqV2upJkm","price":"0.9997341261174094","usd":"0.9997341261174094","age":83000,"listed":true,"original":false,"tokens":"1"},{"id":6,"slot":481207000,"sig":"4HWELyBj8Kiwfr16kJAbSikrDd73ZGT4CjvTrUCsXqs7VUxBB3VqaKfKtKkkPQnWSZLa8LgANiPcLpDHxGatyqLp","owner":"FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt","price":"0.9997341261174094","usd":"0.9957351896129397624","age":83000,"listed":true,"original":false,"tokens":"0.996"},{"id":7,"slot":481241000,"sig":"5CUSmVAAw3Uk7tsYaWL3dvsCgK7SB6xGHuEvmSuDk3KKEjUB2Ltxp9KPiS8ea6BxwU8jShAT8vNGQUYFGR7rmRLr","owner":"GXueH9K1MzRncoTYbpLiXXC3WrKkmHUFxV5JEu8oADbw","price":"0.9996935031570161","usd":"0.9996935031570161","age":180000,"listed":true,"original":false,"tokens":"1"},{"id":8,"slot":481149000,"sig":"4GuQAzbGqwQsQneSKwyT6hLJEX9H7VqWVraeSs7BpeLRxUeZZSeAR6xq6qi7qfQ71dRnJ8tpvGSz56uqRY9aMbB7","owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","price":"0.9996816224938944","usd":"0.9951830551926718752","age":236000,"listed":true,"original":false,"tokens":"0.9955"},{"id":9,"slot":481258000,"sig":"gWxReoGqqxxv3yDJZ6sgxXYMZnv9MSwvuM5LW7c2JujxK4jkcC5qa5igUBwvH9HGWPRAAiuViEU7Dhc62foamnS","owner":"EPUHjseXG3izk3MVUJ1PcyWT9xeBhtAnq8gUpq3j8Uni","price":"0.99969917028189","usd":"0.99570037360076244","age":235000,"listed":true,"original":false,"tokens":"0.996"},{"id":10,"slot":481258000,"sig":"5KELERqeq3vktNumiRsQXND5jqmGpCV643hEAhgHPHjsV7pZu28iafhv8n6qrtN5Z98n5wGjxfaSwQRUNC6Ct4M5","owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","price":"0.99969917028189","usd":"0.99570037360076244","age":235000,"listed":true,"original":false,"tokens":"0.996"},{"id":11,"slot":481156000,"sig":"53PeGYAxhrJ4ZxZsUmJ8Bi8TnLrCyLcMhPaR4Sxchojk6XD9fS5pKeQF696ThCkduZ8YfW9nCPnLcSK431piJjGV","owner":"3ESUFCnRNgZ7Mn2mPPUMmXYaKU8jpnV9VtA17M7t2mHQ","price":"0.9996598401738946","usd":"0.9950823977657383366266","age":243000,"listed":true,"original":false,"tokens":"0.995421"},{"id":12,"slot":481173000,"sig":"ohPht4RmDfjJJ5gAkrxa9bNSNYyhhJinnCuCxCNkXw5XkCGNkr57ZTkNT9anp33pfJsnZxrWQ1BrTREXneL5mfC","owner":"8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo","price":"0.9996490784441969","usd":"0.99515065759119801395","age":287000,"listed":true,"original":false,"tokens":"0.9955"},{"id":13,"slot":481233000,"sig":"PtVr7Lg9HtoMmGpKXMat9BR23hdYacEYopaxixb9N8b1za2Z7FQ5S9ckrP1iir2xbr8d96SUNuC7gvqL3Fx1dHn","owner":"55BrDTCLWayM16GwrMEQU57o4PTm6ceF9wavSdNZcEiy","price":"0.9996629553731569","usd":"0.99516447207397769395","age":263000,"listed":true,"original":false,"tokens":"0.9955"},{"id":14,"slot":481171000,"sig":"3ecYxaU29h5yrDNdq6cDrUaKb5XBMr3bSxt1JoHGfhz1zbJk5gJ6RuA8QyqwfJnk2ptQd8bSMfn3ERwoBGa34j1m","owner":"EFFyyBKPnUoqNGYXxn4ynwXzRx3cLPPz6GuKgp7VzKbC","price":"0.9996798633104286","usd":"9.996798633104286","age":158000,"listed":true,"original":false,"tokens":"10"},{"id":15,"slot":481189000,"sig":"2N1iUwAJAKsxpuBz3ZTJN155FEAXWAam42UZ6weBW9MhjV73ypayBNLijrMsQWXJ6eDEZMX7s5mbEasA671vAfqW","owner":"8MWh3xt4SLPtFh8t7wCkYTs1ey6HEQRDSAFCv2AQRGPT","price":"0.9996899074068388","usd":"9.996899074068388","age":123000,"listed":true,"original":false,"tokens":"10"},{"id":16,"slot":481246000,"sig":"5rsXer378KzhWXK182KsMgGdLqGCoUeTd6pGhGMTmfNUbSR9gdyHrY9xr1pHfX3S1CPCvSsvD8MM7qYV7mS1SJU3","owner":"7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ","price":"0.9996774881657785","usd":"9.996774881657785","age":58000,"listed":true,"original":false,"tokens":"10"},{"id":17,"slot":481174000,"sig":"2qjRFvQGwrgJJQvnjVgzs7n9BUJnn3YcU9NSrowXeVKd7JY4VwEWLnAqhzyQgjeiKu4VvnCzYS3coox7yhQTi7N9","owner":"5Zs2Gi9kKvMzzRxmXc5TPEhGBhon2TdMMRAqRx26B4aC","price":"0.9997013277327109","usd":"9.997013277327109","age":201000,"listed":true,"original":false,"tokens":"10"},{"id":18,"slot":481187000,"sig":"2P532Q3ErX5rbK51qRzpx68n9CNVB7Du4TrTkxsfb83BcuSE9aFsKekwWWzY9REGDNTky54Qt9pPTWXh6PMg9e8G","owner":"EFFyyBKPnUoqNGYXxn4ynwXzRx3cLPPz6GuKgp7VzKbC","price":"0.9996745230826597","usd":"9.996745230826597","age":293000,"listed":true,"original":false,"tokens":"10"},{"id":19,"slot":481191000,"sig":"4tywDcynTLxfbkDV2Ue4eC3Tfym399aTBXF49w9WYFKbbbucaTJ33JbiGbNdPuv3Dok7LuYKrqjMz5M7ZQpQpkvG","owner":"7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ","price":"0.9996942177300997","usd":"9.996942177300997","age":249000,"listed":true,"original":false,"tokens":"10"}]};
+const el=id=>document.getElementById(id);
+const fields=["group","floor","minutes"].map(el);
+const fmt=n=>n.toLocaleString("en-US");
+function update(){
+  const requested=location.hash.slice(1);
+  const key=Object.prototype.hasOwnProperty.call(data.views,requested)?requested:"missed-10-5";
+  const parts=key.split("-");
+  fields.forEach((field,index)=>{field.value=parts[index]});
+  const v=data.views[key], floor="$"+parts[1];
+  el("share").href="#"+key;
+  const other=parts[0]==="other";
+  el("toggle").textContent=other?"Include the original owner":"View misses without the original owner";
+  el("toggle").href=(other?"#missed-":"#other-")+parts.slice(1).join("-");
+  el("rounded").textContent=fmt(v.rounded);
+  el("exact").textContent=fmt(v.exact);
+  el("diff").textContent=fmt(v.ids.length);
+  el("scope").textContent=fmt(v.eligible)+" of "+fmt(v.eligible+v.deferred)+" credits checked. "+fmt(v.deferred)+" deferred for older prices. "+v.distinct_owners_affected+(v.distinct_owners_affected===1?" owner affected.":" owners affected.");
+  const target=el("cases");
+  target.replaceChildren();
+  if(!v.ids.length){
+    const p=document.createElement("p");
+    p.id="end";
+    p.textContent="Both rules agree for the credits checked."+(v.deferred?" Deferred credits have no decision.":"");
+    target.append(p);
+  }
+  for(const id of v.ids){
+    const c=data.cases[id], card=el("receipt").content.cloneNode(true);
+    const put=(selector,value)=>{card.querySelector(selector).textContent=value};
+    put(".location","Slot "+fmt(c.slot));
+    put(".age","Price age "+Math.floor(c.age/60000)+"m "+(c.age/1000%60)+"s");
+    put(".math",c.tokens+" USDC × $"+c.price);
+    put(".product","$"+c.usd);
+    put(".verdict","Displays as "+floor+".00 but falls below "+floor+".");
+    put(".role",c.original?"Same owner as the original pair":"Different owner from the original pair");
+    put(".owner",c.owner);
+    put(".listed",c.listed?"Owner in keys":"Owner absent from keys");
+    card.querySelector("a").href="https://explorer.solana.com/tx/"+c.sig;
+    target.append(card);
+  }
+  el("app").hidden=false;
+}
+fields.forEach(field=>field.addEventListener("change",()=>{
+  location.hash=fields.map(control=>control.value).join("-");
+}));
+window.addEventListener("hashchange",update);
+update();
+</script>
+</body></html>

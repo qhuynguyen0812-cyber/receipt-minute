@@ -2,7 +2,7 @@
 
 A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks what reached a Solana owner, finds the latest CoinGecko price at or before the block and compares the unrounded value with the minimum.
 
-[Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
 ## Does rounding still change the decision with fresh prices?
 
@@ -27,6 +27,10 @@ A search limited to transaction account keys would miss 683 of 2,608 positive US
 [Slot plan](demo/replication-plan.json) · [Block summaries and prices](demo/replication.json) · [CoinGecko market data](https://www.coingecko.com/en/api)
 
 We fixed the slots locally before retrieving the blocks. We took every 1,000th slot between 481,140,000 and 481,259,000, from 13 Dec 20:21:47 to 14 Dec 03:27:31 UTC, 2026. All 120 were available. Of 43,560 transactions, 29,191 succeeded. Quotes were 1 to 297 seconds old, so the age rule deferred no credits. At a $1 minimum, rounding first kept 131 of the 683 missed credits versus 129 at full precision. At $100 both methods kept 50.
+
+[Check what happens with fresher prices](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html#missed-10-4). At four minutes, one difference remains and 150 of 683 credits are deferred. At three minutes there are no differences among the 418 checked, with 265 deferred. A stricter time limit changes which credits you can review. The two shorter limits are exploratory.
+
+Open `demo/followup.html` offline or share the link for a specific view. Run `python followup.py` to regenerate the 27 comparisons after installing the dependencies.
 
 Install the dependencies with `python -m pip install -r requirements.txt`, then run `python replication.py` offline. It uses exact fractions for half-up rounding. Run `python -m unittest test_replication` for an independent decimal calculation. To check the ledger, `python replication.py --verify-blocks` retrieves all 120 finalized blocks. It uses saved prices because CoinGecko’s one-day chart rolls forward. The JSON gives the request URL, capture time and the observation used for every block.
 
@@ -131,6 +135,7 @@ python study.py --window all
 python build_study.py
 python repeat.py
 python build_demo.py
+python followup.py
 python -m unittest discover -v
 ```
 

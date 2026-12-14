@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does $10.00 clear $10? · Receipt Minute</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#193634;background:#f4f2eb;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 32px,980px);margin:20px auto 50px}
+header,nav,.top,.evidence{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid;margin-bottom:24px;padding-bottom:12px}
+header b{font:700 28px Georgia,serif;letter-spacing:-.04em}
+a{color:#065e63;text-underline-offset:3px}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a84622;outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(32px,5vw,50px)/1.09 Georgia,serif;letter-spacing:-.04em;margin:4px 0 10px}
+h2{font:700 24px Georgia,serif}
+.lede{max-width:80ch}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#814026}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:20px 0 12px}
+label,summary{font-size:14px;font-weight:650}
+select{font:400 16px "Segoe UI",system-ui,sans-serif;width:100%;display:block;margin-top:6px;padding:10px 6px;border:1px solid #809791;border-radius:5px;background:#fffcf6;color:#1c3838}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;background:#153f3d;color:#fff9ef;padding:18px 0}
+.stats div{padding:0 22px;display:grid;align-content:space-between}
+.stats div+div{border-left:1px solid #638481}
+.stats div:last-child{color:#ffce9d}
+.stats b{font:700 clamp(34px,5vw,48px)/1.16 Georgia,serif}
+.stats span{font-size:15px}
+#scope{background:#e0e9df;padding:12px 20px}
+nav{margin:12px 0 22px}
+small,nav,footer,.evidence,.meta{font-size:14px}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+article,details{background:#fffcf6;border:1px solid #bbc8bb;padding:17px}
+article{min-width:0;border-top:3px solid #b35127}
+article .top{font-size:14px;color:#754122;font-weight:650}
+article b{display:block;margin:4px 0;font-size:clamp(18px,2.4vw,24px);overflow-wrap:anywhere}
+article .meta{margin-top:9px;overflow-wrap:anywhere}
+.evidence{margin-top:12px;padding-top:10px;border-top:1px solid #d9ddd4}
+.owner{overflow-wrap:anywhere}
+summary{cursor:pointer;color:#075e63}
+details p{margin-top:10px;max-width:84ch}
+footer{margin-top:16px}
+#end{grid-column:1/-1;padding:16px;background:#fffcf6}
+@media(max-width:690px){
+main{width:calc(100% - 24px);margin-top:12px}
+.filters{grid-template-columns:1fr 1fr;gap:9px}
+.filters label:first-child{grid-column:1/-1}
+#cases{grid-template-columns:1fr}
+.stats div{padding:0 8px}
+.stats span{font-size:13px}
+.stats b{font-size:32px}
+#scope{padding:10px 12px}
+article,details{padding:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Receipt Minute</b><a href="index.html">← Original study</a></header>
+<p class="kicker">120 more Solana blocks · 13–14 Dec 2026 UTC</p>
+<h1>Does $10.00 clear $10?</h1>
+<p class="lede">Two owners each received 10 USDC. Both receipts displayed $10.00, yet each was worth slightly less at the last recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price. See how many decisions change when you round first.</p>
+<noscript>Of 683 credits missed by an owner search, 101 cleared $10 after rounding and 99 cleared it at full precision. <a href="replication.json">Inspect the data</a>. Enable JavaScript to compare filters.</noscript>
+<section hidden id="app" aria-label="Review credits">
+<div class="filters">
+<label>Credits to check
+<select id="group">
+<option value="missed">Missed by owner search</option>
+<option value="other">Missed, excluding original owner</option>
+<option value="all">All USDC credits</option>
+</select></label>
+<label>Minimum USD
+<select id="floor"><option value="1">$1</option><option value="10" selected>$10</option><option value="100">$100</option></select></label>
+<label>Max. price age
+<select id="minutes"><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5" selected>5 minutes</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="stats">
+<div><span>Pass after rounding</span><b id="rounded"></b></div>
+<div><span>Pass at full precision</span><b id="exact"></b></div>
+<div><span>Changed decisions</span><b id="diff"></b></div>
+</div>
+<p id="scope"></p>
+</div>
+<nav><a id="toggle" href="#other-10-5">Exclude the original owner</a><a id="share" href="#missed-10-5">Link to this view</a><a href="#missed-10-5">Reset</a></nav>
+<h2>Which credits changed?</h2>
+<div id="cases"></div>
+</section>
+<details><summary>Method, limitations and data</summary>
+<p>We sampled every 1,000th slot from 481,140,000 to 481,259,000. Across 29,191 successful transactions we found 2,608 positive USDC changes, one per owner per transaction. Of these, 683 had no owner address in the transaction keys. The credits still reached the token accounts.</p>
+<p>The original 96 blocks had two rounding differences at $10 among missed credits, both for one owner. Excluding that owner in this later sample tests whether the effect extends to someone else.</p>
+<p>We multiply the net token change by the latest recorded USD price at or before the block. Prices older than the selected limit defer the credit. The comparison uses exact fractions and rounds half up to cents for the display rule only. The five-minute test was the primary check. Three and four minutes are sensitivity checks.</p>
+<p>For a USD rule, compare first and round for display. For a USDC rule, compare token units directly. Transfers can be internal. This sample cannot establish income or a network-wide error rate.</p>
+<p><a href="replication-plan.json">Slot plan</a> · <a href="replication.json">Raw credits and quotes</a> · <a href="cutoffs.html#missed-10-75">Earlier 96 blocks</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute">Reproduce offline</a></p>
+</details>
+<footer>Price data provided by <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> · Finalized Solana mainnet blocks · Saved observations</footer>
+</main>
+<template id="receipt">
+<article>
+<div class="top"><span class="location"></span><span class="age"></span></div>
+<p class="meta math"></p>
+<b class="product"></b>
+<p class="verdict"></p>
+<p class="meta role"></p>
+<p class="meta owner"></p>
+<div class="evidence"><span class="listed"></span><a>View transaction ↗</a></div>
+</article>
+</template>
+<script>
+"use strict";
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+const fields=["group","floor","minutes"].map(el);
+const fmt=n=>n.toLocaleString("en-US");
+function update(){
+  const requested=location.hash.slice(1);
+  const key=Object.prototype.hasOwnProperty.call(data.views,requested)?requested:"missed-10-5";
+  const parts=key.split("-");
+  fields.forEach((field,index)=>{field.value=parts[index]});
+  const v=data.views[key], floor="$"+parts[1];
+  el("share").href="#"+key;
+  const other=parts[0]==="other";
+  el("toggle").textContent=other?"Include the original owner":"View misses without the original owner";
+  el("toggle").href=(other?"#missed-":"#other-")+parts.slice(1).join("-");
+  el("rounded").textContent=fmt(v.rounded);
+  el("exact").textContent=fmt(v.exact);
+  el("diff").textContent=fmt(v.ids.length);
+  el("scope").textContent=fmt(v.eligible)+" of "+fmt(v.eligible+v.deferred)+" credits checked. "+fmt(v.deferred)+" deferred for older prices. "+v.distinct_owners_affected+(v.distinct_owners_affected===1?" owner affected.":" owners affected.");
+  const target=el("cases");
+  target.replaceChildren();
+  if(!v.ids.length){
+    const p=document.createElement("p");
+    p.id="end";
+    p.textContent="Both rules agree for the credits checked."+(v.deferred?" Deferred credits have no decision.":"");
+    target.append(p);
+  }
+  for(const id of v.ids){
+    const c=data.cases[id], card=el("receipt").content.cloneNode(true);
+    const put=(selector,value)=>{card.querySelector(selector).textContent=value};
+    put(".location","Slot "+fmt(c.slot));
+    put(".age","Price age "+Math.floor(c.age/60000)+"m "+(c.age/1000%60)+"s");
+    put(".math",c.tokens+" USDC × $"+c.price);
+    put(".product","$"+c.usd);
+    put(".verdict","Displays as "+floor+".00 but falls below "+floor+".");
+    put(".role",c.original?"Same owner as the original pair":"Different owner from the original pair");
+    put(".owner",c.owner);
+    put(".listed",c.listed?"Owner in keys":"Owner absent from keys");
+    card.querySelector("a").href="https://explorer.solana.com/tx/"+c.sig;
+    target.append(card);
+  }
+  el("app").hidden=false;
+}
+fields.forEach(field=>field.addEventListener("change",()=>{
+  location.hash=fields.map(control=>control.value).join("-");
+}));
+window.addEventListener("hashchange",update);
+update();
+</script>
+</body></html>

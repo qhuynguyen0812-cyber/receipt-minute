@@ -189,6 +189,7 @@ def finding(windows):
     The funds arrived. Reviewing the {kept} worth at least $1 covers this share of missed value in each sample.</p>
     <p class="byline">USD estimates from <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observations before each block.</p>
     <div class="figures">{''.join(parts)}</div>
+    <a href="followup.html"><strong>Test the $10 rule on 120 newer blocks →</strong></a>
     <a href="repeat.html">Compare samples and inspect transactions →</a>
     <a href="study.html">Explore the first 24 blocks →</a>
     <a href="cutoffs.html#missed-10-75">When $10.00 falls below $10 · 96 blocks →</a>
