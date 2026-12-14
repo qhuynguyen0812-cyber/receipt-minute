@@ -1,10 +1,40 @@
 # Receipt Minute
 
-When someone sends a transaction signature as proof of payment, how much of the named asset actually reached the owner, and what was it worth at the time? Receipt Minute answers both questions from public records. A reviewer can follow each number back to an account balance or a timestamped market observation.
+A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks what reached a Solana owner, finds the latest CoinGecko price at or before the block and compares the unrounded value with the minimum.
 
-[See the 72-block study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open four individual reports](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#receipts) · [Watch the narrated walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
-## When $10.00 falls below $10
+## Does rounding still change the decision with fresh prices?
+
+**Yes, in two more transactions.** In the original 96 blocks both affected credits went to one owner and both prices were over 50 minutes old. We tested the same $10 rule on 120 later blocks with a five-minute price limit. Two different owners received 10 USDC each. Both credits display as $10.00. One goes to a different owner from the original pair.
+
+| Finalized slot | Owner relative to first pair | Quote age | USD per USDC | Value before rounding | Evidence |
+| --- | --- | ---: | ---: | ---: | --- |
+| [481,198,000](https://explorer.solana.com/tx/2HqddRuQif3PKpnXnxAE9ixQ21xdaHZZN525iWuNzAgA2Jn61gMZpLmoo1oqu1STUfLpAoP15bufK5zdW8xHedGf) | Different | 4m 10s | 0.9997096276368869 | 9.997096276368869 | [Row](demo/replication.json#L8717-L8720) |
+| [481,209,000](https://explorer.solana.com/tx/3mdUx8e8FiNNMBiQeqt7rUSXTr4Y7fiNjwtJtPBbX6vcghjStfoF3rbLwQ89nBdXhdAXfjdkF3p2mGEvzBhjxqEV) | Same | 3m 32s | 0.9996957996727317 | 9.996957996727317 | [Row](demo/replication.json#L10143-L10146) |
+
+A search limited to transaction account keys would miss 683 of 2,608 positive USDC changes, including these two. We counted each owner once per successful transaction across all their token accounts. **Compare the full value first, then round for display.** A minimum stated in USDC can be checked directly in token units.
+
+| Which credits clear $10? | Reviewed | Comparing displayed cents | Comparing full values | Owners affected |
+| --- | ---: | ---: | ---: | ---: |
+| Missed by the owner search | 683 | 101 | 99 | 2 |
+| Same subset without the original owner | 679 | 97 | 96 | 1 |
+| All owner credits | 2,608 | 780 | 772 | 6 |
+
+<details>
+<summary>Reproduce the 120-block follow-up and check the $1 and $100 results</summary>
+
+[Slot plan](demo/replication-plan.json) · [Block summaries and prices](demo/replication.json) · [CoinGecko market data](https://www.coingecko.com/en/api)
+
+We fixed the slots locally before retrieving the blocks. We took every 1,000th slot between 481,140,000 and 481,259,000, from 13 Dec 20:21:47 to 14 Dec 03:27:31 UTC, 2026. All 120 were available. Of 43,560 transactions, 29,191 succeeded. Quotes were 1 to 297 seconds old, so the age rule deferred no credits. At a $1 minimum, rounding first kept 131 of the 683 missed credits versus 129 at full precision. At $100 both methods kept 50.
+
+Install the dependencies with `python -m pip install -r requirements.txt`, then run `python replication.py` offline. It uses exact fractions for half-up rounding. Run `python -m unittest test_replication` for an independent decimal calculation. To check the ledger, `python replication.py --verify-blocks` retrieves all 120 finalized blocks. It uses saved prices because CoinGecko’s one-day chart rolls forward. The JSON gives the request URL, capture time and the observation used for every block.
+
+The observations are reference prices. A credit can represent a pool or an internal transfer. The results describe this window and cannot establish a network-wide error rate or identify earned income.
+
+</details>
+
+## Original 96 blocks and the effect of quote age
 
 A payment reviewer sees two receipts for 10 USDC. Both display as $10.00. **Both fall below a $10 threshold** when the reviewer multiplies by the saved CoinGecko price and compares before rounding.
 
