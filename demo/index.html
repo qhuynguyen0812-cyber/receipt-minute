@@ -158,6 +158,24 @@ footer { background: #f5f4ec; font-size: 15px; }
  #nine .pair span { grid-column:1/-1; grid-row:2; }
  #nine .case-link { margin:0; }
 }
+
+#nine .movement { overflow-wrap:anywhere; font-size:14px; }
+#nine .movement a { color:#fff; }
+#nine .moves { margin:12px 0; max-width:730px; }
+#nine .moves > div { display:grid; grid-template-columns:1fr 1.75fr auto; align-items:baseline; gap:3px 10px; border-top:1px solid #51716c; padding:8px 6px; }
+#nine .moves > div > :last-child { min-width:116px; text-align:right; }
+#nine .moves .head, #nine .moves .head span { font-size:13px; color:#d4e4de; }
+#nine .moves .selected-account { background:#f8e8bd; color:#173e3d; border-radius:3px; }
+#nine .selected-account span { color:#173e3d; }
+#nine .split-link { font-size:15px; line-height:1.45; margin-bottom:10px; }
+#nine .split-link a { font-weight:700; }
+#nine .movement[open] summary { color:#fff3d6; }
+@media(max-width:760px) {
+ #nine .moves > div { grid-template-columns:1fr auto; }
+ #nine .moves > div > :last-child { min-width:0; }
+ #nine .moves span { grid-column:1/-1; grid-row:2; }
+ #nine .moves .head { padding-bottom:5px; }
+}
 </style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><section id="nine" aria-labelledby="nine-title">
 <div class="edition">13–14 Dec 2026 UTC &nbsp; / &nbsp; 120 sampled blocks</div>
@@ -165,7 +183,7 @@ footer { background: #f5f4ec; font-size: 15px; }
 <p>Of 2,608 USDC balance increases, nine rounded to $10.00. All nine met a <b>10 USDC</b> minimum.
 Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price.</p>
 <fieldset><legend>Choose a credit to check the $10 rule</legend>
-<noscript>For a link ending in #case-6, choose 06 below. JavaScript selects linked credits automatically.</noscript>
+<noscript>For #case-6 choose 06 below. For #flow-7 choose 07 and expand the first line. JavaScript selects linked credits automatically.</noscript>
 <div class="picker"><input type="radio" name="credit" id="credit-1" checked aria-controls="trace-1">
 <label for="credit-1" class="under" id="case-1"><span>01</span> Below</label><input type="radio" name="credit" id="credit-2" aria-controls="trace-2">
 <label for="credit-2" class="under" id="case-2"><span>02</span> Below</label><input type="radio" name="credit" id="credit-3" aria-controls="trace-3">
@@ -181,6 +199,23 @@ Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coinge
 <div><span>CoinGecko · 2m 38s before</span><b>× $0.9996798633104286</b></div>
 <div><span>Value before rounding</span><b>$9.996798633104286</b></div>
 </div>
+<details class="edge movement" id="flow-1">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#1 · Decrease</b>
+<span>14,349,768 → 4,349,768</span>
+<b>−10.000000</b></div><div class="selected-account">
+<b>#9 · This owner</b>
+<span>240,735,952 → 250,735,952</span>
+<b>+10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003203 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -197,6 +232,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 3m 21s before</span><b>× $0.9997013277327109</b></div>
 <div><span>Value before rounding</span><b>$9.997013277327109</b></div>
 </div>
+<details class="edge movement" id="flow-2">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div class="selected-account">
+<b>#2 · This owner</b>
+<span>792,435,085,323 → 792,445,085,323</span>
+<b>+10.000000</b></div><div>
+<b>#4 · Decrease</b>
+<span>139,611,264 → 129,611,264</span>
+<b>−10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.002988 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -213,6 +265,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 4m 53s before</span><b>× $0.9996745230826597</b></div>
 <div><span>Value before rounding</span><b>$9.996745230826597</b></div>
 </div>
+<details class="edge movement" id="flow-3">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#1 · Decrease</b>
+<span>14,000,090 → 4,000,090</span>
+<b>−10.000000</b></div><div class="selected-account">
+<b>#9 · This owner</b>
+<span>241,212,152 → 251,212,152</span>
+<b>+10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003256 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -229,6 +298,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 2m 03s before</span><b>× $0.9996899074068388</b></div>
 <div><span>Value before rounding</span><b>$9.996899074068388</b></div>
 </div>
+<details class="edge movement" id="flow-4">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div class="selected-account">
+<b>#1 · This owner</b>
+<span>236,901,111 → 246,901,111</span>
+<b>+10.000000</b></div><div>
+<b>#3 · Decrease</b>
+<span>980,087,816 → 970,087,816</span>
+<b>−10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003102 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -245,6 +331,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 4m 09s before</span><b>× $0.9996942177300997</b></div>
 <div><span>Value before rounding</span><b>$9.996942177300997</b></div>
 </div>
+<details class="edge movement" id="flow-5">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#2 · Decrease</b>
+<span>14,673,371 → 4,673,371</span>
+<b>−10.000000</b></div><div class="selected-account">
+<b>#3 · This owner</b>
+<span>270,018,657,524 → 270,028,657,524</span>
+<b>+10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003059 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -261,6 +364,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 4m 10s before</span><b>× $0.9997096276368869</b></div>
 <div><span>Value before rounding</span><b>$9.997096276368869</b></div>
 </div>
+<details class="edge movement" id="flow-6">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#2 · Decrease</b>
+<span>67,914,294 → 57,914,294</span>
+<b>−10.000000</b></div><div class="selected-account">
+<b>#3 · This owner</b>
+<span>51,125,534,843 → 51,135,534,843</span>
+<b>+10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.002905 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -277,6 +397,26 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 3m 32s before</span><b>× $0.9996957996727317</b></div>
 <div><span>Value before rounding</span><b>$9.996957996727317</b></div>
 </div>
+<details class="edge movement" id="flow-7">
+<summary>Where did the 10.045000 USDC go?</summary>
+<p>Another account gained 0.045000 USDC. The full decrease was worth $10.0419443077125899265. Using that decrease would incorrectly clear $10.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#3 · Decrease</b>
+<span>19,628,296 → 9,583,296</span>
+<b>−10.045000</b></div><div>
+<b>#4 · Other account</b>
+<span>186,227,328 → 186,272,328</span>
+<b>+0.045000</b></div><div class="selected-account">
+<b>#5 · This owner</b>
+<span>32,716,755,325 → 32,726,755,325</span>
+<b>+10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003043 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -293,6 +433,26 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 2m 53s before</span><b>× $0.9996977813727994</b></div>
 <div><span>Value before rounding</span><b>$10.004295601487642891608</b></div>
 </div>
+<details class="edge movement" id="flow-8">
+<summary>Where did the 10.017337 USDC go?</summary>
+<p>Another account gained 0.010017 USDC. The full decrease was worth $10.0143095741636542231978. Both values clear $10, but the decrease overstates this credit.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div>
+<b>#5 · Decrease</b>
+<span>45,278,370,199 → 45,268,352,862</span>
+<b>−10.017337</b></div><div class="selected-account">
+<b>#8 · This owner</b>
+<span>8,912,736,885 → 8,922,744,205</span>
+<b>+10.007320</b></div><div>
+<b>#10 · Other account</b>
+<span>31,547,309 → 31,557,326</span>
+<b>+0.010017</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.004296 USDC above the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -309,6 +469,23 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <div><span>CoinGecko · 0m 58s before</span><b>× $0.9996774881657785</b></div>
 <div><span>Value before rounding</span><b>$9.996774881657785</b></div>
 </div>
+<details class="edge movement" id="flow-9">
+<summary>Trace the balance change</summary>
+<p>The decrease matches this owner’s increase.</p>
+<div class="moves">
+<div class="head"><b>USDC account</b><span>Before → after · base units</span><b>Change · USDC</b></div>
+<div class="selected-account">
+<b>#2 · This owner</b>
+<span>271,730,888,261 → 271,740,888,261</span>
+<b>+10.000000</b></div><div>
+<b>#3 · Decrease</b>
+<span>99,108,436 → 89,108,436</span>
+<b>−10.000000</b></div>
+</div>
+<p>Account numbers follow the transaction’s key list, starting at zero.
+One USDC equals 1,000,000 base units. Balances alone cannot establish why the amounts changed.</p>
+<a href="balances.json">Saved balances</a> · <a href="https://github.com/qhuynguyen0812-cyber/receipt-minute#which-side-of-the-transaction-counts">Check against Solana</a>
+</details>
 <details class="edge">
 <summary>0.003227 USDC below the cutoff</summary>
 <p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
@@ -321,6 +498,8 @@ Both examples display $10.00. Only the second reaches $10 before rounding.</p>
 <a class="case-link" href="#case-9" aria-label="Link to credit 09">Link to 09</a></div>
 </div></div></div>
 </fieldset>
+<p class="split-link"><a href="#flow-7">Trace 07</a> · One account fell by 10.045 USDC. Why did this owner gain only 10?
+<a href="#flow-8">Compare 08</a></p>
 <p class="method">Seven owners, nine credits. Each credit is one owner’s net increase in one transaction.
 Prices were at most five minutes old. The display rounds half up to cents. The test uses the full value.
 This sample cannot establish a network-wide rate.</p>
@@ -333,16 +512,22 @@ This sample cannot establish a network-wide rate.</p>
   const panel = document.getElementById('nine');
   const radios = [...panel.querySelectorAll('input[type=radio]')];
   function showCase() {
-    const match = /^#case-([1-9])$/.exec(location.hash);
+    const match = /^#(case|flow)-([1-9])$/.exec(location.hash);
     if (!match) return;
-    radios[Number(match[1]) - 1].checked = true;
+    radios[Number(match[2]) - 1].checked = true;
+    if (match[1] === 'flow') {
+      const detail = document.getElementById('flow-' + match[2]);
+      detail.open = true;
+      detail.querySelector('summary').focus({preventScroll:true});
+    }
     panel.querySelector('fieldset').scrollIntoView({block:'start'});
   }
   panel.querySelectorAll('.case-link').forEach(link => {
     link.addEventListener('click', async event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const target = link.hash;
+      const detail = link.closest('.trace').querySelector('.movement');
+      const target = detail.open ? '#' + detail.id : link.hash;
       if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', target);
       const url = 'https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/' + target;
       try {
@@ -360,6 +545,13 @@ This sample cannot establish a network-wide rate.</p>
   radios.forEach((radio, i) => radio.addEventListener('change', () => {
     if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', '#case-' + (i+1));
   }));
+  panel.querySelectorAll('.split-link a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showCase();
+    });
+  });
   window.addEventListener('hashchange', showCase);
   if (document.readyState === 'complete') showCase();
   else window.addEventListener('load', showCase, {once:true});

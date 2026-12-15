@@ -2,7 +2,7 @@
 
 A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks what reached a Solana owner, finds the latest CoinGecko price at or before the block and compares the unrounded value with the minimum.
 
-[Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#original) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Trace a split credit](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#flow-7) · [Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#original) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
 ## Nine credits showed $10.00. Only one reached $10.
 
@@ -19,6 +19,21 @@ For each observation, divide 10,000,000 by the recorded USD price per USDC and r
 Run `python build_demo.py` to rebuild the HTML, CSV and SVG offline, then `python -m unittest test_ten test_margin` to cross-check with decimal arithmetic. The preview PNG is a 1200 × 630 browser capture of the SVG at 1×. Keep decimal columns as text when opening the CSV in a spreadsheet. Each row links to its Solana transaction. The image omits all addresses and signatures.
 
 This is a closer look at the same 120 blocks, including the two credits missed by the owner search below. A credit means a net increase for one owner in one transaction. It can be an internal movement. This descriptive slice cannot estimate error rates for other periods.
+
+## Which side of the transaction counts?
+
+[Follow 07](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#flow-7) and [compare 08](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#flow-8). What if a receipt used the full decrease in a token account as the amount received? In seven of these nine transactions the numbers coincide. In two they differ. **In 07 alone that shortcut changes the $10 decision**, even before rounding.
+
+| Case | Decrease (USDC) | Selected owner gained | Another account gained | $10 using decrease | $10 using owner gain |
+| --- | ---: | ---: | ---: | --- | --- |
+| 07 | 10.045000 | 10.000000 | 0.045000 | Met | Below |
+| 08 | 10.017337 | 10.007320 | 0.010017 | Met | Met |
+
+In 07 the owner is absent from the transaction keys. Account #5 is present. Its raw balance goes from 32,716,755,325 to 32,726,755,325. Divide the change by one million, then multiply by the recorded CoinGecko price of $0.9996957996727317. That gives $9.996957996727317. The full decrease would imply $10.0419443077125899265. The balance changes do not establish who paid whom or why.
+
+After installing the dependencies, run `python reconcile.py` offline with the [nine balance excerpts](demo/balances.json), or `python reconcile.py --verify` to check all nine against Solana. The latter checks mainnet genesis, then calls `getTransaction` at finalized commitment for each signature, including the version 1 transaction in 08. It compares the slot, time, outcome, account indices, mint, program, ownership, raw balances and owner key membership with the saved evidence. It uses the same historical CoinGecko observations throughout. A missing transaction or a rate limit prevents live confirmation.
+
+These nine cases have paired USDC accounts, unchanged authorities and one negative balance change each. The short check rejects different structures. Use the full receipt processor for the general case. The excerpts retain transaction indices and a flag for the selected owner. Offline arithmetic alone cannot authenticate the chain data.
 
 ## What disappears under a stricter freshness rule?
 

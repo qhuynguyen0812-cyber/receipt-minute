@@ -65,3 +65,21 @@
  #nine .pair span { grid-column:1/-1; grid-row:2; }
  #nine .case-link { margin:0; }
 }
+
+#nine .movement { overflow-wrap:anywhere; font-size:14px; }
+#nine .movement a { color:#fff; }
+#nine .moves { margin:12px 0; max-width:730px; }
+#nine .moves > div { display:grid; grid-template-columns:1fr 1.75fr auto; align-items:baseline; gap:3px 10px; border-top:1px solid #51716c; padding:8px 6px; }
+#nine .moves > div > :last-child { min-width:116px; text-align:right; }
+#nine .moves .head, #nine .moves .head span { font-size:13px; color:#d4e4de; }
+#nine .moves .selected-account { background:#f8e8bd; color:#173e3d; border-radius:3px; }
+#nine .selected-account span { color:#173e3d; }
+#nine .split-link { font-size:15px; line-height:1.45; margin-bottom:10px; }
+#nine .split-link a { font-weight:700; }
+#nine .movement[open] summary { color:#fff3d6; }
+@media(max-width:760px) {
+ #nine .moves > div { grid-template-columns:1fr auto; }
+ #nine .moves > div > :last-child { min-width:0; }
+ #nine .moves span { grid-column:1/-1; grid-row:2; }
+ #nine .moves .head { padding-bottom:5px; }
+}
