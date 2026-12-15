@@ -2,7 +2,7 @@
 
 A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks what reached a Solana owner, finds the latest CoinGecko price at or before the block and compares the unrounded value with the minimum.
 
-[Trace a split credit](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#flow-7) · [Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#original) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Trace a split credit](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#flow-7) · [How sixteen zeros add up to four cents](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html) · [Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#original) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
 ## Nine credits showed $10.00. Only one reached $10.
 
@@ -19,6 +19,24 @@ For each observation, divide 10,000,000 by the recorded USD price per USDC and r
 Run `python build_demo.py` to rebuild the HTML, CSV and SVG offline, then `python -m unittest test_ten test_margin` to cross-check with decimal arithmetic. The preview PNG is a 1200 × 630 browser capture of the SVG at 1×. Keep decimal columns as text when opening the CSV in a spreadsheet. Each row links to its Solana transaction. The image omits all addresses and signatures.
 
 This is a closer look at the same 120 blocks, including the two credits missed by the owner search below. A credit means a net increase for one owner in one transaction. It can be an internal movement. This descriptive slice cannot estimate error rates for other periods.
+
+## What if you add the displayed cents?
+
+[Replay sixteen zeros](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#357-2). Advance from credit 2 to credit 3. Each shows $0.00, yet the running subtotal now rounds to $0.01. At credit 16 the exact sum is $0.03738903044285775898. Adding the displayed cents still gives zero.
+
+In the **same 120 blocks**, 212 of 962 USDC owner addresses had more than one positive change. For each owner, we compared adding the displayed amounts with keeping exact dollar values until the subtotal. **74 of the 212** subtotals differed. The 42 increases totaled 74¢ and the 32 decreases totaled 53¢. Checking just the net change of +21¢ hides $1.27 of absolute differences. The other 750 addresses each have a single credit, so the methods agree by construction.
+
+| Selected owner | Credits | Add shown cents | Round subtotal | Difference |
+| --- | ---: | ---: | ---: | ---: |
+| [357](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#357-16) | 16 | $0.00 | $0.04 | +4¢ |
+| [911](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#911-206) | 206 | $16.22 | $16.46 | +24¢ |
+| [716](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#716-168) | 168 | $11.11 | $10.98 | −13¢ |
+
+This is an exploratory analysis of sampled positive changes. It cannot measure balances, income or losses. Each row is one owner’s increase in one successful transaction. We multiply integer micro-USDC by the recorded CoinGecko USD price at or before the block, divide by one million and round half up only at the chosen stage. The viewer shows all repeated owners in saved order within each block. Follow a step to Solana Explorer or find its signature and owner in [the recorded inputs](demo/replication.json).
+
+Run `python rollup.py` and `python -m unittest test_rollup` after installing the [requirements](requirements.txt). The build runs offline. It rejects a price older than five minutes, checks the original sampling plan and emits [all owner totals](demo/rollup.csv) plus a self-contained viewer. Owner numbers start at 1 in lexicographic address order.
+
+To check the sixteen credits against Solana, run `python rollup.py --verify-example`. This optional read-only check requests four finalized blocks and compares each entire block summary with the saved data. On 15 Dec 2026 the four blocks matched. Slots 481174000, 481211000, 481214000 and 481230000 contained 3, 7, 5 and 1 of these credits respectively. The check does not refetch historical CoinGecko prices.
 
 ## Which side of the transaction counts?
 
