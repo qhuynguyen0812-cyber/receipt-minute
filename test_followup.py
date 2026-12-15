@@ -58,6 +58,26 @@ class FollowUp(unittest.TestCase):
                           [self.data["views"][f"missed-10-{m}"] for m in (3, 4, 5)]],
                          [(265, 0), (150, 1), (0, 2)])
 
+    def test_age_comparisons_preserve_the_cohort(self):
+        for name in ("missed", "other", "all"):
+            for floor in (1, 10, 100):
+                rows = [self.data["views"][f"{name}-{floor}-{age}"] for age in (3, 4, 5)]
+                self.assertEqual(rows[-1]["deferred"], 0)
+                for row in rows:
+                    self.assertEqual(row["eligible"] + row["deferred"], rows[-1]["eligible"])
+                    self.assertEqual(row["rounded"] - row["exact"], len(row["ids"]))
+                for left, right in zip(rows, rows[1:]):
+                    self.assertLessEqual(left["eligible"], right["eligible"])
+                    self.assertTrue(set(left["ids"]).issubset(right["ids"]))
+
+    def test_chart_examples(self):
+        views = self.data["views"]
+        for age, deferred, changed in [(3, 265, 0), (4, 150, 1), (5, 0, 2)]:
+            row = views[f"missed-10-{age}"]
+            self.assertEqual((row["deferred"], len(row["ids"])), (deferred, changed))
+        row = views["all-10-3"]
+        self.assertEqual((row["eligible"], len(row["ids"])), (1615, 3))
+
     def test_no_inexact_output(self):
         self.assertEqual(followup.exact(Fraction(1, 8)), "0.125")
         with self.assertRaises(ValueError):

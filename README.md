@@ -4,6 +4,18 @@ A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks w
 
 [Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
 
+## What disappears under a stricter freshness rule?
+
+[Compare 3, 4 and 5 minutes](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html#missed-10-3). A reviewer looking only at credits missed by an owner search might see zero differences at three minutes. That setting also defers 265 of 683 credits, including both borderline receipts. Switch to [all credits](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html#all-10-3). Three differences still appear among the 1,615 credits checked at three minutes.
+
+| Maximum quote age | Missed credits checked | Deferred | Different $10 decisions |
+| --- | ---: | ---: | ---: |
+| 3 minutes | 418 | 265 | 0 |
+| 4 minutes | 533 | 150 | 1 |
+| 5 minutes | 683 | 0 | 2 |
+
+Select **Save chart (PNG)** for a figure with the sample, comparison, price source and reproduction link. **Copy evidence link** preserves the same cohort, minimum and price cutoff for a second reviewer. The figure omits addresses and transaction IDs. Both features run in the browser using the frozen observations. The five-minute window is the primary test.
+
 ## Does rounding still change the decision with fresh prices?
 
 **Yes, in two more transactions.** In the original 96 blocks both affected credits went to one owner and both prices were over 50 minutes old. We tested the same $10 rule on 120 later blocks with a five-minute price limit. Two different owners received 10 USDC each. Both credits display as $10.00. One goes to a different owner from the original pair.

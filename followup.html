@@ -55,6 +55,37 @@ main{width:calc(100% - 24px);margin-top:12px}
 #scope{padding:10px 12px}
 article,details{padding:12px}
 }
+button{font:600 14px "Segoe UI",system-ui,sans-serif;color:inherit;background:#fffcf6;border:1px solid #65817a;border-radius:5px;padding:9px 13px;cursor:pointer}
+button:hover{background:#e2eee4}
+button:focus-visible,.choice:focus-visible{outline:3px solid #a84622;outline-offset:3px}
+#brief{color:white;background:#153f3d}
+#brief:hover{background:#22635f}
+#exports{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:10px 0}
+#exports a,#notice{font-size:14px}
+#notice:empty{display:none}
+#notice{width:100%;overflow-wrap:anywhere;color:#7b341a}
+#compare{border-block:1px solid #aabeb3;margin:0 0 24px;padding:16px 0}
+#compare p{font-size:15px;max-width:76ch;margin:6px 0 14px}
+#ages{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{padding:12px;border:1px solid #9db1a7;color:#193634;text-decoration:none;background:#fffcf6;display:grid;border-radius:4px}
+.choice:hover{border-color:#193634}
+.choice[aria-current=true]{box-shadow:inset 0 3px #9a441e;background:#f9e6d2;border-color:#9a441e}
+.choice b{font:700 21px Georgia,serif}
+.choice span{display:block;font-size:14px}
+.choice .meter{display:flex;gap:0;background:#e1dcd1;height:7px;margin:7px 0}
+.meter i{background:#24605a}
+#compare .kicker{display:block;margin-bottom:4px}
+@media(max-width:560px){
+  #ages{gap:5px}
+  .choice{padding:8px 5px}
+  .choice span{font-size:12px}
+  .choice b{font-size:17px}
+  #exports{gap:7px}
+  #exports button{padding:9px 8px}
+  #exports a{width:100%}
+  .stats b{font-size:clamp(22px,7.3vw,32px)}
+}
+@media print{#exports,nav{display:none}article,#compare{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -85,7 +116,21 @@ article,details{padding:12px}
 </div>
 <p id="scope"></p>
 </div>
-<nav><a id="toggle" href="#other-10-5">Exclude the original owner</a><a id="share" href="#missed-10-5">Link to this view</a><a href="#missed-10-5">Reset</a></nav>
+<div id="exports">
+<button id="brief" type="button">Save chart (PNG)</button>
+<button id="copy" type="button">Copy evidence link</button>
+<a id="share" href="#missed-10-5">Public link to these filters</a>
+<span id="notice" role="status"></span>
+</div>
+<nav><a id="toggle" href="#other-10-5">Exclude the original owner</a> <a href="#missed-10-5">Reset</a></nav>
+<section id="compare" aria-labelledby="agesTitle">
+<span class="kicker">Price freshness · 120 blocks</span>
+<h2 id="agesTitle">What does a shorter time limit leave out?</h2>
+<p id="tradeoff"></p>
+<div id="ages" aria-label="Compare maximum price ages">
+<a class="choice" id="m3"></a><a class="choice" id="m4"></a><a class="choice" id="m5"></a>
+</div>
+</section>
 <h2>Which credits changed?</h2>
 <div id="cases"></div>
 </section>
@@ -115,13 +160,106 @@ const data=@@DATA@@;
 const el=id=>document.getElementById(id);
 const fields=["group","floor","minutes"].map(el);
 const fmt=n=>n.toLocaleString("en-US");
+const base="https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html";
+const groups={missed:"Owner absent from transaction keys",other:"Owner absent from keys, excluding the original owner",all:"All positive USDC changes by owner and transaction"};
+let current;
+function compare(key){
+  const [scope,minimum,age]=key.split("-");
+  const rows=[3,4,5].map(min=>{
+    const name=scope+"-"+minimum+"-"+min;
+    return {...data.views[name],name,min};
+  });
+  const [short,,long]=rows;
+  const total=long.eligible+long.deferred;
+  const tradeoff="At 3 minutes, "+fmt(short.deferred)+" of "+fmt(total)+" credits are deferred because the price is older. "+
+    (long.ids.length>short.ids.length
+     ? long.ids.length===1 ? "That leaves out the only rounding difference seen at 5 minutes." : "That leaves out "+(long.ids.length-short.ids.length)+" of the "+long.ids.length+" rounding differences seen at 5 minutes."
+     : long.ids.length ? "The same credits differ at all three limits."
+     : "Neither limit shows a rounding difference among checked credits.");
+  el("tradeoff").textContent=tradeoff+" Deferred credits have no verdict.";
+  for(const row of rows){
+    const tab=el("m"+row.min);
+    tab.href="#"+row.name;
+    tab.setAttribute("aria-current",String(row.name===key));
+    tab.innerHTML="<b>"+row.min+" min</b><span class='meter' aria-hidden='true'><i style='width:"+(100*row.eligible/total)+"%'></i></span>"+
+      "<span>"+fmt(row.eligible)+" checked</span><span>"+fmt(row.deferred)+" deferred</span><span>"+row.ids.length+" changed</span>";
+  }
+  current={rows,key,total,scope,minimum,age};
+  el("notice").textContent="";
+}
+el("copy").onclick=async()=>{
+  const key=current.key, url=base+"#"+key;
+  try {
+    await navigator.clipboard.writeText(url);
+    if(current.key===key) el("notice").textContent="Copied the public link with these three filters.";
+  } catch {
+    if(current.key===key) el("notice").textContent="Copy this public link manually • "+url;
+  }
+};
+function draw({rows,key,total,scope,minimum,age}){
+  const page=document.createElement("canvas");
+  page.width=1280;page.height=986;
+  const ctx=page.getContext("2d"),ink="#143d39",paper="#faf7ef",rust="#98401c",muted="#47605b";
+  function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+  function label(s,x,y,size,color=ink,weight=400,face="Arial",align="left"){
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.font=weight+" "+size+"px "+face;
+    const limit=align==="left"?1220-x:x-60;
+    if(ctx.measureText(s).width>limit){
+      const adjusted=Math.floor(size*limit/ctx.measureText(s).width);
+      ctx.font=weight+" "+adjusted+"px "+face;
+    }
+    ctx.fillText(s,x,y,limit);
+  }
+  const v=data.views[key];
+  box(0,0,1280,986,paper);
+  box(0,0,1280,12,rust);
+  label("Receipt Minute",60,77,40,ink,700,"Georgia");
+  label("SOLANA    /    120 FINALIZED BLOCKS     •     13–14 DEC 2026 UTC",1220,75,21,muted,700,"Arial","right");
+  label("Does $"+minimum+".00 clear a $"+minimum+" minimum?",60,164,61,ink,700,"Georgia");
+  label(groups[scope]+"    •    "+fmt(total)+" credits    •    Price age ≤ "+age+" min",60,220,28,muted);
+  box(60,256,1160,159,ink);
+  const values=[["Pass after rounding",v.rounded],["Pass at full precision",v.exact],["Changed decisions",v.ids.length]];
+  values.forEach(([key,n],i)=>{
+    if(i)box(60+i*386,281,1,109,"#61817a");
+    const color=i===2?"#ffc294":paper;
+    label(key,93+i*386,305,26,color);
+    label(fmt(n),93+i*386,383,64,color,700,"Georgia");
+  });
+  label("How much evidence stays in the review?",60,484,39,ink,700,"Georgia");
+  label("Maximum age",60,544,23,muted,700);
+  label("Share checked",280,544,23,muted,700);
+  ["Checked","Deferred","Changed"].forEach((s,i)=>label(s,885+i*163,544,23,muted,700,"Arial","right"));
+  rows.forEach((r,i)=>{
+    const y=598+i*75, active=r.name===key;
+    if(active){box(60,y-39,1160,64,"#f7e2ce");box(60,y-39,7,64,rust)}
+    label(r.min+" minutes",83,y+2,28,active?rust:ink,700);
+    box(280,y-17,409,20,"#dcd8ce");box(280,y-17,409*r.eligible/total,20,"#24605a");
+    [r.eligible,r.deferred,r.ids.length].forEach((n,j)=>label(fmt(n),885+j*163,y+2,29,j===2?rust:ink,700,"Arial","right"));
+  });
+  label("Compare the full USD value first. Round only for display. Deferred credits have no verdict.",60,824,25,ink,700);
+  label("USDC owner changes  •  Prices by CoinGecko  •  Historical sample  •  No inference about income",60,870,23,muted);
+  box(60,901,1160,1,"#b5c4bb");
+  label(base.replace("https://","")+"#"+key,60,949,24,ink,700,"monospace");
+  return page;
+}
+el("brief").onclick=()=>{
+  try {
+    const file=document.createElement("a");
+    file.href=draw(current).toDataURL("image/png");
+    file.download="receipt-minute-"+current.key+".png";
+    file.click();
+  } catch {
+    el("notice").textContent="Could not export this image. Use the evidence link instead.";
+  }
+};
 function update(){
   const requested=location.hash.slice(1);
   const key=Object.prototype.hasOwnProperty.call(data.views,requested)?requested:"missed-10-5";
   const parts=key.split("-");
   fields.forEach((field,index)=>{field.value=parts[index]});
   const v=data.views[key], floor="$"+parts[1];
-  el("share").href="#"+key;
+  el("share").href=base+"#"+key;
+  compare(key);
   const other=parts[0]==="other";
   el("toggle").textContent=other?"Include the original owner":"View misses without the original owner";
   el("toggle").href=(other?"#missed-":"#other-")+parts.slice(1).join("-");
@@ -145,7 +283,7 @@ function update(){
     put(".math",c.tokens+" USDC × $"+c.price);
     put(".product","$"+c.usd);
     put(".verdict","Displays as "+floor+".00 but falls below "+floor+".");
-    put(".role",c.original?"Same owner as the original pair":"Different owner from the original pair");
+    put(".role",c.original?"Same owner as the original $10 pair":"Different owner from the original $10 pair");
     put(".owner",c.owner);
     put(".listed",c.listed?"Owner in keys":"Owner absent from keys");
     card.querySelector("a").href="https://explorer.solana.com/tx/"+c.sig;
