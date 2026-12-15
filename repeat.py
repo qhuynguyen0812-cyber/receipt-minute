@@ -184,7 +184,7 @@ def finding(windows):
     kept = sum(w["stats"]["dollar"]["count"] for w in windows)
     return f"""<aside class="finding" aria-label="Solana USDC study">
     <div class="eyebrow">Solana USDC · {len(windows) * 24} sampled blocks · December 2026</div>
-    <h1>Which credits would a wallet search miss?</h1>
+    <h2 id="original">Which credits would a wallet search miss?</h2>
     <p>Searching only by owner address in transaction keys missed {size} of {total:,} USDC balance increases.
     The funds arrived. Reviewing the {kept} worth at least $1 covers this share of missed value in each sample.</p>
     <p class="byline">USD estimates from <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observations before each block.</p>

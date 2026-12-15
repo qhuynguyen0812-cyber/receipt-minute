@@ -2,7 +2,15 @@
 
 A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks what reached a Solana owner, finds the latest CoinGecko price at or before the block and compares the unrounded value with the minimum.
 
-[Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+[Test the $10 rule in 120 more blocks](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/followup.html) · [Explore the original study](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#original) · [Open a receipt](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/usdc-credit.html) · [Watch the walkthrough](https://qhuynguyen0812-cyber.github.io/receipt-minute/output/playwright/receipt-minute.mp4)
+
+## Nine credits showed $10.00. Only one reached $10.
+
+[Inspect all nine calculations](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#nine). Of 2,608 positive USDC changes in the 120-block follow-up, nine credits to seven owners fell in the interval **[$9.995, $10.005)**. All nine met a **10 USDC** minimum. At the last [CoinGecko](https://www.coingecko.com/en/coins/usd-coin) price before each block, only one met a **10 USD** minimum.
+
+Choose **06** and **08**. Both round half up to $10.00. Credit 06 was 10 USDC worth $9.997096276368869. Credit 08 was 10.00732 USDC worth $10.004295601487642891608. Each selection shows the actual operands, price age, explorer link and owner-key check.
+
+This is a closer look at the same 120 blocks, including the two credits missed by the owner search below. A credit means a net increase for one owner in one transaction. It can be an internal movement. This descriptive slice cannot estimate error rates for other periods. Run `python build_demo.py` and `python -m unittest test_ten` to rebuild the page and cross-check the interval using decimal rounding.
 
 ## What disappears under a stricter freshness rule?
 

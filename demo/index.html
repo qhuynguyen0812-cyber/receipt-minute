@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which USDC credits go unseen? · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
+<title>Nine credits showed $10.00. Only one reached $10. · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(100% - 32px, 1080px); margin: 20px auto 36px; }
@@ -39,7 +39,7 @@ footer { background: #f5f4ec; font-size: 15px; }
 
 .finding { background:#fffcf6; border-left:4px solid #ad4724; padding:18px 24px; margin-bottom:18px; }
 .finding .eyebrow { color:#745031; font-size:12px; letter-spacing:.065em; font-weight:650; text-transform:uppercase; }
-.finding h1 { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
+.finding #original { font:bold clamp(24px,3.2vw,34px)/1.1 Georgia,serif; margin:7px 0; }
 .finding p { max-width:79ch; }
 .figures { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0 9px; }
 .figures div { border-block:1px solid #c7d1c4; padding:9px 0; }
@@ -85,10 +85,156 @@ footer { background: #f5f4ec; font-size: 15px; }
 .figures span { font-size:14px; }
 .finding a { padding-right:0; }
 }
+#nine { background:#fffcf6; border-top:0; padding:clamp(16px,3vw,34px); margin-bottom:18px; }
+#nine .edition, #nine legend { font-weight:650; color:#285652; }
+#nine .edition { font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+#nine h1 { font:700 clamp(28px,4.2vw,50px)/1.04 Georgia,serif; letter-spacing:-.035em; text-wrap:balance; margin:13px 0; }
+#nine p { max-width:79ch; }
+#nine fieldset { min-inline-size:0; margin:20px 0 12px; border:0; padding:0; }
+#nine legend { font-size:15px; padding:0 0 8px; }
+.picker { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:6px; font-variant-numeric:tabular-nums; position:relative; }
+.picker input { position:absolute; opacity:0; width:1px; height:1px; }
+.picker label { background:#f5e6db; color:#80351d; text-align:center; cursor:pointer; font-size:14px; line-height:1.25; padding:10px 0; border-radius:4px; border:2px solid transparent; }
+.picker label.over { background:#d6ebdf; color:#124b41; }
+.picker label span { font-weight:700; }
+.picker label:hover { border-color:currentColor; }
+.picker input:checked+label { background:#853c24; color:#fff; }
+.picker input:checked+label.over { background:#124b41; }
+.picker input:focus-visible+label { outline:3px solid #145fa6; outline-offset:1px; }
+.proof { grid-column:1/-1; }
+.trace { display:none; background:#173e3d; color:#fff; border-radius:4px; padding:16px 18px; }
+.slip { display:grid; grid-template-columns:1fr 1.25fr 1.5fr; gap:14px; }
+.trace span { font-size:14px; color:#d4e4de; }
+.slip b { display:block; font-size:clamp(16px,1.6vw,20px); overflow-wrap:anywhere; }
+.slip div:last-child b { color:#f5e2b0; }
+.source { display:flex; flex-wrap:wrap; gap:2px 16px; align-items:center; margin-top:12px; padding-top:9px; border-top:1px solid #51716c; }
+.source a { color:white; font-size:14px; }
+#nine .method { max-width:100ch; font-size:14px; color:#465d56; }
+#nine .next { margin-top:14px; display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; font-size:15px; }
+#nine .next a { padding:9px 0; font-weight:600; }
+#nine a.primary { padding:10px 16px; background:#17494a; color:white; text-decoration:none; border-radius:4px; }
+#nine a:hover { text-decoration:underline; }
+#original { scroll-margin-top:12px; }
+@media(max-width:880px) {
+ .slip { grid-template-columns:1fr; gap:6px; }
+ .slip div { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; column-gap:10px; }
+ .picker { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .picker label { padding:11px 0; }
+}
+@media(max-width:520px) {
+ .slip div { display:block; }
+ .trace { padding:12px; }
+ .picker { gap:4px; }
+ .picker label { font-size:13px; }
+ #nine .next { gap:0 14px; }
+}
+#credit-1:checked ~ .proof #trace-1 { display:block; }
+#credit-2:checked ~ .proof #trace-2 { display:block; }
+#credit-3:checked ~ .proof #trace-3 { display:block; }
+#credit-4:checked ~ .proof #trace-4 { display:block; }
+#credit-5:checked ~ .proof #trace-5 { display:block; }
+#credit-6:checked ~ .proof #trace-6 { display:block; }
+#credit-7:checked ~ .proof #trace-7 { display:block; }
+#credit-8:checked ~ .proof #trace-8 { display:block; }
+#credit-9:checked ~ .proof #trace-9 { display:block; }
 </style></head>
-<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><aside class="finding" aria-label="Solana USDC study">
+<body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><section id="nine" aria-labelledby="nine-title">
+<div class="edition">13–14 Dec 2026 UTC &nbsp; / &nbsp; 120 sampled blocks</div>
+<h1 id="nine-title">Nine credits showed $10.00.<br>Only one reached $10.</h1>
+<p>Of 2,608 USDC balance increases, nine rounded to $10.00. All nine met a <b>10 USDC</b> minimum.
+Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price.</p>
+<fieldset><legend>Choose a credit to check the $10 rule</legend>
+<div class="picker"><input type="radio" name="credit" id="credit-1" checked aria-controls="trace-1">
+<label for="credit-1" class="under"><span>01</span> Below</label><input type="radio" name="credit" id="credit-2" aria-controls="trace-2">
+<label for="credit-2" class="under"><span>02</span> Below</label><input type="radio" name="credit" id="credit-3" aria-controls="trace-3">
+<label for="credit-3" class="under"><span>03</span> Below</label><input type="radio" name="credit" id="credit-4" aria-controls="trace-4">
+<label for="credit-4" class="under"><span>04</span> Below</label><input type="radio" name="credit" id="credit-5" aria-controls="trace-5">
+<label for="credit-5" class="under"><span>05</span> Below</label><input type="radio" name="credit" id="credit-6" aria-controls="trace-6">
+<label for="credit-6" class="under"><span>06</span> Below</label><input type="radio" name="credit" id="credit-7" aria-controls="trace-7">
+<label for="credit-7" class="under"><span>07</span> Below</label><input type="radio" name="credit" id="credit-8" aria-controls="trace-8">
+<label for="credit-8" class="over"><span>08</span> Met</label><input type="radio" name="credit" id="credit-9" aria-controls="trace-9">
+<label for="credit-9" class="under"><span>09</span> Below</label><div class="proof" aria-live="polite"><div class="trace" id="trace-1">
+<div class="slip">
+<div><span>Credit 01 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 2m 38s before</span><b>× $0.9996798633104286</b></div>
+<div><span>Value before rounding</span><b>$9.996798633104286</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/3ecYxaU29h5yrDNdq6cDrUaKb5XBMr3bSxt1JoHGfhz1zbJk5gJ6RuA8QyqwfJnk2ptQd8bSMfn3ERwoBGa34j1m">Slot 481,171,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-2">
+<div class="slip">
+<div><span>Credit 02 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 3m 21s before</span><b>× $0.9997013277327109</b></div>
+<div><span>Value before rounding</span><b>$9.997013277327109</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/2qjRFvQGwrgJJQvnjVgzs7n9BUJnn3YcU9NSrowXeVKd7JY4VwEWLnAqhzyQgjeiKu4VvnCzYS3coox7yhQTi7N9">Slot 481,174,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-3">
+<div class="slip">
+<div><span>Credit 03 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 4m 53s before</span><b>× $0.9996745230826597</b></div>
+<div><span>Value before rounding</span><b>$9.996745230826597</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/2P532Q3ErX5rbK51qRzpx68n9CNVB7Du4TrTkxsfb83BcuSE9aFsKekwWWzY9REGDNTky54Qt9pPTWXh6PMg9e8G">Slot 481,187,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-4">
+<div class="slip">
+<div><span>Credit 04 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 2m 03s before</span><b>× $0.9996899074068388</b></div>
+<div><span>Value before rounding</span><b>$9.996899074068388</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/2N1iUwAJAKsxpuBz3ZTJN155FEAXWAam42UZ6weBW9MhjV73ypayBNLijrMsQWXJ6eDEZMX7s5mbEasA671vAfqW">Slot 481,189,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-5">
+<div class="slip">
+<div><span>Credit 05 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 4m 09s before</span><b>× $0.9996942177300997</b></div>
+<div><span>Value before rounding</span><b>$9.996942177300997</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/4tywDcynTLxfbkDV2Ue4eC3Tfym399aTBXF49w9WYFKbbbucaTJ33JbiGbNdPuv3Dok7LuYKrqjMz5M7ZQpQpkvG">Slot 481,191,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-6">
+<div class="slip">
+<div><span>Credit 06 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 4m 10s before</span><b>× $0.9997096276368869</b></div>
+<div><span>Value before rounding</span><b>$9.997096276368869</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/2HqddRuQif3PKpnXnxAE9ixQ21xdaHZZN525iWuNzAgA2Jn61gMZpLmoo1oqu1STUfLpAoP15bufK5zdW8xHedGf">Slot 481,198,000 ↗</a>
+<span>Owner absent in transaction keys</span></div>
+</div><div class="trace" id="trace-7">
+<div class="slip">
+<div><span>Credit 07 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 3m 32s before</span><b>× $0.9996957996727317</b></div>
+<div><span>Value before rounding</span><b>$9.996957996727317</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/3mdUx8e8FiNNMBiQeqt7rUSXTr4Y7fiNjwtJtPBbX6vcghjStfoF3rbLwQ89nBdXhdAXfjdkF3p2mGEvzBhjxqEV">Slot 481,209,000 ↗</a>
+<span>Owner absent in transaction keys</span></div>
+</div><div class="trace" id="trace-8">
+<div class="slip">
+<div><span>Credit 08 · Token change</span><b>10.00732 USDC</b></div>
+<div><span>CoinGecko · 2m 53s before</span><b>× $0.9996977813727994</b></div>
+<div><span>Value before rounding</span><b>$10.004295601487642891608</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/5yKrrWRmU51T8zrnCRtpS11frKyM2UPd2yp2VH5xPMbCGrmqqjzi97qiWjj5raquvL9aMww8GkxjHpfCgFJ8YwoT">Slot 481,220,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div><div class="trace" id="trace-9">
+<div class="slip">
+<div><span>Credit 09 · Token change</span><b>10 USDC</b></div>
+<div><span>CoinGecko · 0m 58s before</span><b>× $0.9996774881657785</b></div>
+<div><span>Value before rounding</span><b>$9.996774881657785</b></div>
+</div>
+<div class="source"><a href="https://explorer.solana.com/tx/5rsXer378KzhWXK182KsMgGdLqGCoUeTd6pGhGMTmfNUbSR9gdyHrY9xr1pHfX3S1CPCvSsvD8MM7qYV7mS1SJU3">Slot 481,246,000 ↗</a>
+<span>Owner present in transaction keys</span></div>
+</div></div></div>
+</fieldset>
+<p class="method">Seven owners, nine credits. Each credit is one owner’s net increase in one transaction.
+Prices were at most five minutes old. The display rounds half up to cents. The test uses the full value.
+This sample cannot establish a network-wide rate.</p>
+<div class="next"><a class="primary" href="followup.html#all-10-5">Check all 2,608 credits →</a>
+<a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
+</section><aside class="finding" aria-label="Solana USDC study">
     <div class="eyebrow">Solana USDC · 72 sampled blocks · December 2026</div>
-    <h1>Which credits would a wallet search miss?</h1>
+    <h2 id="original">Which credits would a wallet search miss?</h2>
     <p>Searching only by owner address in transaction keys missed 335 of 1,536 USDC balance increases.
     The funds arrived. Reviewing the 48 worth at least $1 covers this share of missed value in each sample.</p>
     <p class="byline">USD estimates from <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> observations before each block.</p>
