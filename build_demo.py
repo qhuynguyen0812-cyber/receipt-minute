@@ -132,9 +132,19 @@ def page(receipt, nav="", json_path=None):
         sheet += (ROOT / "ten.css").read_text(encoding="utf-8")
     heading = "h2" if 'class="finding"' in nav else "h1"
     title = "Nine credits showed $10.00. Only one reached $10." if heading == "h2" else escape(symbol) + " balance change"
+    preview = ""
+    if heading == "h2":
+        from margin import PUBLIC
+        preview = f"""
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="Check nine USDC credits in 120 Solana blocks with recorded CoinGecko prices.">
+<meta property="og:image" content="{PUBLIC}nine.png">
+<meta property="og:image:alt" content="Of nine USDC credits displaying $10.00, only credit 08 met the $10 minimum.">
+<meta name="twitter:card" content="summary_large_image">"""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Receipt Minute</title><link rel="icon" href="data:,"><style>{sheet}</style></head>
+<title>{title} · Receipt Minute</title>{preview}<link rel="icon" href="data:,"><style>{sheet}</style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header>{nav}
 <article><div class="hero"><div><{heading}>Owner balance change</{heading}>
 <div class="amount">{signed} <small>{escape(symbol)}</small></div>
@@ -183,7 +193,11 @@ def main():
         nav = '<nav aria-label="Sample receipts">' + "".join(links) + "</nav>"
         if filename == "index.html" and opts.output.resolve() == (ROOT / "demo").resolve():
             from repeat import compare, finding, sample_windows
-            from ten import render as ten_panel
+            from ten import collect, render as ten_panel
+            from margin import chart, export
+            rows = collect()[1]
+            (opts.output / 'nine.csv').write_bytes(export(rows).encode('utf8'))
+            (opts.output / 'nine.svg').write_bytes(chart(rows).encode('utf8'))
             nav = ten_panel() + finding(compare(*sample_windows())[1]) + '<h2 id="receipts">Individual receipts · 10 Dec 2026</h2>' + nav
         html = page(json.loads(src.read_bytes()), nav, evidence_name)
         (opts.output / filename).write_text(html, encoding="utf-8", newline="\n")

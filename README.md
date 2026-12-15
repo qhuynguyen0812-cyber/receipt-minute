@@ -8,9 +8,17 @@ A receipt shows **$10.00**. Does it clear a $10 minimum? Receipt Minute checks w
 
 [Inspect all nine calculations](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#nine). Of 2,608 positive USDC changes in the 120-block follow-up, nine credits to seven owners fell in the interval **[$9.995, $10.005)**. All nine met a **10 USDC** minimum. At the last [CoinGecko](https://www.coingecko.com/en/coins/usd-coin) price before each block, only one met a **10 USD** minimum.
 
-Choose **06** and **08**. Both round half up to $10.00. Credit 06 was 10 USDC worth $9.997096276368869. Credit 08 was 10.00732 USDC worth $10.004295601487642891608. Each selection shows the actual operands, price age, explorer link and owner-key check.
+[Compare 06](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#case-6) with [08](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/#case-8). Both round half up to $10.00. Credit 06 was 10 USDC worth $9.997096276368869. Credit 08 was 10.00732 USDC worth $10.004295601487642891608. Each selection shows the actual operands, price age, explorer link and owner-key check.
 
-This is a closer look at the same 120 blocks, including the two credits missed by the owner search below. A credit means a net increase for one owner in one transaction. It can be an internal movement. This descriptive slice cannot estimate error rates for other periods. Run `python build_demo.py` and `python -m unittest test_ten` to rebuild the page and cross-check the interval using decimal rounding.
+[View the chart](demo/nine.png) · [Open the vector figure](demo/nine.svg) · [Download the nine rows](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/nine.csv)
+
+**How close was 06?** Expand the line under the receipt. At its recorded price, 10.002904 USDC falls just short and 10.002905 USDC qualifies. The observed credit was 10 USDC. The two calculated amounts differ by a single base unit. Use **Copy link** to send a reviewer straight to that credit.
+
+For each observation, divide 10,000,000 by the recorded USD price per USDC and round up to a whole unit, keeping exact integers unchanged. Subtract that cutoff from the actual credit in millionths of a USDC to get the signed margin. The eight shortfalls range from **0.002905 to 0.003256 USDC**. Credit 08 exceeded its cutoff by **0.004296 USDC**. The margin depends on the chosen reference price.
+
+Run `python build_demo.py` to rebuild the HTML, CSV and SVG offline, then `python -m unittest test_ten test_margin` to cross-check with decimal arithmetic. The preview PNG is a 1200 × 630 browser capture of the SVG at 1×. Keep decimal columns as text when opening the CSV in a spreadsheet. Each row links to its Solana transaction. The image omits all addresses and signatures.
+
+This is a closer look at the same 120 blocks, including the two credits missed by the owner search below. A credit means a net increase for one owner in one transaction. It can be an internal movement. This descriptive slice cannot estimate error rates for other periods.
 
 ## What disappears under a stricter freshness rule?
 

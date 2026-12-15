@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">Nine credits showed $10.00. Only one reached $10.</title>
+<desc id="desc">USDC above or below the smallest six-decimal amount worth $10 at each CoinGecko price. Credit 08 alone qualified. Based on 120 sampled Solana blocks.</desc>
+<rect width="1200" height="630" fill="#fffcf6"/>
+<path fill="#143f3d" d="M0 0h384v630H0z"/>
+<g font-family="Arial, sans-serif" fill="#fffcf6">
+<text x="40" y="56" font-size="19" font-weight="bold" letter-spacing="2">RECEIPT MINUTE</text>
+<g font-size="43" font-weight="bold" font-family="Georgia, serif">
+<text x="40" y="145">Nine credits</text><text x="40" y="197">showed $10.00.</text>
+<text x="40" y="271" fill="#ffe1a1">Only one</text><text x="40" y="323" fill="#ffe1a1">reached $10.</text>
+</g>
+<g font-size="22"><text x="40" y="400">All nine credits were at</text><text x="40" y="432">least 10 USDC. The dollar</text><text x="40" y="464">test uses the full price</text><text x="40" y="496">before rounding to cents.</text></g>
+<text x="40" y="582" font-size="18" fill="#bde7d8">SOLANA  /  13–14 DEC 2026 UTC</text>
+<g fill="#173e3d">
+<text x="432" y="58" font-size="32" font-weight="bold">How far from the $10 cutoff?</text>
+<text x="432" y="95" font-size="20">Each bar compares USDC received with the smallest amount</text>
+<text x="432" y="122" font-size="20">worth $10 at that credit’s recorded CoinGecko price.</text>
+<g font-size="16" font-weight="bold" letter-spacing="1"><text x="432" y="160">ID</text>
+<text x="714" y="160" text-anchor="end" fill="#923a1a">BELOW</text><text x="764" y="160" fill="#136450">ABOVE</text>
+<text x="1150" y="160" text-anchor="end">USDC</text></g>
+<path stroke="#66827c" stroke-width="2" d="M739 171v341"/>
+<g font-size="20" font-variant-numeric="tabular-nums"><g transform="translate(0 190)">
+<text x="439" y="7" fill="#274642">01</text>
+<rect x="527.602" y="-9" width="211.398" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003203</text></g><g transform="translate(0 228)">
+<text x="439" y="7" fill="#274642">02</text>
+<rect x="541.792" y="-9" width="197.208" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.002988</text></g><g transform="translate(0 266)">
+<text x="439" y="7" fill="#274642">03</text>
+<rect x="524.104" y="-9" width="214.896" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003256</text></g><g transform="translate(0 304)">
+<text x="439" y="7" fill="#274642">04</text>
+<rect x="534.268" y="-9" width="204.732" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003102</text></g><g transform="translate(0 342)">
+<text x="439" y="7" fill="#274642">05</text>
+<rect x="537.106" y="-9" width="201.894" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003059</text></g><g transform="translate(0 380)">
+<text x="439" y="7" fill="#274642">06</text>
+<rect x="547.270" y="-9" width="191.730" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.002905</text></g><g transform="translate(0 418)">
+<text x="439" y="7" fill="#274642">07</text>
+<rect x="538.162" y="-9" width="200.838" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003043</text></g><g transform="translate(0 456)">
+<text x="439" y="7" fill="#274642">08</text>
+<rect x="739.000" y="-9" width="283.536" height="18" fill="#136450" rx="3"/>
+<text x="1150" y="7" fill="#136450" text-anchor="end" font-weight="700">+0.004296</text></g><g transform="translate(0 494)">
+<text x="439" y="7" fill="#274642">09</text>
+<rect x="526.018" y="-9" width="212.982" height="18" fill="#a23f1b" rx="3"/>
+<text x="1150" y="7" fill="#a23f1b" text-anchor="end" font-weight="700">−0.003227</text></g></g>
+<path stroke="#c8d5ce" d="M432 523h718"/>
+<g font-size="17"><text x="432" y="551">9 of 2,608 net increases in 120 sampled blocks · Price age ≤ 5 min</text>
+<text x="432" y="576">Solana mainnet and CoinGecko · Applies to this sample only</text>
+<text x="432" y="605" font-weight="bold">qhuynguyen0812-cyber.github.io/receipt-minute/demo/#nine</text></g></g></g>
+</svg>

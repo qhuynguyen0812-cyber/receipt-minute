@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nine credits showed $10.00. Only one reached $10. · Receipt Minute</title><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
+<title>Nine credits showed $10.00. Only one reached $10. · Receipt Minute</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nine credits showed $10.00. Only one reached $10.">
+<meta property="og:description" content="Check nine USDC credits in 120 Solana blocks with recorded CoinGecko prices.">
+<meta property="og:image" content="https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/nine.png">
+<meta property="og:image:alt" content="Of nine USDC credits displaying $10.00, only credit 08 met the $10 minimum.">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:,"><style>:root { color-scheme: light; font: 16px/1.45 Inter, "Segoe UI", sans-serif; color: #172d30; background: #f3f1ea; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { width: min(100% - 32px, 1080px); margin: 20px auto 36px; }
@@ -137,6 +143,21 @@ footer { background: #f5f4ec; font-size: 15px; }
 #credit-7:checked ~ .proof #trace-7 { display:block; }
 #credit-8:checked ~ .proof #trace-8 { display:block; }
 #credit-9:checked ~ .proof #trace-9 { display:block; }
+
+#nine fieldset { scroll-margin-top:18px; }
+#nine .edge { margin-top:11px; padding-top:10px; border-top:1px solid #51716c; }
+#nine summary { font-size:15px; font-weight:600; color:#ffe1a1; }
+#nine .edge p { font-size:14px; color:#d4e4de; margin:9px 0 0; }
+#nine .pair { max-width:640px; margin-top:10px; font-size:14px; }
+#nine .pair div { display:grid; grid-template-columns:1fr 2fr auto; gap:2px 12px; padding:7px 0; border-bottom:1px solid #51716c; }
+#nine .pair span { color:#fff; overflow-wrap:anywhere; }
+#nine .case-link { margin-left:auto; }
+#nine .source a { padding:5px 0; }
+@media(max-width:650px) {
+ #nine .pair div { grid-template-columns:1fr auto; }
+ #nine .pair span { grid-column:1/-1; grid-row:2; }
+ #nine .case-link { margin:0; }
+}
 </style></head>
 <body><main><header><b>Receipt Minute</b><span>Solana mainnet</span></header><section id="nine" aria-labelledby="nine-title">
 <div class="edition">13–14 Dec 2026 UTC &nbsp; / &nbsp; 120 sampled blocks</div>
@@ -144,95 +165,206 @@ footer { background: #f5f4ec; font-size: 15px; }
 <p>Of 2,608 USDC balance increases, nine rounded to $10.00. All nine met a <b>10 USDC</b> minimum.
 Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price.</p>
 <fieldset><legend>Choose a credit to check the $10 rule</legend>
+<noscript>For a link ending in #case-6, choose 06 below. JavaScript selects linked credits automatically.</noscript>
 <div class="picker"><input type="radio" name="credit" id="credit-1" checked aria-controls="trace-1">
-<label for="credit-1" class="under"><span>01</span> Below</label><input type="radio" name="credit" id="credit-2" aria-controls="trace-2">
-<label for="credit-2" class="under"><span>02</span> Below</label><input type="radio" name="credit" id="credit-3" aria-controls="trace-3">
-<label for="credit-3" class="under"><span>03</span> Below</label><input type="radio" name="credit" id="credit-4" aria-controls="trace-4">
-<label for="credit-4" class="under"><span>04</span> Below</label><input type="radio" name="credit" id="credit-5" aria-controls="trace-5">
-<label for="credit-5" class="under"><span>05</span> Below</label><input type="radio" name="credit" id="credit-6" aria-controls="trace-6">
-<label for="credit-6" class="under"><span>06</span> Below</label><input type="radio" name="credit" id="credit-7" aria-controls="trace-7">
-<label for="credit-7" class="under"><span>07</span> Below</label><input type="radio" name="credit" id="credit-8" aria-controls="trace-8">
-<label for="credit-8" class="over"><span>08</span> Met</label><input type="radio" name="credit" id="credit-9" aria-controls="trace-9">
-<label for="credit-9" class="under"><span>09</span> Below</label><div class="proof" aria-live="polite"><div class="trace" id="trace-1">
+<label for="credit-1" class="under" id="case-1"><span>01</span> Below</label><input type="radio" name="credit" id="credit-2" aria-controls="trace-2">
+<label for="credit-2" class="under" id="case-2"><span>02</span> Below</label><input type="radio" name="credit" id="credit-3" aria-controls="trace-3">
+<label for="credit-3" class="under" id="case-3"><span>03</span> Below</label><input type="radio" name="credit" id="credit-4" aria-controls="trace-4">
+<label for="credit-4" class="under" id="case-4"><span>04</span> Below</label><input type="radio" name="credit" id="credit-5" aria-controls="trace-5">
+<label for="credit-5" class="under" id="case-5"><span>05</span> Below</label><input type="radio" name="credit" id="credit-6" aria-controls="trace-6">
+<label for="credit-6" class="under" id="case-6"><span>06</span> Below</label><input type="radio" name="credit" id="credit-7" aria-controls="trace-7">
+<label for="credit-7" class="under" id="case-7"><span>07</span> Below</label><input type="radio" name="credit" id="credit-8" aria-controls="trace-8">
+<label for="credit-8" class="over" id="case-8"><span>08</span> Met</label><input type="radio" name="credit" id="credit-9" aria-controls="trace-9">
+<label for="credit-9" class="under" id="case-9"><span>09</span> Below</label><div class="proof" aria-live="polite"><div class="trace" id="trace-1">
 <div class="slip">
 <div><span>Credit 01 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 2m 38s before</span><b>× $0.9996798633104286</b></div>
 <div><span>Value before rounding</span><b>$9.996798633104286</b></div>
 </div>
+<details class="edge">
+<summary>0.003203 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003202 USDC</b><span>$9.9999996080266059923772</span><b>Below</b></div><div><b>10.003203 USDC</b><span>$10.0000006077064693028058</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/3ecYxaU29h5yrDNdq6cDrUaKb5XBMr3bSxt1JoHGfhz1zbJk5gJ6RuA8QyqwfJnk2ptQd8bSMfn3ERwoBGa34j1m">Slot 481,171,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-1" aria-label="Link to credit 01">Link to 01</a></div>
 </div><div class="trace" id="trace-2">
 <div class="slip">
 <div><span>Credit 02 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 3m 21s before</span><b>× $0.9997013277327109</b></div>
 <div><span>Value before rounding</span><b>$9.997013277327109</b></div>
 </div>
+<details class="edge">
+<summary>0.002988 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.002987 USDC</b><span>$9.9999993851930466074583</span><b>Below</b></div><div><b>10.002988 USDC</b><span>$10.0000003848943743401692</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/2qjRFvQGwrgJJQvnjVgzs7n9BUJnn3YcU9NSrowXeVKd7JY4VwEWLnAqhzyQgjeiKu4VvnCzYS3coox7yhQTi7N9">Slot 481,174,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-2" aria-label="Link to credit 02">Link to 02</a></div>
 </div><div class="trace" id="trace-3">
 <div class="slip">
 <div><span>Credit 03 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 4m 53s before</span><b>× $0.9996745230826597</b></div>
 <div><span>Value before rounding</span><b>$9.996745230826597</b></div>
 </div>
+<details class="edge">
+<summary>0.003256 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003255 USDC</b><span>$9.9999991713992310573235</span><b>Below</b></div><div><b>10.003256 USDC</b><span>$10.0000001710737541399832</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/2P532Q3ErX5rbK51qRzpx68n9CNVB7Du4TrTkxsfb83BcuSE9aFsKekwWWzY9REGDNTky54Qt9pPTWXh6PMg9e8G">Slot 481,187,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-3" aria-label="Link to credit 03">Link to 03</a></div>
 </div><div class="trace" id="trace-4">
 <div class="slip">
 <div><span>Credit 04 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 2m 03s before</span><b>× $0.9996899074068388</b></div>
 <div><span>Value before rounding</span><b>$9.996899074068388</b></div>
 </div>
+<details class="edge">
+<summary>0.003102 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003101 USDC</b><span>$9.9999991124712566071188</span><b>Below</b></div><div><b>10.003102 USDC</b><span>$10.0000001121611640139576</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/2N1iUwAJAKsxpuBz3ZTJN155FEAXWAam42UZ6weBW9MhjV73ypayBNLijrMsQWXJ6eDEZMX7s5mbEasA671vAfqW">Slot 481,189,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-4" aria-label="Link to credit 04">Link to 04</a></div>
 </div><div class="trace" id="trace-5">
 <div class="slip">
 <div><span>Credit 05 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 4m 09s before</span><b>× $0.9996942177300997</b></div>
 <div><span>Value before rounding</span><b>$9.996942177300997</b></div>
 </div>
+<details class="edge">
+<summary>0.003059 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003058 USDC</b><span>$9.9999992422188156448826</span><b>Below</b></div><div><b>10.003059 USDC</b><span>$10.0000002419130333749823</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/4tywDcynTLxfbkDV2Ue4eC3Tfym399aTBXF49w9WYFKbbbucaTJ33JbiGbNdPuv3Dok7LuYKrqjMz5M7ZQpQpkvG">Slot 481,191,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-5" aria-label="Link to credit 05">Link to 05</a></div>
 </div><div class="trace" id="trace-6">
 <div class="slip">
 <div><span>Credit 06 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 4m 10s before</span><b>× $0.9997096276368869</b></div>
 <div><span>Value before rounding</span><b>$9.997096276368869</b></div>
 </div>
+<details class="edge">
+<summary>0.002905 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.002904 USDC</b><span>$9.9999994331275265195576</span><b>Below</b></div><div><b>10.002905 USDC</b><span>$10.0000004328371541564445</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/2HqddRuQif3PKpnXnxAE9ixQ21xdaHZZN525iWuNzAgA2Jn61gMZpLmoo1oqu1STUfLpAoP15bufK5zdW8xHedGf">Slot 481,198,000 ↗</a>
-<span>Owner absent in transaction keys</span></div>
+<span>Owner absent in transaction keys</span>
+<a class="case-link" href="#case-6" aria-label="Link to credit 06">Link to 06</a></div>
 </div><div class="trace" id="trace-7">
 <div class="slip">
 <div><span>Credit 07 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 3m 32s before</span><b>× $0.9996957996727317</b></div>
 <div><span>Value before rounding</span><b>$9.996957996727317</b></div>
 </div>
+<details class="edge">
+<summary>0.003043 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003042 USDC</b><span>$9.9999990713499214498314</span><b>Below</b></div><div><b>10.003043 USDC</b><span>$10.0000000710457211225631</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/3mdUx8e8FiNNMBiQeqt7rUSXTr4Y7fiNjwtJtPBbX6vcghjStfoF3rbLwQ89nBdXhdAXfjdkF3p2mGEvzBhjxqEV">Slot 481,209,000 ↗</a>
-<span>Owner absent in transaction keys</span></div>
+<span>Owner absent in transaction keys</span>
+<a class="case-link" href="#case-7" aria-label="Link to credit 07">Link to 07</a></div>
 </div><div class="trace" id="trace-8">
 <div class="slip">
 <div><span>Credit 08 · Token change</span><b>10.00732 USDC</b></div>
 <div><span>CoinGecko · 2m 53s before</span><b>× $0.9996977813727994</b></div>
 <div><span>Value before rounding</span><b>$10.004295601487642891608</b></div>
 </div>
+<details class="edge">
+<summary>0.004296 USDC above the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003023 USDC</b><span>$9.9999999001210839725862</span><b>Below</b></div><div><b>10.003024 USDC</b><span>$10.0000008998188653453856</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/5yKrrWRmU51T8zrnCRtpS11frKyM2UPd2yp2VH5xPMbCGrmqqjzi97qiWjj5raquvL9aMww8GkxjHpfCgFJ8YwoT">Slot 481,220,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-8" aria-label="Link to credit 08">Link to 08</a></div>
 </div><div class="trace" id="trace-9">
 <div class="slip">
 <div><span>Credit 09 · Token change</span><b>10 USDC</b></div>
 <div><span>CoinGecko · 0m 58s before</span><b>× $0.9996774881657785</b></div>
 <div><span>Value before rounding</span><b>$9.996774881657785</b></div>
 </div>
+<details class="edge">
+<summary>0.003227 USDC below the cutoff</summary>
+<p>Hold the recorded price fixed and change the amount by the smallest USDC unit.
+Both examples display $10.00. Only the second reaches $10 before rounding.</p>
+<div class="pair"><div><b>10.003226 USDC</b><span>$9.999999841234607801441</span><b>Below</b></div><div><b>10.003227 USDC</b><span>$10.0000008409120959672195</span><b>Met</b></div></div>
+<p>These are calculated amounts. The actual credit is shown above.</p>
+</details>
 <div class="source"><a href="https://explorer.solana.com/tx/5rsXer378KzhWXK182KsMgGdLqGCoUeTd6pGhGMTmfNUbSR9gdyHrY9xr1pHfX3S1CPCvSsvD8MM7qYV7mS1SJU3">Slot 481,246,000 ↗</a>
-<span>Owner present in transaction keys</span></div>
+<span>Owner present in transaction keys</span>
+<a class="case-link" href="#case-9" aria-label="Link to credit 09">Link to 09</a></div>
 </div></div></div>
 </fieldset>
 <p class="method">Seven owners, nine credits. Each credit is one owner’s net increase in one transaction.
 Prices were at most five minutes old. The display rounds half up to cents. The test uses the full value.
 This sample cannot establish a network-wide rate.</p>
 <div class="next"><a class="primary" href="followup.html#all-10-5">Check all 2,608 credits →</a>
-<a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
-</section><aside class="finding" aria-label="Solana USDC study">
+<a href="nine.svg">View chart</a><a download href="nine.png">Save PNG</a>
+<a download href="nine.csv">Nine rows (CSV)</a><a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
+</section>
+<script>
+(() => {
+  const panel = document.getElementById('nine');
+  const radios = [...panel.querySelectorAll('input[type=radio]')];
+  function showCase() {
+    const match = /^#case-([1-9])$/.exec(location.hash);
+    if (!match) return;
+    radios[Number(match[1]) - 1].checked = true;
+    panel.querySelector('fieldset').scrollIntoView({block:'start'});
+  }
+  panel.querySelectorAll('.case-link').forEach(link => {
+    link.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const target = link.hash;
+      if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', target);
+      const url = 'https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/' + target;
+      try {
+        await navigator.clipboard.writeText(url);
+        link.textContent = 'Copied link to 0' + target.slice(-1);
+        setTimeout(() => {link.textContent = 'Copy link to 0' + target.slice(-1);}, 2400);
+      } catch {
+        window.prompt('Copy this public link', url);
+      }
+    });
+    link.href = 'https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/' + link.hash;
+    link.textContent = 'Copy link to 0' + link.hash.slice(-1);
+    link.removeAttribute('aria-label');
+  });
+  radios.forEach((radio, i) => radio.addEventListener('change', () => {
+    if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', '#case-' + (i+1));
+  }));
+  window.addEventListener('hashchange', showCase);
+  if (document.readyState === 'complete') showCase();
+  else window.addEventListener('load', showCase, {once:true});
+})();
+</script><aside class="finding" aria-label="Solana USDC study">
     <div class="eyebrow">Solana USDC · 72 sampled blocks · December 2026</div>
     <h2 id="original">Which credits would a wallet search miss?</h2>
     <p>Searching only by owner address in transaction keys missed 335 of 1,536 USDC balance increases.

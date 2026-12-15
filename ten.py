@@ -5,6 +5,7 @@ import json
 
 from followup import exact
 import replication
+import margin
 
 
 def displayed_ten(value):
@@ -48,15 +49,17 @@ def render():
         visibility = "present" if r["listed"] else "absent"
         checked = " checked" if i == 1 else ""
         buttons.append(f"""<input type="radio" name="credit" id="{tag}"{checked} aria-controls="trace-{i}">
-<label for="{tag}" class="{kind}"><span>0{i}</span> {verdict}</label>""")
+<label for="{tag}" class="{kind}" id="case-{i}"><span>0{i}</span> {verdict}</label>""")
         cases.append(f"""<div class="trace" id="trace-{i}">
 <div class="slip">
 <div><span>Credit 0{i} · Token change</span><b>{r['tokens']} USDC</b></div>
 <div><span>CoinGecko · {seconds // 60}m {seconds % 60:02d}s before</span><b>× ${r['price']}</b></div>
 <div><span>Value before rounding</span><b>${r['usd']}</b></div>
 </div>
+{margin.explanation(r)}
 <div class="source"><a href="https://explorer.solana.com/tx/{escape(r['sig'], quote=True)}">Slot {r['slot']:,} ↗</a>
-<span>Owner {visibility} in transaction keys</span></div>
+<span>Owner {visibility} in transaction keys</span>
+<a class="case-link" href="#case-{i}" aria-label="Link to credit 0{i}">Link to 0{i}</a></div>
 </div>""")
     return f"""<section id="nine" aria-labelledby="nine-title">
 <div class="edition">13–14 Dec 2026 UTC &nbsp; / &nbsp; 120 sampled blocks</div>
@@ -64,11 +67,50 @@ def render():
 <p>Of 2,608 USDC balance increases, nine rounded to $10.00. All nine met a <b>10 USDC</b> minimum.
 Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> price.</p>
 <fieldset><legend>Choose a credit to check the $10 rule</legend>
+<noscript>For a link ending in #case-6, choose 06 below. JavaScript selects linked credits automatically.</noscript>
 <div class="picker">{''.join(buttons)}<div class="proof" aria-live="polite">{''.join(cases)}</div></div>
 </fieldset>
 <p class="method">Seven owners, nine credits. Each credit is one owner’s net increase in one transaction.
 Prices were at most five minutes old. The display rounds half up to cents. The test uses the full value.
 This sample cannot establish a network-wide rate.</p>
 <div class="next"><a class="primary" href="followup.html#all-10-5">Check all 2,608 credits →</a>
-<a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
-</section>"""
+<a href="nine.svg">View chart</a><a download href="nine.png">Save PNG</a>
+<a download href="nine.csv">Nine rows (CSV)</a><a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
+</section>
+<script>
+(() => {{
+  const panel = document.getElementById('nine');
+  const radios = [...panel.querySelectorAll('input[type=radio]')];
+  function showCase() {{
+    const match = /^#case-([1-9])$/.exec(location.hash);
+    if (!match) return;
+    radios[Number(match[1]) - 1].checked = true;
+    panel.querySelector('fieldset').scrollIntoView({{block:'start'}});
+  }}
+  panel.querySelectorAll('.case-link').forEach(link => {{
+    link.addEventListener('click', async event => {{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const target = link.hash;
+      if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', target);
+      const url = '{margin.PUBLIC}' + target;
+      try {{
+        await navigator.clipboard.writeText(url);
+        link.textContent = 'Copied link to 0' + target.slice(-1);
+        setTimeout(() => {{link.textContent = 'Copy link to 0' + target.slice(-1);}}, 2400);
+      }} catch {{
+        window.prompt('Copy this public link', url);
+      }}
+    }});
+    link.href = '{margin.PUBLIC}' + link.hash;
+    link.textContent = 'Copy link to 0' + link.hash.slice(-1);
+    link.removeAttribute('aria-label');
+  }});
+  radios.forEach((radio, i) => radio.addEventListener('change', () => {{
+    if (/^https?:$/.test(location.protocol)) history.replaceState(null, '', '#case-' + (i+1));
+  }}));
+  window.addEventListener('hashchange', showCase);
+  if (document.readyState === 'complete') showCase();
+  else window.addEventListener('load', showCase, {{once:true}});
+}})();
+</script>"""

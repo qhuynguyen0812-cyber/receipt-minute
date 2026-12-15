@@ -50,3 +50,18 @@
 #credit-7:checked ~ .proof #trace-7 { display:block; }
 #credit-8:checked ~ .proof #trace-8 { display:block; }
 #credit-9:checked ~ .proof #trace-9 { display:block; }
+
+#nine fieldset { scroll-margin-top:18px; }
+#nine .edge { margin-top:11px; padding-top:10px; border-top:1px solid #51716c; }
+#nine summary { font-size:15px; font-weight:600; color:#ffe1a1; }
+#nine .edge p { font-size:14px; color:#d4e4de; margin:9px 0 0; }
+#nine .pair { max-width:640px; margin-top:10px; font-size:14px; }
+#nine .pair div { display:grid; grid-template-columns:1fr 2fr auto; gap:2px 12px; padding:7px 0; border-bottom:1px solid #51716c; }
+#nine .pair span { color:#fff; overflow-wrap:anywhere; }
+#nine .case-link { margin-left:auto; }
+#nine .source a { padding:5px 0; }
+@media(max-width:650px) {
+ #nine .pair div { grid-template-columns:1fr auto; }
+ #nine .pair span { grid-column:1/-1; grid-row:2; }
+ #nine .case-link { margin:0; }
+}
