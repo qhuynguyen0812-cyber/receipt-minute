@@ -51,7 +51,11 @@ input{margin:0;width:100%;height:32px;accent-color:var(--ink);cursor:pointer}
 .trace span{display:block;font-size:13px;color:#435f59;margin-bottom:4px}
 .trace b{display:block}
 .trace .links{grid-column:1/-1;font-size:14px}
-#share{font-size:14px}
+#share,.exports{font-size:14px}
+.exports{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.exports button{padding:7px 10px}
+#export-note{color:#435f59;font-size:13px}
+@media print{.exports{display:none}}
 #proof{margin:28px 0 16px}
 #proof p{margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
@@ -85,7 +89,7 @@ svg{height:90px}
 <main>
 <div class="intro">
 <h1>Sixteen credits showed $0.00.<br>Together they came to $0.04.</h1>
-<p>One owner received 16 tiny USDC credits in our sample. A statement that adds the displayed cents misses all four cents. See what changes when you keep the full <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> value until the end.</p>
+<p>One owner received 16 tiny USDC credits in our sample. A statement that adds the displayed cents misses all four cents. Step through the credits, then save a chart. See what changes when you keep the full <a href="https://www.coingecko.com/en/coins/usd-coin">CoinGecko</a> value until the end.</p>
 </div>
 <noscript><p>Enable JavaScript to step through each credit or <a href="rollup.csv">open the owner totals</a>. Owner 357 had 16 positive changes worth $0.03738903044285775898 in total.</p></noscript>
 <section class="sheet" id="replay" aria-label="Compare rounding by credit and by owner" hidden>
@@ -112,6 +116,11 @@ svg{height:90px}
 <div class="bounds"><span>First credit</span><span>Dashed line = 0¢</span><span>Last credit</span></div>
 <input type="range" min="1" step="1" id="slider">
 <div class="actions"><button id="prev">‹ Previous</button><button id="next">Next ›</button><a id="share" href="#357-16">Link to this step</a></div>
+<div class="exports">
+<button id="download-chart">Save chart (PNG)</button>
+<button id="summary">Copy summary</button>
+<span id="export-note" role="status">Includes the source and a link to this step.</span>
+</div>
 </div>
 <div class="trace pad">
 <p><span id="operand"></span><b id="tokens"></b><b id="price"></b><b id="value"></b></p>
@@ -142,6 +151,7 @@ const byId = new Map(cases.map(g => [g.id, g]));
 const money = n => '$' + Math.floor(n / 100).toLocaleString('en-US') + '.' + String(n % 100).padStart(2, '0');
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '¢';
 const gap = row => row.once - row.printed;
+const replayUrl = (id,n) => 'https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#' + id + '-' + n;
 let group, step;
 for (const g of cases) {
   const diff = gap(g.rows.at(-1));
@@ -183,6 +193,7 @@ function show(id, position, update=true) {
   el('jump').textContent = step === 2 ? 'Advance to credit 3 →' : 'Start at credit 2 →';
   el('jump').href = step === 2 ? '#357-3' : '#357-2';
   el('share').textContent = 'Copy step link';
+  el('export-note').textContent = 'Includes the source and a link to this step.';
   el('slider').max = rows.length;
   el('slider').value = step;
   el('step').textContent = 'Credit ' + step + ' of ' + rows.length;
@@ -218,7 +229,7 @@ el('jump').onclick = event => {
 el('share').onclick = async event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const url = 'https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html' + el('share').hash;
+  const url = replayUrl(group.id, step);
   try {
     await navigator.clipboard.writeText(url);
     if (url.endsWith(el('share').hash)) el('share').textContent = 'Copied ✓';
@@ -226,6 +237,135 @@ el('share').onclick = async event => {
     window.prompt('Copy this step link', url);
   }
 };
+// A figure always represents the selected prefix, even if the slider moves while saving.
+function figureData(owner, count) {
+  const rows = owner.rows.slice(0, count);
+  const row = rows.at(-1);
+  const values = rows.map(gap);
+  const zeroes = rows.every(r => r.shown === 0);
+  const subject = count === 1 ? '1 credit' : count + ' credits';
+  const headline = zeroes
+    ? subject + (count === 1 ? ' showed $0.00.' : ' each showed $0.00.')
+    : subject + ' for one Solana owner.';
+  const link = replayUrl(owner.id, count);
+  const left = money(row.printed), right = money(row.once), delta = signed(gap(row));
+  const note = 'Owner ' + owner.id + ' · Credit ' + count + ' of ' + owner.rows.length;
+  const caption = [
+    'Solana USDC sample, 13–14 Dec 2026 UTC. ' + note + '.',
+    'Adding the displayed cents gives ' + left + '. Rounding the subtotal once gives ' + right + ' (' + delta + ').',
+    'Positive changes in sampled blocks only. Prices by CoinGecko. Replay the calculation at ' + link
+  ].join(' ');
+  return {values, headline, left, right, delta, link, caption, note, count, id:owner.id};
+}
+
+function drawFigure(f) {
+  const page = document.createElement('canvas');
+  page.width = 1440;
+  page.height = 900;
+  const ctx = page.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+  const ink = '#153d3a', paper = '#fffcf6', green = '#225e55', rust = '#9b4229';
+  function box(x,y,w,h,color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x,y,w,h);
+  }
+  function label(s,x,y,px,color=ink,weight=500,align='left',face='Arial, sans-serif') {
+    ctx.fillStyle = color;
+    ctx.font = weight + ' ' + px + 'px ' + face;
+    ctx.textAlign = align;
+    ctx.fillText(s,x,y);
+  }
+  box(0,0,1440,900,paper);
+  box(0,0,1440,12,ink);
+  label('RECEIPT MINUTE    /    SOLANA USDC',64,72,24,green,700);
+  label('13–14 DEC 2026 UTC',1376,72,24,green,700,'right');
+  label(f.headline,62,164,70,ink,700,'left','Georgia, serif');
+  label(f.note,65,215,28);
+  box(64,252,1312,161,ink);
+  const totals = [
+    [100,'Add displayed cents',f.left,paper],
+    [566,'Round the subtotal once',f.right,paper],
+    [1060,'Difference',f.delta,'#ffe0a5']
+  ];
+  for (const [x,name,value,color] of totals) {
+    label(name,x,303,28,'#d4e6df');
+    label(value,x,382,62,color,700);
+  }
+  label('Running difference in cents',64,478,30,ink,700);
+  label('Rounded subtotal minus displayed sum',1376,478,24,green,500,'right');
+  const low = Math.min(0,...f.values), high = Math.max(0,...f.values);
+  const start = 164, end = 1354;
+  const x = i => f.count === 1 ? start : start + (end - start)*i/(f.count-1);
+  const y = n => high === low ? 608 : 690 - 164*(n-low)/(high-low);
+  // Keep tick labels at least 40 pixels apart for series crossing zero.
+  for (const n of new Set([0, low, high])) {
+    if (n && Math.abs(y(n)-y(0)) < 40) continue;
+    label(signed(n),137,y(n)+8,24,green,600,'right');
+    ctx.strokeStyle = n ? '#cbd3c9' : '#72928b';
+    ctx.lineWidth = 2;
+    ctx.setLineDash(n ? [] : [8,8]);
+    ctx.beginPath(); ctx.moveTo(start,y(n)); ctx.lineTo(end,y(n)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.lineWidth = 5;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = rust;
+  ctx.beginPath();
+  f.values.forEach((v,i) => i ? ctx.lineTo(x(i),y(v)) : ctx.moveTo(x(i),y(v)));
+  ctx.stroke();
+  for (const [i,v] of f.values.entries()) {
+    const last = i === f.count-1;
+    if (!last && f.count > 36) continue;
+    ctx.beginPath();
+    ctx.arc(x(i),y(v),last ? 11 : 6,0,2*Math.PI);
+    ctx.fillStyle = last ? ink : rust;
+    ctx.fill();
+  }
+  label('Credit 1',start,742,24);
+  if (f.count > 1) label('Credit ' + f.count,end,742,24,ink,500,'right');
+  box(64,772,1312,2,'#cbd3c9');
+  label('Positive changes in 120 sampled blocks  ·  USD prices by CoinGecko  ·  Half-up rounding',64,818,25,green,600);
+  label(f.link,64,863,24,ink);
+  return page;
+}
+
+const currentFigure = () => figureData(group, step);
+el('download-chart').onclick = () => {
+  const f = currentFigure();
+  const state = el('export-note');
+  const failed = () => { state.textContent = 'Image unavailable. Use Copy summary or the step link.'; };
+  try {
+    const canvas = drawFigure(f);
+    canvas.toBlob(blob => {
+      if (!blob) return failed();
+      const link = document.createElement('a');
+      try {
+        link.href = URL.createObjectURL(blob);
+        link.download = 'receipt-minute-' + f.id + '-' + f.count + '.png';
+        document.body.appendChild(link);
+        link.click();
+        state.textContent = 'PNG ready · ' + f.note;
+      } catch {
+        failed();
+      } finally {
+        link.remove();
+        if (link.href) setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      }
+    }, 'image/png');
+  } catch {
+    failed();
+  }
+};
+el('summary').onclick = async () => {
+  const f = currentFigure();
+  try {
+    await navigator.clipboard.writeText(f.caption);
+    el('export-note').textContent = 'Copied · ' + f.note;
+  } catch {
+    window.prompt('Copy this summary and replay link', f.caption);
+  }
+};
+
 el('replay').hidden = false;
 readHash();
 window.addEventListener('hashchange', readHash);

@@ -112,7 +112,7 @@ Only one met a <b>10 USD</b> minimum at the recorded <a href="https://www.coinge
 Prices were at most five minutes old. The display rounds half up to cents. The test uses the full value.
 This sample cannot establish a network-wide rate.</p>
 <div class="next"><a class="primary" href="followup.html#all-10-5">Check all 2,608 credits →</a>
-<a href="rollup.html">16 credits show $0.00. Why do they total $0.04?</a>
+<a href="rollup.html">Why 16 zeros add up to $0.04 · Save the chart</a>
 <a href="nine.svg">View chart</a><a download href="nine.png">Save PNG</a>
 <a download href="nine.csv">Nine rows (CSV)</a><a href="replication.json">Source data</a><a href="#original">Earlier study ↓</a></div>
 </section>

@@ -22,6 +22,8 @@ This is a closer look at the same 120 blocks, including the two credits missed b
 
 ## What if you add the displayed cents?
 
+**Try the [four-cent example](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#357-16).** Use **Save chart (PNG)** for the running difference through the selected credit. **Copy summary** includes both totals, the sample dates, price source and a link that reopens the same step. The page draws the chart locally and does not publish it. If you have Playwright for Python and Chromium, run `python check_chart.py` to check five downloadable charts offline. For a report, keep the sample description with the figure. The address may have other transactions outside these blocks.
+
 [Replay sixteen zeros](https://qhuynguyen0812-cyber.github.io/receipt-minute/demo/rollup.html#357-2). Advance from credit 2 to credit 3. Each shows $0.00, yet the running subtotal now rounds to $0.01. At credit 16 the exact sum is $0.03738903044285775898. Adding the displayed cents still gives zero.
 
 In the **same 120 blocks**, 212 of 962 USDC owner addresses had more than one positive change. For each owner, we compared adding the displayed amounts with keeping exact dollar values until the subtotal. **74 of the 212** subtotals differed. The 42 increases totaled 74¢ and the 32 decreases totaled 53¢. Checking just the net change of +21¢ hides $1.27 of absolute differences. The other 750 addresses each have a single credit, so the methods agree by construction.
